@@ -1,0 +1,1824 @@
+[{
+  "recordType": "search",
+  "origin": "MXP",
+  "destination": "ICN",
+  "departureDate": "2027-09-03",
+  "returnDate": "2027-09-17",
+  "currency": "EUR",
+  "market": "it",
+  "cabinClass": "economy",
+  "tripType": "round_trip",
+  "travellerCount": 2,
+  "googleFlightsUrl": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA5LTAzagcIARIDTVhQcgcIARIDSUNOGh4SCjIwMjctMDktMTdqBwgBEgNJQ05yBwgBEgNNWFBAAUABSAFwAYIBCwj___________8BmAEB&hl=it&gl=it&curr=EUR",
+  "flightsAvailable": 94,
+  "priceLow": 1328,
+  "priceHigh": 27917,
+  "durationMinutesLow": 695,
+  "durationMinutesHigh": 3870,
+  "typicalPriceLow": 1350,
+  "typicalPriceHigh": 1850,
+  "priceHistory": [],
+  "airlines": [
+    {
+      "code": "AC",
+      "name": "Air Canada"
+    },
+    {
+      "code": "CA",
+      "name": "Air China"
+    },
+    {
+      "code": "EN",
+      "name": "Air Dolomiti"
+    },
+    {
+      "code": "UX",
+      "name": "Air Europa"
+    },
+    {
+      "code": "AF",
+      "name": "Air France"
+    },
+    {
+      "code": "AI",
+      "name": "Air India"
+    },
+    {
+      "code": "NH",
+      "name": "ANA"
+    },
+    {
+      "code": "OZ",
+      "name": "Asiana Airlines"
+    },
+    {
+      "code": "BA",
+      "name": "British Airways"
+    },
+    {
+      "code": "CX",
+      "name": "Cathay Pacific"
+    },
+    {
+      "code": "MU",
+      "name": "China Eastern"
+    },
+    {
+      "code": "CZ",
+      "name": "China Southern"
+    },
+    {
+      "code": "DL",
+      "name": "Delta"
+    },
+    {
+      "code": "LY",
+      "name": "El Al"
+    },
+    {
+      "code": "EK",
+      "name": "Emirates"
+    },
+    {
+      "code": "ET",
+      "name": "Ethiopian"
+    },
+    {
+      "code": "EY",
+      "name": "Etihad"
+    },
+    {
+      "code": "BR",
+      "name": "EVA Air"
+    },
+    {
+      "code": "AY",
+      "name": "Finnair"
+    },
+    {
+      "code": "GF",
+      "name": "Gulf Air"
+    },
+    {
+      "code": "HU",
+      "name": "Hainan"
+    },
+    {
+      "code": "IB",
+      "name": "Iberia"
+    },
+    {
+      "code": "AZ",
+      "name": "ITA"
+    },
+    {
+      "code": "JL",
+      "name": "JAL"
+    },
+    {
+      "code": "HO",
+      "name": "Juneyao Airlines"
+    },
+    {
+      "code": "KL",
+      "name": "KLM"
+    },
+    {
+      "code": "KE",
+      "name": "Korean Air"
+    },
+    {
+      "code": "LO",
+      "name": "LOT"
+    },
+    {
+      "code": "LH",
+      "name": "Lufthansa"
+    },
+    {
+      "code": "MH",
+      "name": "Malaysia Airlines"
+    },
+    {
+      "code": "OM",
+      "name": "MIAT"
+    },
+    {
+      "code": "WY",
+      "name": "Oman Air"
+    },
+    {
+      "code": "QR",
+      "name": "Qatar Airways"
+    },
+    {
+      "code": "SK",
+      "name": "Scandinavian Airlines"
+    },
+    {
+      "code": "SQ",
+      "name": "Singapore Airlines"
+    },
+    {
+      "code": "LX",
+      "name": "SWISS"
+    },
+    {
+      "code": "TG",
+      "name": "THAI"
+    },
+    {
+      "code": "TK",
+      "name": "Turkish Airlines"
+    },
+    {
+      "code": "T5",
+      "name": "Turkmenistan"
+    },
+    {
+      "code": "UA",
+      "name": "United"
+    },
+    {
+      "code": "HY",
+      "name": "Uzbekistan"
+    },
+    {
+      "code": "VN",
+      "name": "Vietnam Airlines"
+    },
+    {
+      "code": "VS",
+      "name": "Virgin Atlantic"
+    }
+  ],
+  "alliances": [
+    {
+      "code": "ONEWORLD",
+      "name": "Oneworld"
+    },
+    {
+      "code": "SKYTEAM",
+      "name": "SkyTeam"
+    },
+    {
+      "code": "STAR_ALLIANCE",
+      "name": "Star Alliance"
+    }
+  ],
+  "connectionAirports": [
+    {
+      "code": "AUH",
+      "city": "Abu Dhabi"
+    },
+    {
+      "code": "ADD",
+      "city": "Addis Abeba"
+    },
+    {
+      "code": "AMS",
+      "city": "Amsterdam"
+    },
+    {
+      "code": "BAH",
+      "city": "Bahrein"
+    },
+    {
+      "code": "BKK",
+      "city": "Bangkok"
+    },
+    {
+      "code": "WRO",
+      "city": "Breslavia"
+    },
+    {
+      "code": "TFU",
+      "city": "Chengdu"
+    },
+    {
+      "code": "CPH",
+      "city": "Copenaghen"
+    },
+    {
+      "code": "DOH",
+      "city": "Doha"
+    },
+    {
+      "code": "DXB",
+      "city": "Dubai"
+    },
+    {
+      "code": "FRA",
+      "city": "Francoforte sul Meno"
+    },
+    {
+      "code": "HAN",
+      "city": "Hanoi"
+    },
+    {
+      "code": "HEL",
+      "city": "Helsinki"
+    },
+    {
+      "code": "HKG",
+      "city": "Hong Kong"
+    },
+    {
+      "code": "IST",
+      "city": "Istanbul"
+    },
+    {
+      "code": "LHR",
+      "city": "Londra"
+    },
+    {
+      "code": "MAD",
+      "city": "Madrid"
+    },
+    {
+      "code": "MCT",
+      "city": "Mascate"
+    },
+    {
+      "code": "MUC",
+      "city": "Monaco di Baviera"
+    },
+    {
+      "code": "YUL",
+      "city": "Montréal"
+    },
+    {
+      "code": "EWR",
+      "city": "Newark"
+    },
+    {
+      "code": "DEL",
+      "city": "Nuova Delhi"
+    },
+    {
+      "code": "KIX",
+      "city": "Osaka"
+    },
+    {
+      "code": "CDG",
+      "city": "Parigi"
+    },
+    {
+      "code": "PEK",
+      "city": "Pechino"
+    },
+    {
+      "code": "PKX",
+      "city": "Pechino"
+    },
+    {
+      "code": "PVG",
+      "city": "Shanghai"
+    },
+    {
+      "code": "SZX",
+      "city": "Shenzhen"
+    },
+    {
+      "code": "SIN",
+      "city": "Singapore"
+    },
+    {
+      "code": "ARN",
+      "city": "Stoccolma"
+    },
+    {
+      "code": "TPE",
+      "city": "Taipei"
+    },
+    {
+      "code": "KUL",
+      "city": "Territorio Federale di Kuala Lumpur"
+    },
+    {
+      "code": "TSN",
+      "city": "Tientsin"
+    },
+    {
+      "code": "NRT",
+      "city": "Tokyo"
+    },
+    {
+      "code": "HND",
+      "city": "Tokyo"
+    },
+    {
+      "code": "YYZ",
+      "city": "Toronto"
+    },
+    {
+      "code": "TAO",
+      "city": "Tsingtao"
+    },
+    {
+      "code": "UBN",
+      "city": "Ulan Bator"
+    },
+    {
+      "code": "YVR",
+      "city": "Vancouver"
+    },
+    {
+      "code": "WAW",
+      "city": "Varsavia"
+    },
+    {
+      "code": "ZRH",
+      "city": "Zurigo"
+    }
+  ],
+  "baggagePolicyUrls": [
+    {
+      "code": "AC",
+      "airline": "Air Canada",
+      "url": "https://www.aircanada.com/it/it/aco/home/plan/baggage/checked.html"
+    },
+    {
+      "code": "CA",
+      "airline": "Air China",
+      "url": "https://www.airchina.it/CAPortal/dyn/portal/DisplayPage?LANGUAGE=IT&COUNTRY_SITE=IT&SITE=B000CA00&PAGE=TYGD"
+    },
+    {
+      "code": "EN",
+      "airline": "Air Dolomiti",
+      "url": "https://www.airdolomiti.it/bagagli/franchigia"
+    },
+    {
+      "code": "UX",
+      "airline": "Air Europa",
+      "url": "https://www.aireuropa.com/it/it/aea/informazioni-per-volare/bagagli"
+    },
+    {
+      "code": "AF",
+      "airline": "Air France",
+      "url": "https://wwws.airfrance.it/information/bagages"
+    },
+    {
+      "code": "AI",
+      "airline": "Air India",
+      "url": "https://www.airindia.com/in/en/travel-information/baggage-guidelines.html"
+    },
+    {
+      "code": "BA",
+      "airline": "British Airways",
+      "url": "http://www.britishairways.com/it-it/information/baggage-essentials/checked-baggage-allowances"
+    },
+    {
+      "code": "CX",
+      "airline": "Cathay Pacific",
+      "url": "https://www.cathaypacific.com/cx/en_GB/baggage.html?cxsource=TOP-NAV_MANAGE_3_1"
+    },
+    {
+      "code": "MU",
+      "airline": "China Eastern",
+      "url": "https://www.ceair.com/global/en_USD/Announcement/BaggageService/FreeBaggageAllowanceandSpecifications/"
+    },
+    {
+      "code": "CZ",
+      "airline": "China Southern",
+      "url": "https://www.csair.com/mcms/mcmsNewSite/en/us/#/tourguide/luggage_service/checked_luggage/live_animals"
+    },
+    {
+      "code": "EK",
+      "airline": "Emirates",
+      "url": "https://www.emirates.com/ch/italian/before-you-fly/baggage/checked-baggage/"
+    },
+    {
+      "code": "ET",
+      "airline": "Ethiopian",
+      "url": "https://www.ethiopianairlines.com/aa/information/baggage-information/free-baggage-allowance"
+    },
+    {
+      "code": "EY",
+      "airline": "Etihad",
+      "url": "https://www.etihad.com/en/fly-etihad/baggage"
+    },
+    {
+      "code": "BR",
+      "airline": "EVA Air",
+      "url": "https://www.evaair.com/en-us/fly-prepare/baggage/"
+    },
+    {
+      "code": "AY",
+      "airline": "Finnair",
+      "url": "http://www.finnair.com/INT/GB/information-services/baggage/checked-baggage"
+    },
+    {
+      "code": "GF",
+      "airline": "Gulf Air",
+      "url": "https://www.gulfair.com/baggage/allowance"
+    },
+    {
+      "code": "IB",
+      "airline": "Iberia",
+      "url": "http://www.iberia.com/it/bagaglio/"
+    },
+    {
+      "code": "KE",
+      "airline": "Korean Air",
+      "url": "https://www.koreanair.com/us/en/footer/others/service-feeds"
+    },
+    {
+      "code": "LO",
+      "airline": "LOT",
+      "url": "http://www.lot.com/it/it/bagaglio-registrato"
+    },
+    {
+      "code": "LH",
+      "airline": "Lufthansa",
+      "url": "https://www.lufthansa.com/it/it/gepaeck"
+    },
+    {
+      "code": "MH",
+      "airline": "Malaysia Airlines",
+      "url": "https://www.malaysiaairlines.com/hq/en/plan-your-trip/baggage/checked-baggage.html"
+    },
+    {
+      "code": "OM",
+      "airline": "MIAT",
+      "url": "http://www.miat.com/pagecontent.php?pageId=49&lang=en"
+    },
+    {
+      "code": "WY",
+      "airline": "Oman Air",
+      "url": "https://www.omanair.com/gbl/en/baggage-policy"
+    },
+    {
+      "code": "QR",
+      "airline": "Qatar Airways",
+      "url": "https://www.qatarairways.com/it-it/baggage/allowance.html"
+    },
+    {
+      "code": "SK",
+      "airline": "Scandinavian Airlines",
+      "url": "https://www.flysas.com/it-en/travel-info/baggage/"
+    },
+    {
+      "code": "SQ",
+      "airline": "Singapore Airlines",
+      "url": "https://www.singaporeair.com/en_UK/travel-information/baggage-allowances/"
+    },
+    {
+      "code": "LX",
+      "airline": "SWISS",
+      "url": "https://www.swiss.com/it/it/prepare/baggage"
+    },
+    {
+      "code": "TG",
+      "airline": "THAI",
+      "url": "http://www.thaiairways.com/en/plan_my_trip/travel_information/Baggage.page?"
+    },
+    {
+      "code": "TK",
+      "airline": "Turkish Airlines",
+      "url": "https://www.turkishairlines.com/en-int/any-questions/baggage-information/"
+    },
+    {
+      "code": "UA",
+      "airline": "United",
+      "url": "https://www.united.com/en/US/fly/travel/baggage/baggage-information-and-fees.html"
+    },
+    {
+      "code": "VN",
+      "airline": "Vietnam Airlines",
+      "url": "https://www.vietnamairlines.com/vn/en/travel-information/baggage/"
+    },
+    {
+      "code": "VS",
+      "airline": "Virgin Atlantic",
+      "url": "https://www.virginatlantic.com/en-US/help/categories/070fb328-0c1c-4a04-a2bf-795834008bf1"
+    }
+  ],
+  "accessibilityUrls": [
+    {
+      "code": "AC",
+      "airline": "Air Canada",
+      "url": "https://www.aircanada.com/it/it/aco/home/plan/accessibility.html"
+    },
+    {
+      "code": "CA",
+      "airline": "Air China",
+      "url": "https://www.airchina.it/IT/IT/promotion/Disabled"
+    },
+    {
+      "code": "EN",
+      "airline": "Air Dolomiti",
+      "url": "https://www.airdolomiti.it/assistenza"
+    },
+    {
+      "code": "UX",
+      "airline": "Air Europa",
+      "url": "https://www.aireuropa.com/it/it/aea/informazioni-per-volare/passeggeri.html"
+    },
+    {
+      "code": "AF",
+      "airline": "Air France",
+      "url": "https://wwws.airfrance.it/information/passagers"
+    },
+    {
+      "code": "AI",
+      "airline": "Air India",
+      "url": "https://www.airindia.com/in/en/travel-information/health-medical-assistance.html"
+    },
+    {
+      "code": "BA",
+      "airline": "British Airways",
+      "url": "https://www.britishairways.com/it-gb/information/disability-assistance"
+    },
+    {
+      "code": "CX",
+      "airline": "Cathay Pacific",
+      "url": "https://www.cathaypacific.com/cx/it_IT/prepare-trip/help-for-passengers.html"
+    },
+    {
+      "code": "MU",
+      "airline": "China Eastern",
+      "url": "https://it.ceair.com/newCMS/it/it/content/it_Footer/AboutMoreInfomation/201904/t20190411_6442.html"
+    },
+    {
+      "code": "CZ",
+      "airline": "China Southern",
+      "url": "https://www.csair.com/mcms/mcmsNewSite/en/us/#/tourguide/special_passenger"
+    },
+    {
+      "code": "EK",
+      "airline": "Emirates",
+      "url": "https://www.emirates.com/it/italian/before-you-fly/health/accessible-travel/"
+    },
+    {
+      "code": "ET",
+      "airline": "Ethiopian",
+      "url": "https://www.ethiopianairlines.com/it/information/special-needs"
+    },
+    {
+      "code": "EY",
+      "airline": "Etihad",
+      "url": "https://www.etihad.com/it-it/manage/special-assistance"
+    },
+    {
+      "code": "BR",
+      "airline": "EVA Air",
+      "url": "https://www.evaair.com/it-it/fly-prepare/special-assistance-and-inquiry/"
+    },
+    {
+      "code": "AY",
+      "airline": "Finnair",
+      "url": "https://www.finnair.com/it-it/assistenza-speciale-ed-esigenze-sanitarie"
+    },
+    {
+      "code": "GF",
+      "airline": "Gulf Air",
+      "url": "https://www.gulfair.com/en/help/help-center"
+    },
+    {
+      "code": "IB",
+      "airline": "Iberia",
+      "url": "https://www.iberia.com/it/volare-con-iberia/necessita-speciali/"
+    },
+    {
+      "code": "KE",
+      "airline": "Korean Air",
+      "url": "https://www.koreanair.com/it/it/airport/assistance/special-needs"
+    },
+    {
+      "code": "LO",
+      "airline": "LOT",
+      "url": "https://www.lot.com/it/it/journey/special-services"
+    },
+    {
+      "code": "LH",
+      "airline": "Lufthansa",
+      "url": "https://www.lufthansa.com/it/it/viaggiare-con-esigenze-speciali"
+    },
+    {
+      "code": "MH",
+      "airline": "Malaysia Airlines",
+      "url": "https://www.malaysiaairlines.com/my/en/travel-info/mhguardian.html"
+    },
+    {
+      "code": "OM",
+      "airline": "MIAT",
+      "url": "https://www.miat.com/pagecontent.php?lang=en&pageId=60"
+    },
+    {
+      "code": "WY",
+      "airline": "Oman Air",
+      "url": "https://www.omanair.com/en/special-services"
+    },
+    {
+      "code": "QR",
+      "airline": "Qatar Airways",
+      "url": "https://www.qatarairways.com/it-it/services-special.html"
+    },
+    {
+      "code": "SK",
+      "airline": "Scandinavian Airlines",
+      "url": "https://www.flysas.com/en/travel-info/assistance"
+    },
+    {
+      "code": "SQ",
+      "airline": "Singapore Airlines",
+      "url": "https://www.singaporeair.com/it_IT/it/travel-info/special-assistance/"
+    },
+    {
+      "code": "LX",
+      "airline": "SWISS",
+      "url": "https://www.swiss.com/ch/it/prepare/special-care"
+    },
+    {
+      "code": "TG",
+      "airline": "THAI",
+      "url": "https://www.thaiairways.com/it_IT/pianifica/informazioni_di_viaggio/special_request_assistance.page"
+    },
+    {
+      "code": "TK",
+      "airline": "Turkish Airlines",
+      "url": "https://www.turkishairlines.com/it-int/any-questions/special-assistance-for-passengers/"
+    },
+    {
+      "code": "UA",
+      "airline": "United",
+      "url": "https://www.united.com/en/us/fly/travel/accessibility-and-assistance.html"
+    },
+    {
+      "code": "VN",
+      "airline": "Vietnam Airlines",
+      "url": "https://www.vietnamairlines.com/go/en/buy-tickets-other-products/special-services"
+    },
+    {
+      "code": "VS",
+      "airline": "Virgin Atlantic",
+      "url": "https://help.virginatlantic.com/gb/en/special-assistance.html"
+    }
+  ],
+  "flightsDelivered": 10
+},
+{
+  "price": 1328,
+  "checkedBagsIncluded": 0,
+  "carryOnBagsIncluded": 2,
+  "airlineCode": "multi",
+  "airlineName": "Air Dolomiti",
+  "departureAirport": "MXP",
+  "departureAirportName": "Aeroporto di Milano Malpensa",
+  "departureTime": "2027-09-03T13:05:00+02:00",
+  "arrivalAirport": "ICN",
+  "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+  "arrivalTime": "2027-09-04T09:55:00+09:00",
+  "durationMinutes": 830,
+  "stops": 1,
+  "legs": [
+    {
+      "airlineCode": "EN",
+      "airlineName": "Air Dolomiti",
+      "flightNumber": "1861",
+      "operatedBy": null,
+      "departureAirport": "MXP",
+      "departureAirportName": "Aeroporto di Milano Malpensa",
+      "departureTime": "2027-09-03T13:05:00+02:00",
+      "arrivalAirport": "MUC",
+      "arrivalAirportName": "Aeroporto di Monaco di Baviera",
+      "arrivalTime": "2027-09-03T14:15:00+02:00",
+      "durationMinutes": 70,
+      "aircraft": "Embraer 195",
+      "legroom": "76 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 140372,
+      "codeshares": [
+        {
+          "airlineCode": "LH",
+          "flightNumber": "4959",
+          "airlineName": "Lufthansa"
+        },
+        {
+          "airlineCode": "AZ",
+          "flightNumber": "7450",
+          "airlineName": "ITA"
+        }
+      ],
+      "amenityCodes": {}
+    },
+    {
+      "airlineCode": "LH",
+      "airlineName": "Lufthansa",
+      "flightNumber": "718",
+      "operatedBy": null,
+      "departureAirport": "MUC",
+      "departureAirportName": "Aeroporto di Monaco di Baviera",
+      "departureTime": "2027-09-03T15:55:00+02:00",
+      "arrivalAirport": "ICN",
+      "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+      "arrivalTime": "2027-09-04T09:55:00+09:00",
+      "durationMinutes": 660,
+      "aircraft": "Airbus A350",
+      "legroom": "79 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 928102,
+      "codeshares": [
+        {
+          "airlineCode": "AZ",
+          "flightNumber": "4752",
+          "airlineName": "ITA"
+        }
+      ],
+      "amenityCodes": {
+        "1": true,
+        "9": true,
+        "11": 3
+      }
+    }
+  ],
+  "layovers": [
+    {
+      "durationMinutes": 100,
+      "airport": "MUC",
+      "airportName": "Aeroporto di Monaco di Baviera",
+      "city": "Monaco di Baviera"
+    }
+  ],
+  "operatingAirlines": [
+    "ITA"
+  ],
+  "emissionsGrams": 1068000,
+  "emissionsLowestGrams": 1263000,
+  "emissionsTypicalGrams": 1414000,
+  "emissionsVsTypicalPercent": -15,
+  "isBestFlight": true,
+  "bookingToken": "CjRIRm1vektCYUJJTm9BTjh3NndCRy0tLS0tLS0tLW9rZ3MxOEFBQUFBR3NMWE9VSlZYN3dBEgxFTjE4NjF8TEg3MTgaCwi0jQgQAhoDRVVSOBxw9O8I",
+  "itineraryId": "DED9S",
+  "recordType": "flight",
+  "pricePerPassenger": 664,
+  "origin": "MXP",
+  "destination": "ICN",
+  "departureDate": "2027-09-03",
+  "returnDate": "2027-09-17",
+  "currency": "EUR",
+  "market": "it",
+  "cabinClass": "economy",
+  "tripType": "round_trip",
+  "travellerCount": 2,
+  "googleFlightsUrl": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA5LTAzagcIARIDTVhQcgcIARIDSUNOGh4SCjIwMjctMDktMTdqBwgBEgNJQ05yBwgBEgNNWFBAAUABSAFwAYIBCwj___________8BmAEB&hl=it&gl=it&curr=EUR",
+  "flightsAvailable": 94
+},
+{
+  "price": 1458,
+  "checkedBagsIncluded": 0,
+  "carryOnBagsIncluded": 2,
+  "airlineCode": "EY",
+  "airlineName": "Etihad",
+  "departureAirport": "MXP",
+  "departureAirportName": "Aeroporto di Milano Malpensa",
+  "departureTime": "2027-09-03T11:40:00+02:00",
+  "arrivalAirport": "ICN",
+  "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+  "arrivalTime": "2027-09-04T10:50:00+09:00",
+  "durationMinutes": 970,
+  "stops": 1,
+  "legs": [
+    {
+      "airlineCode": "EY",
+      "airlineName": "Etihad",
+      "flightNumber": "82",
+      "operatedBy": null,
+      "departureAirport": "MXP",
+      "departureAirportName": "Aeroporto di Milano Malpensa",
+      "departureTime": "2027-09-03T11:40:00+02:00",
+      "arrivalAirport": "AUH",
+      "arrivalAirportName": "Zayed International Airport",
+      "arrivalTime": "2027-09-03T19:40:00+04:00",
+      "durationMinutes": 360,
+      "aircraft": "Airbus A350",
+      "legroom": "79 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 571486,
+      "codeshares": [],
+      "amenityCodes": {
+        "5": true,
+        "9": true,
+        "11": 3
+      }
+    },
+    {
+      "airlineCode": "EY",
+      "airlineName": "Etihad",
+      "flightNumber": "822",
+      "operatedBy": null,
+      "departureAirport": "AUH",
+      "departureAirportName": "Zayed International Airport",
+      "departureTime": "2027-09-03T21:10:00+04:00",
+      "arrivalAirport": "ICN",
+      "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+      "arrivalTime": "2027-09-04T10:50:00+09:00",
+      "durationMinutes": 520,
+      "aircraft": "Airbus A350",
+      "legroom": "79 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 735836,
+      "codeshares": [],
+      "amenityCodes": {
+        "5": true,
+        "9": true,
+        "11": 3
+      }
+    }
+  ],
+  "layovers": [
+    {
+      "durationMinutes": 90,
+      "airport": "AUH",
+      "airportName": "Zayed International Airport",
+      "city": "Abu Dhabi"
+    }
+  ],
+  "operatingAirlines": [],
+  "emissionsGrams": 1307000,
+  "emissionsLowestGrams": 1263000,
+  "emissionsTypicalGrams": 1414000,
+  "emissionsVsTypicalPercent": 3,
+  "isBestFlight": true,
+  "bookingToken": "CjRIRm1vektCYUJJTm9BTjh3NndCRy0tLS0tLS0tLW9rZ3MxOEFBQUFBR3NMWE9VSlZYN3dBEgpFWTgyfEVZODIyGgsI6vIIEAIaA0VVUjgccPveCQ==",
+  "itineraryId": "tX9OZ",
+  "recordType": "flight",
+  "pricePerPassenger": 729,
+  "origin": "MXP",
+  "destination": "ICN",
+  "departureDate": "2027-09-03",
+  "returnDate": "2027-09-17",
+  "currency": "EUR",
+  "market": "it",
+  "cabinClass": "economy",
+  "tripType": "round_trip",
+  "travellerCount": 2,
+  "googleFlightsUrl": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA5LTAzagcIARIDTVhQcgcIARIDSUNOGh4SCjIwMjctMDktMTdqBwgBEgNJQ05yBwgBEgNNWFBAAUABSAFwAYIBCwj___________8BmAEB&hl=it&gl=it&curr=EUR",
+  "flightsAvailable": 94
+},
+{
+  "price": 1765,
+  "checkedBagsIncluded": 0,
+  "carryOnBagsIncluded": 2,
+  "airlineCode": "KE",
+  "airlineName": "Korean Air",
+  "departureAirport": "MXP",
+  "departureAirportName": "Aeroporto di Milano Malpensa",
+  "departureTime": "2027-09-03T22:00:00+02:00",
+  "arrivalAirport": "ICN",
+  "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+  "arrivalTime": "2027-09-04T16:35:00+09:00",
+  "durationMinutes": 695,
+  "stops": 0,
+  "legs": [
+    {
+      "airlineCode": "KE",
+      "airlineName": "Korean Air",
+      "flightNumber": "928",
+      "operatedBy": null,
+      "departureAirport": "MXP",
+      "departureAirportName": "Aeroporto di Milano Malpensa",
+      "departureTime": "2027-09-03T22:00:00+02:00",
+      "arrivalAirport": "ICN",
+      "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+      "arrivalTime": "2027-09-04T16:35:00+09:00",
+      "durationMinutes": 695,
+      "aircraft": "Airbus A350",
+      "legroom": "81 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 3,
+      "emissionsGrams": 1095014,
+      "codeshares": [],
+      "amenityCodes": {
+        "1": true,
+        "9": true,
+        "12": 2
+      }
+    }
+  ],
+  "layovers": [],
+  "operatingAirlines": [],
+  "emissionsGrams": 1095000,
+  "emissionsLowestGrams": 1263000,
+  "emissionsTypicalGrams": 1414000,
+  "emissionsVsTypicalPercent": -13,
+  "isBestFlight": true,
+  "bookingToken": "CjRIRm1vektCYUJJTm9BTjh3NndCRy0tLS0tLS0tLW9rZ3MxOEFBQUFBR3NMWE9VSlZYN3dBEgVLRTkyOBoLCJ7iChACGgNFVVI4HHCN5Qs=",
+  "itineraryId": "Mn2xlf",
+  "recordType": "flight",
+  "pricePerPassenger": 882.5,
+  "origin": "MXP",
+  "destination": "ICN",
+  "departureDate": "2027-09-03",
+  "returnDate": "2027-09-17",
+  "currency": "EUR",
+  "market": "it",
+  "cabinClass": "economy",
+  "tripType": "round_trip",
+  "travellerCount": 2,
+  "googleFlightsUrl": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA5LTAzagcIARIDTVhQcgcIARIDSUNOGh4SCjIwMjctMDktMTdqBwgBEgNJQ05yBwgBEgNNWFBAAUABSAFwAYIBCwj___________8BmAEB&hl=it&gl=it&curr=EUR",
+  "flightsAvailable": 94
+},
+{
+  "price": 1328,
+  "checkedBagsIncluded": 0,
+  "carryOnBagsIncluded": 2,
+  "airlineCode": "multi",
+  "airlineName": "Air Dolomiti",
+  "departureAirport": "MXP",
+  "departureAirportName": "Aeroporto di Milano Malpensa",
+  "departureTime": "2027-09-03T06:10:00+02:00",
+  "arrivalAirport": "ICN",
+  "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+  "arrivalTime": "2027-09-04T09:55:00+09:00",
+  "durationMinutes": 1245,
+  "stops": 1,
+  "legs": [
+    {
+      "airlineCode": "EN",
+      "airlineName": "Air Dolomiti",
+      "flightNumber": "1863",
+      "operatedBy": null,
+      "departureAirport": "MXP",
+      "departureAirportName": "Aeroporto di Milano Malpensa",
+      "departureTime": "2027-09-03T06:10:00+02:00",
+      "arrivalAirport": "MUC",
+      "arrivalAirportName": "Aeroporto di Monaco di Baviera",
+      "arrivalTime": "2027-09-03T07:20:00+02:00",
+      "durationMinutes": 70,
+      "aircraft": "Embraer 195",
+      "legroom": "76 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 140372,
+      "codeshares": [
+        {
+          "airlineCode": "LH",
+          "flightNumber": "4961",
+          "airlineName": "Lufthansa"
+        },
+        {
+          "airlineCode": "AZ",
+          "flightNumber": "7454",
+          "airlineName": "ITA"
+        }
+      ],
+      "amenityCodes": {}
+    },
+    {
+      "airlineCode": "LH",
+      "airlineName": "Lufthansa",
+      "flightNumber": "718",
+      "operatedBy": null,
+      "departureAirport": "MUC",
+      "departureAirportName": "Aeroporto di Monaco di Baviera",
+      "departureTime": "2027-09-03T15:55:00+02:00",
+      "arrivalAirport": "ICN",
+      "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+      "arrivalTime": "2027-09-04T09:55:00+09:00",
+      "durationMinutes": 660,
+      "aircraft": "Airbus A350",
+      "legroom": "79 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 928102,
+      "codeshares": [
+        {
+          "airlineCode": "AZ",
+          "flightNumber": "4752",
+          "airlineName": "ITA"
+        }
+      ],
+      "amenityCodes": {
+        "1": true,
+        "9": true,
+        "11": 3
+      }
+    }
+  ],
+  "layovers": [
+    {
+      "durationMinutes": 515,
+      "airport": "MUC",
+      "airportName": "Aeroporto di Monaco di Baviera",
+      "city": "Monaco di Baviera"
+    }
+  ],
+  "operatingAirlines": [
+    "ITA"
+  ],
+  "emissionsGrams": 1068000,
+  "emissionsLowestGrams": 1263000,
+  "emissionsTypicalGrams": 1414000,
+  "emissionsVsTypicalPercent": -15,
+  "isBestFlight": false,
+  "bookingToken": "CjRIRm1vektCYUJJTm9BTjh3NndCRy0tLS0tLS0tLW9rZ3MxOEFBQUFBR3NMWE9VSlZYN3dBEgxFTjE4NjN8TEg3MTgaCwi0jQgQAhoDRVVSOBxw9O8I",
+  "itineraryId": "wUoTmb",
+  "recordType": "flight",
+  "pricePerPassenger": 664,
+  "origin": "MXP",
+  "destination": "ICN",
+  "departureDate": "2027-09-03",
+  "returnDate": "2027-09-17",
+  "currency": "EUR",
+  "market": "it",
+  "cabinClass": "economy",
+  "tripType": "round_trip",
+  "travellerCount": 2,
+  "googleFlightsUrl": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA5LTAzagcIARIDTVhQcgcIARIDSUNOGh4SCjIwMjctMDktMTdqBwgBEgNJQ05yBwgBEgNNWFBAAUABSAFwAYIBCwj___________8BmAEB&hl=it&gl=it&curr=EUR",
+  "flightsAvailable": 94
+},
+{
+  "price": 1328,
+  "checkedBagsIncluded": 0,
+  "carryOnBagsIncluded": 2,
+  "airlineCode": "multi",
+  "airlineName": "Air Dolomiti",
+  "departureAirport": "MXP",
+  "departureAirportName": "Aeroporto di Milano Malpensa",
+  "departureTime": "2027-09-03T08:50:00+02:00",
+  "arrivalAirport": "ICN",
+  "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+  "arrivalTime": "2027-09-04T09:55:00+09:00",
+  "durationMinutes": 1085,
+  "stops": 1,
+  "legs": [
+    {
+      "airlineCode": "EN",
+      "airlineName": "Air Dolomiti",
+      "flightNumber": "1859",
+      "operatedBy": null,
+      "departureAirport": "MXP",
+      "departureAirportName": "Aeroporto di Milano Malpensa",
+      "departureTime": "2027-09-03T08:50:00+02:00",
+      "arrivalAirport": "MUC",
+      "arrivalAirportName": "Aeroporto di Monaco di Baviera",
+      "arrivalTime": "2027-09-03T10:00:00+02:00",
+      "durationMinutes": 70,
+      "aircraft": "Embraer 195",
+      "legroom": "76 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 140372,
+      "codeshares": [
+        {
+          "airlineCode": "LH",
+          "flightNumber": "4957",
+          "airlineName": "Lufthansa"
+        },
+        {
+          "airlineCode": "AZ",
+          "flightNumber": "7456",
+          "airlineName": "ITA"
+        }
+      ],
+      "amenityCodes": {}
+    },
+    {
+      "airlineCode": "LH",
+      "airlineName": "Lufthansa",
+      "flightNumber": "718",
+      "operatedBy": null,
+      "departureAirport": "MUC",
+      "departureAirportName": "Aeroporto di Monaco di Baviera",
+      "departureTime": "2027-09-03T15:55:00+02:00",
+      "arrivalAirport": "ICN",
+      "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+      "arrivalTime": "2027-09-04T09:55:00+09:00",
+      "durationMinutes": 660,
+      "aircraft": "Airbus A350",
+      "legroom": "79 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 928102,
+      "codeshares": [
+        {
+          "airlineCode": "AZ",
+          "flightNumber": "4752",
+          "airlineName": "ITA"
+        }
+      ],
+      "amenityCodes": {
+        "1": true,
+        "9": true,
+        "11": 3
+      }
+    }
+  ],
+  "layovers": [
+    {
+      "durationMinutes": 355,
+      "airport": "MUC",
+      "airportName": "Aeroporto di Monaco di Baviera",
+      "city": "Monaco di Baviera"
+    }
+  ],
+  "operatingAirlines": [
+    "ITA"
+  ],
+  "emissionsGrams": 1068000,
+  "emissionsLowestGrams": 1263000,
+  "emissionsTypicalGrams": 1414000,
+  "emissionsVsTypicalPercent": -15,
+  "isBestFlight": false,
+  "bookingToken": "CjRIRm1vektCYUJJTm9BTjh3NndCRy0tLS0tLS0tLW9rZ3MxOEFBQUFBR3NMWE9VSlZYN3dBEgxFTjE4NTl8TEg3MTgaCwi0jQgQAhoDRVVSOBxw9O8I",
+  "itineraryId": "MN7N3",
+  "recordType": "flight",
+  "pricePerPassenger": 664,
+  "origin": "MXP",
+  "destination": "ICN",
+  "departureDate": "2027-09-03",
+  "returnDate": "2027-09-17",
+  "currency": "EUR",
+  "market": "it",
+  "cabinClass": "economy",
+  "tripType": "round_trip",
+  "travellerCount": 2,
+  "googleFlightsUrl": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA5LTAzagcIARIDTVhQcgcIARIDSUNOGh4SCjIwMjctMDktMTdqBwgBEgNJQ05yBwgBEgNNWFBAAUABSAFwAYIBCwj___________8BmAEB&hl=it&gl=it&curr=EUR",
+  "flightsAvailable": 94
+},
+{
+  "price": 1387,
+  "checkedBagsIncluded": 0,
+  "carryOnBagsIncluded": 2,
+  "airlineCode": "multi",
+  "airlineName": "Air Dolomiti",
+  "departureAirport": "MXP",
+  "departureAirportName": "Aeroporto di Milano Malpensa",
+  "departureTime": "2027-09-03T06:00:00+02:00",
+  "arrivalAirport": "ICN",
+  "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+  "arrivalTime": "2027-09-04T09:55:00+09:00",
+  "durationMinutes": 1255,
+  "stops": 2,
+  "legs": [
+    {
+      "airlineCode": "EN",
+      "airlineName": "Air Dolomiti",
+      "flightNumber": "257",
+      "operatedBy": null,
+      "departureAirport": "MXP",
+      "departureAirportName": "Aeroporto di Milano Malpensa",
+      "departureTime": "2027-09-03T06:00:00+02:00",
+      "arrivalAirport": "FRA",
+      "arrivalAirportName": "Aeroporto di Francoforte sul Meno",
+      "arrivalTime": "2027-09-03T07:20:00+02:00",
+      "durationMinutes": 80,
+      "aircraft": "Embraer 195",
+      "legroom": "76 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 157190,
+      "codeshares": [
+        {
+          "airlineCode": "LH",
+          "flightNumber": "4903",
+          "airlineName": "Lufthansa"
+        }
+      ],
+      "amenityCodes": {}
+    },
+    {
+      "airlineCode": "LH",
+      "airlineName": "Lufthansa",
+      "flightNumber": "102",
+      "operatedBy": null,
+      "departureAirport": "FRA",
+      "departureAirportName": "Aeroporto di Francoforte sul Meno",
+      "departureTime": "2027-09-03T10:15:00+02:00",
+      "arrivalAirport": "MUC",
+      "arrivalAirportName": "Aeroporto di Monaco di Baviera",
+      "arrivalTime": "2027-09-03T11:10:00+02:00",
+      "durationMinutes": 55,
+      "aircraft": "Airbus A321",
+      "legroom": "76 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 107654,
+      "codeshares": [],
+      "amenityCodes": {
+        "11": 3
+      }
+    },
+    {
+      "airlineCode": "LH",
+      "airlineName": "Lufthansa",
+      "flightNumber": "718",
+      "operatedBy": null,
+      "departureAirport": "MUC",
+      "departureAirportName": "Aeroporto di Monaco di Baviera",
+      "departureTime": "2027-09-03T15:55:00+02:00",
+      "arrivalAirport": "ICN",
+      "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+      "arrivalTime": "2027-09-04T09:55:00+09:00",
+      "durationMinutes": 660,
+      "aircraft": "Airbus A350",
+      "legroom": "79 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 928102,
+      "codeshares": [],
+      "amenityCodes": {
+        "1": true,
+        "9": true,
+        "11": 3
+      }
+    }
+  ],
+  "layovers": [
+    {
+      "durationMinutes": 175,
+      "airport": "FRA",
+      "airportName": "Aeroporto di Francoforte sul Meno",
+      "city": "Francoforte sul Meno"
+    },
+    {
+      "durationMinutes": 285,
+      "airport": "MUC",
+      "airportName": "Aeroporto di Monaco di Baviera",
+      "city": "Monaco di Baviera"
+    }
+  ],
+  "operatingAirlines": [],
+  "emissionsGrams": 1193000,
+  "emissionsLowestGrams": 1263000,
+  "emissionsTypicalGrams": 1414000,
+  "emissionsVsTypicalPercent": -6,
+  "isBestFlight": false,
+  "bookingToken": "CjRIRm1vektCYUJJTm9BTjh3NndCRy0tLS0tLS0tLW9rZ3MxOEFBQUFBR3NMWE9VSlZYN3dBEhFFTjI1N3xMSDEwMnxMSDcxOBoLCPa6CBACGgNFVVI4HHDfoQk=",
+  "itineraryId": "cA99O",
+  "recordType": "flight",
+  "pricePerPassenger": 693.5,
+  "origin": "MXP",
+  "destination": "ICN",
+  "departureDate": "2027-09-03",
+  "returnDate": "2027-09-17",
+  "currency": "EUR",
+  "market": "it",
+  "cabinClass": "economy",
+  "tripType": "round_trip",
+  "travellerCount": 2,
+  "googleFlightsUrl": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA5LTAzagcIARIDTVhQcgcIARIDSUNOGh4SCjIwMjctMDktMTdqBwgBEgNJQ05yBwgBEgNNWFBAAUABSAFwAYIBCwj___________8BmAEB&hl=it&gl=it&curr=EUR",
+  "flightsAvailable": 94
+},
+{
+  "price": 1387,
+  "checkedBagsIncluded": 0,
+  "carryOnBagsIncluded": 2,
+  "airlineCode": "multi",
+  "airlineName": "Air Dolomiti",
+  "departureAirport": "MXP",
+  "departureAirportName": "Aeroporto di Milano Malpensa",
+  "departureTime": "2027-09-03T06:00:00+02:00",
+  "arrivalAirport": "ICN",
+  "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+  "arrivalTime": "2027-09-04T09:55:00+09:00",
+  "durationMinutes": 1255,
+  "stops": 2,
+  "legs": [
+    {
+      "airlineCode": "EN",
+      "airlineName": "Air Dolomiti",
+      "flightNumber": "257",
+      "operatedBy": null,
+      "departureAirport": "MXP",
+      "departureAirportName": "Aeroporto di Milano Malpensa",
+      "departureTime": "2027-09-03T06:00:00+02:00",
+      "arrivalAirport": "FRA",
+      "arrivalAirportName": "Aeroporto di Francoforte sul Meno",
+      "arrivalTime": "2027-09-03T07:20:00+02:00",
+      "durationMinutes": 80,
+      "aircraft": "Embraer 195",
+      "legroom": "76 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 157190,
+      "codeshares": [
+        {
+          "airlineCode": "LH",
+          "flightNumber": "4903",
+          "airlineName": "Lufthansa"
+        }
+      ],
+      "amenityCodes": {}
+    },
+    {
+      "airlineCode": "LH",
+      "airlineName": "Lufthansa",
+      "flightNumber": "106",
+      "operatedBy": null,
+      "departureAirport": "FRA",
+      "departureAirportName": "Aeroporto di Francoforte sul Meno",
+      "departureTime": "2027-09-03T12:15:00+02:00",
+      "arrivalAirport": "MUC",
+      "arrivalAirportName": "Aeroporto di Monaco di Baviera",
+      "arrivalTime": "2027-09-03T13:10:00+02:00",
+      "durationMinutes": 55,
+      "aircraft": "Airbus A321",
+      "legroom": "76 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 107654,
+      "codeshares": [],
+      "amenityCodes": {
+        "11": 3
+      }
+    },
+    {
+      "airlineCode": "LH",
+      "airlineName": "Lufthansa",
+      "flightNumber": "718",
+      "operatedBy": null,
+      "departureAirport": "MUC",
+      "departureAirportName": "Aeroporto di Monaco di Baviera",
+      "departureTime": "2027-09-03T15:55:00+02:00",
+      "arrivalAirport": "ICN",
+      "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+      "arrivalTime": "2027-09-04T09:55:00+09:00",
+      "durationMinutes": 660,
+      "aircraft": "Airbus A350",
+      "legroom": "79 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 928102,
+      "codeshares": [],
+      "amenityCodes": {
+        "1": true,
+        "9": true,
+        "11": 3
+      }
+    }
+  ],
+  "layovers": [
+    {
+      "durationMinutes": 295,
+      "airport": "FRA",
+      "airportName": "Aeroporto di Francoforte sul Meno",
+      "city": "Francoforte sul Meno"
+    },
+    {
+      "durationMinutes": 165,
+      "airport": "MUC",
+      "airportName": "Aeroporto di Monaco di Baviera",
+      "city": "Monaco di Baviera"
+    }
+  ],
+  "operatingAirlines": [],
+  "emissionsGrams": 1193000,
+  "emissionsLowestGrams": 1263000,
+  "emissionsTypicalGrams": 1414000,
+  "emissionsVsTypicalPercent": -6,
+  "isBestFlight": false,
+  "bookingToken": "CjRIRm1vektCYUJJTm9BTjh3NndCRy0tLS0tLS0tLW9rZ3MxOEFBQUFBR3NMWE9VSlZYN3dBEhFFTjI1N3xMSDEwNnxMSDcxOBoLCPa6CBACGgNFVVI4HHDfoQk=",
+  "itineraryId": "MaJJM",
+  "recordType": "flight",
+  "pricePerPassenger": 693.5,
+  "origin": "MXP",
+  "destination": "ICN",
+  "departureDate": "2027-09-03",
+  "returnDate": "2027-09-17",
+  "currency": "EUR",
+  "market": "it",
+  "cabinClass": "economy",
+  "tripType": "round_trip",
+  "travellerCount": 2,
+  "googleFlightsUrl": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA5LTAzagcIARIDTVhQcgcIARIDSUNOGh4SCjIwMjctMDktMTdqBwgBEgNJQ05yBwgBEgNNWFBAAUABSAFwAYIBCwj___________8BmAEB&hl=it&gl=it&curr=EUR",
+  "flightsAvailable": 94
+},
+{
+  "price": 1387,
+  "checkedBagsIncluded": 0,
+  "carryOnBagsIncluded": 2,
+  "airlineCode": "multi",
+  "airlineName": "Air Dolomiti",
+  "departureAirport": "MXP",
+  "departureAirportName": "Aeroporto di Milano Malpensa",
+  "departureTime": "2027-09-03T06:00:00+02:00",
+  "arrivalAirport": "ICN",
+  "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+  "arrivalTime": "2027-09-04T09:55:00+09:00",
+  "durationMinutes": 1255,
+  "stops": 2,
+  "legs": [
+    {
+      "airlineCode": "EN",
+      "airlineName": "Air Dolomiti",
+      "flightNumber": "257",
+      "operatedBy": null,
+      "departureAirport": "MXP",
+      "departureAirportName": "Aeroporto di Milano Malpensa",
+      "departureTime": "2027-09-03T06:00:00+02:00",
+      "arrivalAirport": "FRA",
+      "arrivalAirportName": "Aeroporto di Francoforte sul Meno",
+      "arrivalTime": "2027-09-03T07:20:00+02:00",
+      "durationMinutes": 80,
+      "aircraft": "Embraer 195",
+      "legroom": "76 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 157190,
+      "codeshares": [
+        {
+          "airlineCode": "LH",
+          "flightNumber": "4903",
+          "airlineName": "Lufthansa"
+        }
+      ],
+      "amenityCodes": {}
+    },
+    {
+      "airlineCode": "LH",
+      "airlineName": "Lufthansa",
+      "flightNumber": "108",
+      "operatedBy": null,
+      "departureAirport": "FRA",
+      "departureAirportName": "Aeroporto di Francoforte sul Meno",
+      "departureTime": "2027-09-03T13:15:00+02:00",
+      "arrivalAirport": "MUC",
+      "arrivalAirportName": "Aeroporto di Monaco di Baviera",
+      "arrivalTime": "2027-09-03T14:10:00+02:00",
+      "durationMinutes": 55,
+      "aircraft": "Airbus A319",
+      "legroom": "76 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 115170,
+      "codeshares": [],
+      "amenityCodes": {
+        "11": 3
+      }
+    },
+    {
+      "airlineCode": "LH",
+      "airlineName": "Lufthansa",
+      "flightNumber": "718",
+      "operatedBy": null,
+      "departureAirport": "MUC",
+      "departureAirportName": "Aeroporto di Monaco di Baviera",
+      "departureTime": "2027-09-03T15:55:00+02:00",
+      "arrivalAirport": "ICN",
+      "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+      "arrivalTime": "2027-09-04T09:55:00+09:00",
+      "durationMinutes": 660,
+      "aircraft": "Airbus A350",
+      "legroom": "79 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 928102,
+      "codeshares": [],
+      "amenityCodes": {
+        "1": true,
+        "9": true,
+        "11": 3
+      }
+    }
+  ],
+  "layovers": [
+    {
+      "durationMinutes": 355,
+      "airport": "FRA",
+      "airportName": "Aeroporto di Francoforte sul Meno",
+      "city": "Francoforte sul Meno"
+    },
+    {
+      "durationMinutes": 105,
+      "airport": "MUC",
+      "airportName": "Aeroporto di Monaco di Baviera",
+      "city": "Monaco di Baviera"
+    }
+  ],
+  "operatingAirlines": [],
+  "emissionsGrams": 1200000,
+  "emissionsLowestGrams": 1263000,
+  "emissionsTypicalGrams": 1414000,
+  "emissionsVsTypicalPercent": -5,
+  "isBestFlight": false,
+  "bookingToken": "CjRIRm1vektCYUJJTm9BTjh3NndCRy0tLS0tLS0tLW9rZ3MxOEFBQUFBR3NMWE9VSlZYN3dBEhFFTjI1N3xMSDEwOHxMSDcxOBoLCPa6CBACGgNFVVI4HHDfoQk=",
+  "itineraryId": "Q1uzRb",
+  "recordType": "flight",
+  "pricePerPassenger": 693.5,
+  "origin": "MXP",
+  "destination": "ICN",
+  "departureDate": "2027-09-03",
+  "returnDate": "2027-09-17",
+  "currency": "EUR",
+  "market": "it",
+  "cabinClass": "economy",
+  "tripType": "round_trip",
+  "travellerCount": 2,
+  "googleFlightsUrl": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA5LTAzagcIARIDTVhQcgcIARIDSUNOGh4SCjIwMjctMDktMTdqBwgBEgNJQ05yBwgBEgNNWFBAAUABSAFwAYIBCwj___________8BmAEB&hl=it&gl=it&curr=EUR",
+  "flightsAvailable": 94
+},
+{
+  "price": 1387,
+  "checkedBagsIncluded": 0,
+  "carryOnBagsIncluded": 2,
+  "airlineCode": "multi",
+  "airlineName": "Air Dolomiti",
+  "departureAirport": "MXP",
+  "departureAirportName": "Aeroporto di Milano Malpensa",
+  "departureTime": "2027-09-03T06:00:00+02:00",
+  "arrivalAirport": "ICN",
+  "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+  "arrivalTime": "2027-09-04T09:55:00+09:00",
+  "durationMinutes": 1255,
+  "stops": 2,
+  "legs": [
+    {
+      "airlineCode": "EN",
+      "airlineName": "Air Dolomiti",
+      "flightNumber": "257",
+      "operatedBy": null,
+      "departureAirport": "MXP",
+      "departureAirportName": "Aeroporto di Milano Malpensa",
+      "departureTime": "2027-09-03T06:00:00+02:00",
+      "arrivalAirport": "FRA",
+      "arrivalAirportName": "Aeroporto di Francoforte sul Meno",
+      "arrivalTime": "2027-09-03T07:20:00+02:00",
+      "durationMinutes": 80,
+      "aircraft": "Embraer 195",
+      "legroom": "76 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 157190,
+      "codeshares": [
+        {
+          "airlineCode": "LH",
+          "flightNumber": "4903",
+          "airlineName": "Lufthansa"
+        }
+      ],
+      "amenityCodes": {}
+    },
+    {
+      "airlineCode": "LH",
+      "airlineName": "Lufthansa",
+      "flightNumber": "96",
+      "operatedBy": null,
+      "departureAirport": "FRA",
+      "departureAirportName": "Aeroporto di Francoforte sul Meno",
+      "departureTime": "2027-09-03T08:15:00+02:00",
+      "arrivalAirport": "MUC",
+      "arrivalAirportName": "Aeroporto di Monaco di Baviera",
+      "arrivalTime": "2027-09-03T09:10:00+02:00",
+      "durationMinutes": 55,
+      "aircraft": "Airbus A320neo",
+      "legroom": "74 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 2,
+      "emissionsGrams": 86686,
+      "codeshares": [],
+      "amenityCodes": {
+        "5": true
+      }
+    },
+    {
+      "airlineCode": "LH",
+      "airlineName": "Lufthansa",
+      "flightNumber": "718",
+      "operatedBy": null,
+      "departureAirport": "MUC",
+      "departureAirportName": "Aeroporto di Monaco di Baviera",
+      "departureTime": "2027-09-03T15:55:00+02:00",
+      "arrivalAirport": "ICN",
+      "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+      "arrivalTime": "2027-09-04T09:55:00+09:00",
+      "durationMinutes": 660,
+      "aircraft": "Airbus A350",
+      "legroom": "79 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 928102,
+      "codeshares": [],
+      "amenityCodes": {
+        "1": true,
+        "9": true,
+        "11": 3
+      }
+    }
+  ],
+  "layovers": [
+    {
+      "durationMinutes": 55,
+      "airport": "FRA",
+      "airportName": "Aeroporto di Francoforte sul Meno",
+      "city": "Francoforte sul Meno"
+    },
+    {
+      "durationMinutes": 405,
+      "airport": "MUC",
+      "airportName": "Aeroporto di Monaco di Baviera",
+      "city": "Monaco di Baviera"
+    }
+  ],
+  "operatingAirlines": [],
+  "emissionsGrams": 1172000,
+  "emissionsLowestGrams": 1263000,
+  "emissionsTypicalGrams": 1414000,
+  "emissionsVsTypicalPercent": -7,
+  "isBestFlight": false,
+  "bookingToken": "CjRIRm1vektCYUJJTm9BTjh3NndCRy0tLS0tLS0tLW9rZ3MxOEFBQUFBR3NMWE9VSlZYN3dBEhBFTjI1N3xMSDk2fExINzE4GgsI9roIEAIaA0VVUjgccN+hCQ==",
+  "itineraryId": "cW0g7b",
+  "recordType": "flight",
+  "pricePerPassenger": 693.5,
+  "origin": "MXP",
+  "destination": "ICN",
+  "departureDate": "2027-09-03",
+  "returnDate": "2027-09-17",
+  "currency": "EUR",
+  "market": "it",
+  "cabinClass": "economy",
+  "tripType": "round_trip",
+  "travellerCount": 2,
+  "googleFlightsUrl": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA5LTAzagcIARIDTVhQcgcIARIDSUNOGh4SCjIwMjctMDktMTdqBwgBEgNJQ05yBwgBEgNNWFBAAUABSAFwAYIBCwj___________8BmAEB&hl=it&gl=it&curr=EUR",
+  "flightsAvailable": 94
+},
+{
+  "price": 1387,
+  "checkedBagsIncluded": 0,
+  "carryOnBagsIncluded": 2,
+  "airlineCode": "LH",
+  "airlineName": "Lufthansa",
+  "departureAirport": "MXP",
+  "departureAirportName": "Aeroporto di Milano Malpensa",
+  "departureTime": "2027-09-03T08:55:00+02:00",
+  "arrivalAirport": "ICN",
+  "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+  "arrivalTime": "2027-09-04T09:55:00+09:00",
+  "durationMinutes": 1080,
+  "stops": 2,
+  "legs": [
+    {
+      "airlineCode": "LH",
+      "airlineName": "Lufthansa",
+      "flightNumber": "247",
+      "operatedBy": null,
+      "departureAirport": "MXP",
+      "departureAirportName": "Aeroporto di Milano Malpensa",
+      "departureTime": "2027-09-03T08:55:00+02:00",
+      "arrivalAirport": "FRA",
+      "arrivalAirportName": "Aeroporto di Francoforte sul Meno",
+      "arrivalTime": "2027-09-03T10:15:00+02:00",
+      "durationMinutes": 80,
+      "aircraft": "Airbus A321",
+      "legroom": "76 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 141118,
+      "codeshares": [],
+      "amenityCodes": {
+        "11": 3
+      }
+    },
+    {
+      "airlineCode": "LH",
+      "airlineName": "Lufthansa",
+      "flightNumber": "108",
+      "operatedBy": null,
+      "departureAirport": "FRA",
+      "departureAirportName": "Aeroporto di Francoforte sul Meno",
+      "departureTime": "2027-09-03T13:15:00+02:00",
+      "arrivalAirport": "MUC",
+      "arrivalAirportName": "Aeroporto di Monaco di Baviera",
+      "arrivalTime": "2027-09-03T14:10:00+02:00",
+      "durationMinutes": 55,
+      "aircraft": "Airbus A319",
+      "legroom": "76 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 115170,
+      "codeshares": [],
+      "amenityCodes": {
+        "11": 3
+      }
+    },
+    {
+      "airlineCode": "LH",
+      "airlineName": "Lufthansa",
+      "flightNumber": "718",
+      "operatedBy": null,
+      "departureAirport": "MUC",
+      "departureAirportName": "Aeroporto di Monaco di Baviera",
+      "departureTime": "2027-09-03T15:55:00+02:00",
+      "arrivalAirport": "ICN",
+      "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+      "arrivalTime": "2027-09-04T09:55:00+09:00",
+      "durationMinutes": 660,
+      "aircraft": "Airbus A350",
+      "legroom": "79 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 928102,
+      "codeshares": [],
+      "amenityCodes": {
+        "1": true,
+        "9": true,
+        "11": 3
+      }
+    }
+  ],
+  "layovers": [
+    {
+      "durationMinutes": 180,
+      "airport": "FRA",
+      "airportName": "Aeroporto di Francoforte sul Meno",
+      "city": "Francoforte sul Meno"
+    },
+    {
+      "durationMinutes": 105,
+      "airport": "MUC",
+      "airportName": "Aeroporto di Monaco di Baviera",
+      "city": "Monaco di Baviera"
+    }
+  ],
+  "operatingAirlines": [],
+  "emissionsGrams": 1184000,
+  "emissionsLowestGrams": 1263000,
+  "emissionsTypicalGrams": 1414000,
+  "emissionsVsTypicalPercent": -6,
+  "isBestFlight": false,
+  "bookingToken": "CjRIRm1vektCYUJJTm9BTjh3NndCRy0tLS0tLS0tLW9rZ3MxOEFBQUFBR3NMWE9VSlZYN3dBEhFMSDI0N3xMSDEwOHxMSDcxOBoLCPa6CBACGgNFVVI4HHDfoQk=",
+  "itineraryId": "VRR7nd",
+  "recordType": "flight",
+  "pricePerPassenger": 693.5,
+  "origin": "MXP",
+  "destination": "ICN",
+  "departureDate": "2027-09-03",
+  "returnDate": "2027-09-17",
+  "currency": "EUR",
+  "market": "it",
+  "cabinClass": "economy",
+  "tripType": "round_trip",
+  "travellerCount": 2,
+  "googleFlightsUrl": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA5LTAzagcIARIDTVhQcgcIARIDSUNOGh4SCjIwMjctMDktMTdqBwgBEgNJQ05yBwgBEgNNWFBAAUABSAFwAYIBCwj___________8BmAEB&hl=it&gl=it&curr=EUR",
+  "flightsAvailable": 94
+}]
