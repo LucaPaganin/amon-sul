@@ -1,0 +1,186 @@
+# amon-sul — Specifica
+
+> Osservatorio deterministico dei prezzi dei voli Italia → Corea del Sud (viaggio 2027),
+> pensato sia per comprare al momento giusto sia per studiare empiricamente il
+> revenue management (RM) delle compagnie aeree.
+
+Stato: **v0.1 — decisioni prese il 2026-11-28**. Le modifiche a questo file passano da PR.
+
+---
+
+## 1. Obiettivi
+
+1. **Studio (primario per il design dei dati):** osservare come evolve il prezzo esposto
+   al variare dei giorni alla partenza (*days-to-departure*, DTD), per compagnia, classe e
+   numero di passeggeri. Si osserva l'**output** dell'RM, non i suoi input (inventario,
+   forecast): è uno studio fenomenologico.
+2. **Viaggio:** comprare i biglietti **entro maggio 2027** al prezzo migliore possibile.
+
+### Ipotesi da testare
+
+- **H1 ("di Valentina"):** comprare con molti mesi di anticipo conviene.
+  Test: il pannello resta attivo **fino alla partenza**, anche dopo l'acquisto, per
+  confrontare a posteriori il prezzo pagato con l'intera curva.
+- **H2:** i prezzi si muovono a gradini (chiusura progressiva delle classi tariffarie),
+  non in modo continuo.
+- **H3:** la differenza prezzo(2 pax)/2 − prezzo(1 pax) è un indicatore indiretto dei
+  posti residui nella classe tariffaria più bassa.
+
+## 2. Perimetro
+
+| Parametro | Valore |
+|---|---|
+| Origini | **MXP** (priorità, diretti) · **GOA** (con scalo, layover **≥ 180 min**) |
+| Destinazione | ICN |
+| Finestra viaggio | interamente in **set–nov 2027** (partenze 2027-09-01 → ~2027-11-16) |
+| Durata | **15 giorni** (vedi punti aperti per la convenzione esatta) |
+| Passeggeri | **2 adulti** (riferimento) · 1 adulto (solo pannello MXP, per H3) |
+| Classi | **economy** (riferimento) · **premium economy** (pannello MXP) |
+| Valuta / mercato | EUR · mercato IT · lingua it |
+| Orizzonte raccolta | da subito (dic 2026) **fino a fine novembre 2027** |
+
+Posti con più legroom: ancillary non visibile alle API → prezzi inseriti a mano in
+`manual/seat_prices.csv`. Metrica derivata: `economy + 2 × posto legroom` vs `premium economy`.
+
+## 3. Fonti
+
+| Fonte | Ruolo | Note |
+|---|---|---|
+| **Apify `clearpath/google-flights-scraper`** | **Primaria** (dati dello studio) | Google Flights. ~0,005 $/ricerca con risultati, run 0,001 $. Restituisce `priceHistory`, fascia tipica, numeri di volo, layover, `legroom`. |
+| **Travelpayouts Data API** | Secondaria, gratuita | Prezzi **in cache** da ricerche di utenti Aviasales. Serie separata, mai mescolata con Google. Utile come prior/sweep ampio e segnale minimo se Apify si rompe. |
+| SearchApi | Piano B (non implementato) | Da attivare solo se l'actor Apify diventa inaffidabile. |
+
+Vincolo noto dell'actor: **non espone un input "adulti"**; il numero passeggeri passa da
+`flightUrl`. Il link Google Flights viene generato **offline** (parametro protobuf `tfs`)
+→ da verificare empiricamente come primo task (M0).
+
+Tutto l'accesso all'actor passa da un **adapter sottile** (`sources/apify.py`) così da poter
+sostituire l'actor senza toccare il resto.
+
+## 4. Protocollo di campionamento
+
+### 4.1 Pannello (giornaliero, Apify)
+
+Date di partenza fisse (ritorno = partenza + durata):
+
+| Slot | Partenza | Motivo |
+|---|---|---|
+| P1 | 2027-09-03 | inizio finestra, bassa stagione |
+| P2 | 2027-10-15 | picco foliage |
+| P3 | 2027-11-05 | coda stagione |
+
+Varianti:
+
+| Origine | Varianti | Ricerche/giorno |
+|---|---|---|
+| MXP | eco·2pax · eco·1pax · PE·2pax | 3 × 3 = 9 |
+| GOA | eco·2pax (filtro layover ≥ 180 min applicato **da noi**) | 3 × 1 = 3 |
+
+Per ogni ricerca si salvano i **primi 10 itinerari** con numeri di volo: le serie
+"volo fisso" (es. KE diretto, oppure GOA via MUC con LH) si estraggono a posteriori dai
+dati, senza decidere ora quale volo seguire.
+
+### 4.2 Sweep (settimanale, Apify)
+
+Partenze **ogni 3 giorni** sull'intera finestra × {MXP, GOA} × eco·2pax ≈ 52 ricerche/settimana.
+
+### 4.3 Sweep Travelpayouts (giornaliero, gratis)
+
+Calendario prezzi per mese (set, ott, nov 2027) × {MXP, GOA} → ICN.
+
+### 4.4 Budget
+
+≈ 12/giorno × 30 + 52 × 4,3 ≈ **585 ricerche/mese ≈ 3 $** → dentro i 5 $ del piano Free Apify
+(che si blocca da solo, nessun addebito). Margine per verifiche puntuali.
+Passaggio a Starter (19 $) solo se si decide di aumentare la frequenza vicino alla partenza.
+
+## 5. Dati
+
+Formato: **CSV append-only partizionati per mese** + JSON grezzo compresso per il pannello.
+Analisi con DuckDB direttamente sui CSV.
+
+```
+config.yaml                         # rotte, date, varianti, soglie (unica fonte di verità)
+data/
+  apify/searches/YYYY-MM.csv        # 1 riga per ricerca
+  apify/itineraries/YYYY-MM.csv     # 1 riga per itinerario (top 10)
+  apify/price_history/YYYY-MM.csv   # punti priceHistory di Google per ricerca
+  travelpayouts/YYYY-MM.csv
+manual/seat_prices.csv              # unico file dati editato a mano
+raw/apify/YYYY-MM-DD/<search_id>.json.gz   # solo pannello
+reports/YYYY-Www.md                 # report settimanali AI (+ PNG)
+site/                               # dashboard statica (GitHub Pages)
+```
+
+### Schema (v1)
+
+**searches:** `search_id, fetched_at_utc, run_id, kind{panel,sweep,adhoc}, slot, origin,
+destination, departure_date, return_date, dtd, cabin, adults, max_stops, status{ok,empty,error},
+error, flights_available, price_low, price_high, typical_low, typical_high, source, schema_version`
+
+**itineraries:** `search_id, rank, itinerary_id, price_total_eur, price_per_pax_eur, airline_code,
+flight_numbers, operated_by, stops, layovers_min, min_layover_min, layover_airports,
+duration_min, legroom, is_best, passes_filters`
+
+**price_history:** `search_id, date, price_eur`
+
+**travelpayouts:** `fetched_at_utc, origin, destination, departure_date, return_date, price_eur,
+airline, transfers, found_at, endpoint`
+
+Regole:
+- `search_id` = hash deterministico di (data UTC di raccolta, parametri di ricerca) →
+  rieseguire lo stesso giorno **non duplica** righe.
+- `dtd` = `departure_date − data di raccolta` (giorni).
+- Le righe non si modificano mai. Cambi di schema → nuova `schema_version` + nota in questo file.
+- Un errore di raccolta è un **dato** (`status=error`), non un buco silenzioso.
+- Itinerari GOA con layover < 180 min si salvano comunque con `passes_filters=false`.
+
+## 6. Alert (Telegram)
+
+1. **Nuovo minimo** per chiave (origine, partenza, ritorno, classe, pax), solo su itinerari
+   con `passes_filters=true`; cooldown 24 h per chiave.
+2. **Raccolta fallita:** run in errore o 0 ricerche `ok` nel run.
+
+Altre regole (soglie assolute, % vs mediana 7 gg) solo dopo aver misurato la volatilità reale.
+
+## 7. Dashboard (GitHub Pages, da subito)
+
+Pagina statica in `site/`, deployata da GitHub Actions insieme a `data/`. Viste minime:
+- prezzo vs data di raccolta per ogni chiave del pannello (eco vs PE, 1 vs 2 pax);
+- prezzo vs DTD;
+- heatmap sweep (data partenza × data raccolta), MXP e GOA;
+- Travelpayouts come serie tratteggiata separata.
+
+## 8. Ruolo dell'AI
+
+- Raccolta, metriche e alert: **codice deterministico e versionato**. Nessun LLM nel percorso dati.
+- **Report settimanale** (attività pianificata Claude, lunedì): legge statistiche già calcolate,
+  scrive `reports/YYYY-Www.md` con grafici, ipotesi sull'RM e suggerimenti.
+- L'AI **non scrive mai in `data/`**. Modifiche a config/soglie/pannello → **PR** approvata da Luca.
+
+## 9. Infrastruttura
+
+- Repo pubblico `LucaPaganin/amon-sul`; GitHub Actions (cron UTC) + GitHub Pages.
+- Secrets: `APIFY_TOKEN`, `TRAVELPAYOUTS_TOKEN`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`.
+- Nessun servizio cloud/NAS/VPS.
+
+## 10. Milestone
+
+| # | Contenuto | Done quando |
+|---|---|---|
+| M0 | Spike: generazione `flightUrl` con N adulti + run actor reale | prezzo 1 pax ≠ 2 pax verificato e output salvato in `tests/fixtures/` |
+| M1 | Adapter Apify + scrittura CSV + idempotenza | test su fixture verdi |
+| M2 | Workflow pannello giornaliero + raw JSON | 3 giorni di dati consecutivi |
+| M3 | Sweep settimanale + Travelpayouts | primo sweep committato |
+| M4 | Alert Telegram | alert di test ricevuto |
+| M5 | Dashboard Pages | pagina online con dati reali |
+| M6 | Report settimanale AI | primo report in `reports/` |
+
+## 11. Punti aperti
+
+- **Durata:** "15 giorni" = ritorno a partenza + 14 (default proposto) o + 15?
+- **M0:** se `flightUrl` non trasmette i passeggeri, H3 si perde o va cercata un'altra fonte.
+- **Premium economy:** verificare su quali vettori/rotte esiste davvero; "non offerta" va
+  registrata come tale.
+- **Prezzi seat legroom:** raccolta manuale su Korean Air, Trinity Airways e vettori via scalo.
+- Frequenze 2027 (Korean Air post-fusione Asiana su MXP) da riverificare quando arrivano i dati.
