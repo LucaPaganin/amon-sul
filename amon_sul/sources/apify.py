@@ -12,6 +12,8 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass, field
+from datetime import timedelta
+from decimal import Decimal
 from typing import Any, Protocol
 
 from amon_sul.config import Config, SearchSpec
@@ -140,11 +142,15 @@ class ApifySource:
     def search(self, spec: SearchSpec) -> tuple[list[dict], str]:
         try:
             run = self._client.actor(ACTOR_ID).call(
-                run_input=build_run_input(spec, self._cfg), timeout_secs=self._timeout
+                run_input=build_run_input(spec, self._cfg),
+                run_timeout=timedelta(seconds=self._timeout),
+                max_total_charge_usd=Decimal("0.05"),  # tetto di sicurezza per singola ricerca
+                logger=None,
             )
-            if not run or run.get("status") != "SUCCEEDED":
-                return [], f"actor_run_{(run or {}).get('status', 'none')}".lower()
-            items = self._client.dataset(run["defaultDatasetId"]).list_items().items
-            return list(items), ""
+            status = str(getattr(run, "status", None) or "none")
+            if run is None or not status.endswith("SUCCEEDED"):
+                return [], f"actor_run_{status.split('.')[-1]}".lower()
+            items = self._client.dataset(run.default_dataset_id).list_items().items
+            return [dict(i) for i in items], ""
         except Exception as e:  # noqa: BLE001 - ogni errore diventa una riga status=error
             return [], f"{type(e).__name__}: {e}"[:300]
