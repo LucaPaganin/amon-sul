@@ -1,11 +1,14 @@
+from datetime import date
+
 from amon_sul.config import SearchSpec
 from amon_sul.sources.apify import build_run_input, parse_items
 from tests.conftest import fixture
-from datetime import date
 
 
 def spec(origin="MXP", cabin="economy", adults=2):
-    return SearchSpec("panel", "P1", origin, "ICN", date(2027, 9, 3), date(2027, 9, 17), cabin, adults)
+    return SearchSpec(
+        "panel", "P1", origin, "ICN", date(2027, 9, 3), date(2027, 9, 17), cabin, adults
+    )
 
 
 def test_parse_mxp_eco(cfg):
