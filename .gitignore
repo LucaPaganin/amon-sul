@@ -170,7 +170,7 @@ conda-meta/
 .ropeproject
 
 # mkdocs/Zensical documentation
-/site
+# (site/ è la dashboard: tracciata)
 
 # mypy
 .mypy_cache/
