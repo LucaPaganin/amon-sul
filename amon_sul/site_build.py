@@ -114,7 +114,7 @@ def build(root: Path, out: Path) -> dict:
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
-    shutil.copy(root / "site" / "index.html", out / "index.html")
+    shutil.copytree(root / "site", out, dirs_exist_ok=True)
     (out / "data.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     if (root / "data").exists():
         shutil.copytree(root / "data", out / "data")

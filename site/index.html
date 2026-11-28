@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>amon-sul · prezzi MXP/GOA → ICN</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="chart.umd.js"></script>
 <style>
 :root{--bg:#fafaf7;--fg:#1c1d1f;--mut:#6b6f76;--card:#fff;--line:#e4e4de;--c1:#2563eb;--c2:#dc2626;--c3:#059669;--c4:#d97706;--c5:#7c3aed}
 @media (prefers-color-scheme:dark){:root{--bg:#141517;--fg:#ececea;--mut:#9a9ea6;--card:#1d1f22;--line:#2d3035;--c1:#60a5fa;--c2:#f87171;--c3:#34d399;--c4:#fbbf24;--c5:#a78bfa}}
@@ -53,7 +53,8 @@ fonte primaria Google Flights (Apify) · <span id="gen"></span></div>
 <section>
   <h2>Travelpayouts (serie separata, tratteggiata)</h2>
   <div class="note">Prezzi in cache Aviasales: non si mescolano con Google Flights.</div>
-  <div class="chart"><canvas id="tp"></canvas></div>
+  <div class="chart" id="tpbox"><canvas id="tp"></canvas></div>
+  <div class="empty" id="tpempty" hidden>Nessun dato Travelpayouts ancora raccolto.</div>
 </section>
 <p class="note">Dati grezzi: <a href="data/">cartella data/</a> · codice e specifica nel repository.</p>
 </main>
@@ -92,7 +93,8 @@ function heat(){
 }
 function tp(){
   const lab=[...new Set(D.travelpayouts.flatMap(t=>t.points.map(p=>p.collected)))].sort();
-  if(!lab.length){charts.tp&&charts.tp.destroy();return}
+  const none=!lab.length;document.getElementById('tpbox').hidden=none;document.getElementById('tpempty').hidden=!none;
+  if(none){charts.tp&&charts.tp.destroy();return}
   const ds=D.travelpayouts.slice(0,8).map((t,i)=>({label:`${t.origin} ${t.departure}→${t.return}`,borderDash:[6,4],borderColor:css(COL[i%5]),pointRadius:2,spanGaps:true,
     data:lab.map(l=>{const p=t.points.find(p=>p.collected===l);return p?p.price:null})}));
   draw('tp',{type:'line',data:{labels:lab,datasets:ds},options:opts('data di raccolta')});
