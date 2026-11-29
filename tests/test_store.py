@@ -22,20 +22,20 @@ def test_search_id_deterministic(cfg):
 def test_panel_run_and_idempotency(cfg, tmp_path):
     store, src = Store(tmp_path), FakeSource()
     s1 = run_searches(cfg.panel_specs(), cfg, store, src, now=NOW, run_id="r1")
-    # oggi (2026-11-28) sono prenotabili P0 e P1 (8 ricerche); P2/P3 oltre l'orizzonte
-    assert (s1.ok, s1.attempted, s1.beyond_horizon) == (8, 8, 8)
+    # oggi (2026-11-28) sono prenotabili A0, P0 e P1 (12 ricerche); P2/P3 oltre l'orizzonte
+    assert (s1.ok, s1.attempted, s1.beyond_horizon) == (12, 12, 8)
     n_search = len(rows(tmp_path, "apify/searches"))
     n_itin = len(rows(tmp_path, "apify/itineraries"))
     s2 = run_searches(cfg.panel_specs(), cfg, store, src, now=NOW, run_id="r2")
-    assert s2.skipped == 16 and s2.attempted == 0 and len(src.calls) == 8
-    assert len(rows(tmp_path, "apify/searches")) == n_search == 16
-    assert len(rows(tmp_path, "apify/itineraries")) == n_itin == 80
+    assert s2.skipped == 20 and s2.attempted == 0 and len(src.calls) == 12
+    assert len(rows(tmp_path, "apify/searches")) == n_search == 20
+    assert len(rows(tmp_path, "apify/itineraries")) == n_itin == 120
     ids = [r["search_id"] for r in rows(tmp_path, "apify/searches")]
-    assert len(set(ids)) == 16
+    assert len(set(ids)) == 20
     hist = rows(tmp_path, "apify/price_history")
-    assert len(hist) == 82  # solo le ricerche MXP a 1 pax (P0 e P1)
+    assert len(hist) == 123  # solo le ricerche MXP a 1 pax (A0, P0, P1)
     raws = list((tmp_path / "raw/apify/2026-11-28").glob("*.json.gz"))
-    assert len(raws) == 8
+    assert len(raws) == 12
     assert json.load(gzip.open(raws[0], "rt"))[0]["recordType"] == "search"
 
 
@@ -84,10 +84,10 @@ def test_redact_masks_booking_tokens_recursively():
 def test_past_departure_is_skipped_without_error(cfg, tmp_path):
     from datetime import UTC, datetime
 
-    later = datetime(2027, 5, 20, 5, 17, tzinfo=UTC)  # P0 (14/05/2027) è già partita
+    later = datetime(2027, 5, 20, 5, 17, tzinfo=UTC)  # A0 (16/04) e P0 (14/05) sono già partite
     src = FakeSource()
     s = run_searches(cfg.panel_specs(), cfg, Store(tmp_path), src, now=later)
-    assert s.past_departure == 4 and s.errors == 0 and s.attempted == 12
+    assert s.past_departure == 8 and s.errors == 0 and s.attempted == 12
     r = [x for x in rows(tmp_path, "apify/searches", "2027-05") if x["slot"] == "P0"]
     assert len(r) == 4 and all(x["error"] == "past_departure" for x in r)
     assert len(src.calls) == 12  # l'actor non è chiamato per P0
@@ -97,4 +97,4 @@ def test_past_departure_is_skipped_without_error(cfg, tmp_path):
     assert failure_alert("panel", s.attempted, s.ok + s.empty, s.errors, "x") is None
     # idempotenza: secondo run lo stesso giorno non riscrive nulla
     s2 = run_searches(cfg.panel_specs(), cfg, Store(tmp_path), src, now=later)
-    assert s2.skipped == 16 and s2.attempted == 0
+    assert s2.skipped == 20 and s2.attempted == 0
