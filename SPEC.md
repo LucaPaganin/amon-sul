@@ -110,6 +110,8 @@ Google vende voli solo fino a **oggi + 330 giorni**: il 2026-11-28 un ritorno al
 Una ricerca è possibile solo se `return_date ≤ data_raccolta + 330` (`horizon_days` in config).
 Se non lo è, **non si chiama l'actor** e si scrive una riga `status=error,
 error=beyond_horizon` (è un dato, non un buco; non conta come fallimento negli alert).
+Analogamente, se la **partenza è già passata** (es. P0 dopo il 14 maggio 2027) non si chiama l'actor e si scrive
+`status=error, error=past_departure`: stesso trattamento, nessun alert e nessun conteggio come errore.
 
 | Slot | Ritorno | Diventa raccoglibile dal |
 |---|---|---|

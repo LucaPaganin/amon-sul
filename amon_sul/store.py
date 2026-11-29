@@ -16,6 +16,8 @@ from amon_sul.sources.apify import ParsedSearch
 
 SOURCE = "apify_google_flights"
 BEYOND_HORIZON = "beyond_horizon"
+PAST_DEPARTURE = "past_departure"  # partenza già passata: non si chiama l'actor
+SKIPPED = (BEYOND_HORIZON, PAST_DEPARTURE)
 # Campi del raw Apify che sembrano segreti agli scanner (es. GitGuardian) ma non servono
 # all'analisi: token di sessione Google Flights opachi. Vengono mascherati prima del salvataggio.
 REDACTED_KEYS = frozenset({"bookingToken"})
@@ -145,9 +147,7 @@ class Store:
     def is_done(self, sid: str, collected_on: date) -> bool:
         """Terminale = esiste una riga ok/empty, oppure un errore non ritentabile."""
         for r in _read_rows(self._part("apify/searches", collected_on)):
-            if r["search_id"] == sid and (
-                r["status"] in ("ok", "empty") or r["error"] == BEYOND_HORIZON
-            ):
+            if r["search_id"] == sid and (r["status"] in ("ok", "empty") or r["error"] in SKIPPED):
                 return True
         return False
 

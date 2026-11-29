@@ -12,7 +12,7 @@ from pathlib import Path
 from amon_sul import alerts
 from amon_sul.config import Config, SearchSpec, load_config
 from amon_sul.sources.apify import FlightSource, ParsedSearch, parse_items
-from amon_sul.store import BEYOND_HORIZON, Store, search_id, utc_now
+from amon_sul.store import BEYOND_HORIZON, PAST_DEPARTURE, Store, search_id, utc_now
 
 log = logging.getLogger("amon_sul")
 
@@ -24,6 +24,7 @@ class Summary:
     empty: int = 0
     errors: int = 0  # errori veri (esclusi beyond_horizon)
     beyond_horizon: int = 0
+    past_departure: int = 0  # partenza già passata (saltata, come beyond_horizon)
     skipped: int = 0  # già presenti oggi (idempotenza)
 
 
@@ -42,6 +43,12 @@ def run_searches(
     for spec in specs:
         if store.is_done(search_id(today, spec), today):
             s.skipped += 1
+            continue
+        if spec.departure < today:
+            store.write_search(
+                spec, ParsedSearch("error", PAST_DEPARTURE), fetched_at=now, run_id=run_id
+            )
+            s.past_departure += 1
             continue
         if cfg.beyond_horizon(spec, today):
             store.write_search(

@@ -79,3 +79,22 @@ def test_redact_masks_booking_tokens_recursively():
     assert out[0]["legs"][0]["bookingToken"] == "REDACTED"
     assert out[0]["recordType"] == "itinerary"
     assert items[0]["bookingToken"] == "CjRI"  # l'input non viene modificato
+
+
+def test_past_departure_is_skipped_without_error(cfg, tmp_path):
+    from datetime import UTC, datetime
+
+    later = datetime(2027, 5, 20, 5, 17, tzinfo=UTC)  # P0 (14/05/2027) è già partita
+    src = FakeSource()
+    s = run_searches(cfg.panel_specs(), cfg, Store(tmp_path), src, now=later)
+    assert s.past_departure == 4 and s.errors == 0 and s.attempted == 12
+    r = [x for x in rows(tmp_path, "apify/searches", "2027-05") if x["slot"] == "P0"]
+    assert len(r) == 4 and all(x["error"] == "past_departure" for x in r)
+    assert len(src.calls) == 12  # l'actor non è chiamato per P0
+    # nessun alert "raccolta problematica": gli skip non contano come errori
+    from amon_sul.alerts import failure_alert
+
+    assert failure_alert("panel", s.attempted, s.ok + s.empty, s.errors, "x") is None
+    # idempotenza: secondo run lo stesso giorno non riscrive nulla
+    s2 = run_searches(cfg.panel_specs(), cfg, Store(tmp_path), src, now=later)
+    assert s2.skipped == 16 and s2.attempted == 0

@@ -90,14 +90,15 @@ def test_summary_counts_and_slots(cfg, tmp_path):
         "c,2026-11-28T10:00:00Z,sweep,,MXP,2027-09-01,error,actor_run_failed",
         "c,2026-11-28T10:09:00Z,sweep,,MXP,2027-09-01,ok,",  # retry riuscito, stesso search_id
         "d,2026-11-28T10:00:00Z,sweep,,GOA,2027-09-01,error,actor_run_failed",
+        "e,2026-11-28T10:00:00Z,panel,P0,MXP,2026-05-14,error,past_departure",
     ]
     (d / "2026-11.csv").write_text("\n".join([cols, *rows]) + "\n")
     s = _summary(tmp_path)
     assert s["searches"] == {
-        "planned": 4,
+        "planned": 5,
         "ok": 2,
         "empty": 0,
-        "horizon": 1,
+        "horizon": 2,  # oltre orizzonte + partenza passata
         "error": 1,
         "launched": 3,
     }

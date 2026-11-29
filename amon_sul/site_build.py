@@ -15,7 +15,7 @@ from datetime import timedelta
 from pathlib import Path
 
 from amon_sul.config import load_config
-from amon_sul.store import iso, utc_now
+from amon_sul.store import SKIPPED, iso, utc_now
 
 CABIN_LABEL = {"economy": "eco", "premium_economy": "PE"}
 
@@ -104,7 +104,7 @@ def _status(root: Path) -> dict:
             d["ok"] += 1
         elif s["status"] == "empty":
             d["empty"] += 1
-        elif s["error"] == "beyond_horizon":  # atteso: data oltre il limite di vendita di Google
+        elif s["error"] in SKIPPED:  # atteso: data oltre il limite di vendita di Google
             d["horizon"] += 1
         else:
             d["error"] += 1
@@ -150,7 +150,7 @@ def _summary(root: Path) -> dict:
     for r in rows:
         if r["status"] in ("ok", "empty"):
             st = r["status"]
-        elif r["error"] == "beyond_horizon":
+        elif r["error"] in SKIPPED:
             st = "horizon"
         else:
             st = "error"

@@ -21,7 +21,7 @@ overview:['Le card mostrano anche gli scali (dove, quanto dura l\'attesa) e la d
 google:['Ogni linea è una variante del pannello (origine, classe, numero di passeggeri) per una combinazione di date.','Asse orizzontale: il giorno in cui è stato raccolto il prezzo (oppure i giorni mancanti alla partenza). Con un solo giorno di raccolta vedi solo dei punti.','Una combinazione compare solo quando Google vende già la data di ritorno (circa 330 giorni prima).'],
 calendario:['Ogni riga è una data di partenza (una ogni {step} giorni), ogni colonna un giorno di raccolta. Il numero è il miglior prezzo a persona in economy.','Colore più scuro = più caro. Le celle vuote sono date non ancora in vendita su Google.'],
 travelpayouts:['Prezzi in cache di Aviasales: sono un secondo parere gratuito e NON si confrontano con quelli di Google Flights, per questo le linee sono tratteggiate e separate.'],
-stato:['Se la raccolta funziona: ricerche riuscite, senza risultati, oltre orizzonte (normali) ed errori veri.','Più sotto gli ultimi errori e gli alert inviati su Telegram.']};
+stato:['Se la raccolta funziona: ricerche riuscite, senza risultati, saltate (normali) ed errori veri.','Più sotto gli ultimi errori e gli alert inviati su Telegram.']};
 function explain(page,D){const e=EXPLAIN[page];if(!e)return;
   $('app').insertAdjacentHTML('beforeend',`<div class="card explain"><b>Cosa vedi qui</b><ul>${e.map(t=>`<li>${t.replace('{step}',D.summary.sweep.step_days)}</li>`).join('')}</ul></div>`)}
 const pl=(n,one,many)=>`${n} ${n===1?one:many}`;
@@ -45,7 +45,7 @@ overview(D){
   $('app').insertAdjacentHTML('beforeend',`<div class="card"><b>Ricerche fatte</b>
     <p class="note">In ${pl(S.collection_days,'giorno','giorni')} di raccolta: <b>${c.planned}</b> ricerche pianificate.
     <b>${c.launched}</b> sono state lanciate su Google Flights: ${c.ok} con un prezzo, ${c.empty} senza voli, ${pl(c.error,'in errore','in errore')}.
-    Le altre <b>${c.horizon}</b> sono state saltate perché la data è oltre l'orizzonte di Google (non ancora in vendita): è normale.
+    Le altre <b>${c.horizon}</b> sono state saltate perché la data è oltre l'orizzonte di Google (non ancora in vendita) o la partenza è già passata: è normale.
     Il pannello ha ${S.slots.length} combinazioni di date × ${S.panel_variants} varianti; lo sweep ${S.sweep.dates} date di partenza (una ogni ${pl(S.sweep.step_days,'giorno','giorni')}) × ${S.sweep.origins.join(' e ')}.</p></div>
     <div class="card"><b>Combinazioni di date del pannello</b>
     <p class="note">Ognuna è una partenza fissa con ritorno dopo lo stesso numero di giorni. Si attiva quando Google vende la data di ritorno.</p>
@@ -116,9 +116,9 @@ stato(D){
   const S=D.status,tbl=(rows,head,fn)=>rows.length?`<div class="wrap"><table><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map(fn).join('')}</table></div>`:'<div class="empty">Niente da mostrare.</div>';
   const kind={panel:'Pannello',sweep:'Sweep'};
   $('app').insertAdjacentHTML('beforeend',
-   `<div class="card"><b>Raccolta Google Flights</b><p class="note">Ricerche per giorno. «Oltre orizzonte» = data oltre il limite di vendita di Google (circa 330 giorni): è normale e si risolve da solo. Solo gli errori sono un problema.</p>${tbl(S.google_days,['Giorno','Tipo','Ok','Nessun volo','Oltre orizzonte','Errori'],d=>`<tr><td>${d.date}</td><td>${kind[d.kind]||d.kind}</td><td>${d.ok}</td><td>${d.empty}</td><td>${d.horizon}</td><td>${d.error?`<span class="up">${d.error}</span>`:0}</td></tr>`)}</div>
+   `<div class="card"><b>Raccolta Google Flights</b><p class="note">Ricerche per giorno. «Saltate» = data oltre il limite di vendita di Google (circa 330 giorni, si risolve da solo) o partenza già passata: è normale. Solo gli errori sono un problema.</p>${tbl(S.google_days,['Giorno','Tipo','Ok','Nessun volo','Saltate','Errori'],d=>`<tr><td>${d.date}</td><td>${kind[d.kind]||d.kind}</td><td>${d.ok}</td><td>${d.empty}</td><td>${d.horizon}</td><td>${d.error?`<span class="up">${d.error}</span>`:0}</td></tr>`)}</div>
     <div class="card"><b>Raccolta Travelpayouts</b>${tbl(S.travelpayouts_days,['Giorno','Ok','Nessuna offerta','Errori'],d=>`<tr><td>${d.date}</td><td>${d.ok}</td><td>${d.empty}</td><td>${d.error}</td></tr>`)}</div>
-    <div class="card"><b>Ultimi errori</b><p class="note">Solo errori veri, esclusi i casi «oltre orizzonte».</p>${tbl(S.errors,['Quando','Tipo','Origine','Partenza','Errore'],e=>`<tr><td>${e.at}</td><td>${kind[e.kind]||e.kind}</td><td>${e.origin}</td><td>${e.departure}</td><td>${e.error}</td></tr>`)}</div>
+    <div class="card"><b>Ultimi errori</b><p class="note">Solo errori veri, escluse le ricerche saltate.</p>${tbl(S.errors,['Quando','Tipo','Origine','Partenza','Errore'],e=>`<tr><td>${e.at}</td><td>${kind[e.kind]||e.kind}</td><td>${e.origin}</td><td>${e.departure}</td><td>${e.error}</td></tr>`)}</div>
     <div class="card"><b>Alert inviati</b><p class="note">Nuovo minimo di prezzo o raccolta problematica, via Telegram.</p>${tbl(S.alerts,['Quando','Tipo','Chiave','Prezzo'],a=>`<tr><td>${a.sent_at_utc}</td><td>${a.type}</td><td>${a.key}</td><td>${a.price_eur?eur(+a.price_eur):''}</td></tr>`)}</div>`);
 }};
 
