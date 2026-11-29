@@ -60,6 +60,7 @@ def _best_itinerary(root: Path) -> dict[str, dict]:
         out[it["search_id"]] = (
             p,
             {
+                "flights": [f for f in it["flight_numbers"].split("|") if f],
                 "stops": int(it["stops"]),
                 "layovers_min": mins,
                 "layover_airports": [a for a in it["layover_airports"].split("|") if a],
@@ -238,6 +239,7 @@ def build_data(root: Path) -> dict:
                 "price": best[sid],
             }
             if sid in itin:
+                e["points"][collected]["itinerary"] = itin[sid]
                 detail[key] = itin[sid]
         elif s["kind"] == "sweep":
             cell = (s["departure_date"], collected)

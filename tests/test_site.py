@@ -18,6 +18,8 @@ def test_build_data_and_site(cfg, tmp_path):
     )  # A0, P0, P1 prenotabili il 2026-11-28
     mxp2 = next(s for s in d["panel"] if s["label"] == "MXP eco 2pax" and s["slot"] == "P1")
     assert mxp2["slot"] == "P1" and mxp2["points"][0]["price"] == 664
+    pt = mxp2["points"][0]["itinerary"]  # ogni punto dice con quale itinerario è stato calcolato
+    assert pt["flights"] and len(pt["layovers_min"]) == pt["stops"]
     goa = next(s for s in d["panel"] if s["origin"] == "GOA" and s["slot"] == "P1")
     assert goa["points"][0]["price"] >= 798.5  # solo itinerari con layover >= 180 min
     assert d["travelpayouts"][0]["points"][0]["price"] == 742

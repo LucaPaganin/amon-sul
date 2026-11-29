@@ -10,7 +10,7 @@ const charts={};
 function draw(id,cfg){charts[id]&&charts[id].destroy();charts[id]=new Chart($(id),cfg)}
 function chartOpts(xTitle){const ax=t=>({title:{display:!!t,text:t,color:css('--mut')},ticks:{color:css('--mut')},grid:{color:css('--line')}});
   return{responsive:true,maintainAspectRatio:false,interaction:{mode:'nearest',intersect:false},
-    plugins:{legend:{labels:{color:css('--fg')}},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${eur(c.parsed.y)}`}}},
+    plugins:{legend:{labels:{color:css('--fg')}},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${eur(c.parsed.y)}`,afterLabel:c=>itinLine(c.dataset.meta&&c.dataset.meta[c.dataIndex])}}},
     scales:{x:ax(xTitle),y:ax('€ a persona')}}}
 function nav(){const cur=location.pathname.split('/').pop()||'index.html';
   $('nav').innerHTML=PAGES.map(([h,t])=>`<a href="${h}"${h===cur?' aria-current="page"':''}>${t}</a>`).join('')}
@@ -29,6 +29,10 @@ const hm=m=>m==null?'–':m<60?`${m} min`:`${Math.floor(m/60)} h${m%60?' '+Strin
 function stopsText(i){if(!i)return'';
   const t=i.stops===0?'<b>Volo diretto</b>':i.layovers_min.map((m,k)=>`scalo a <b>${i.layover_airports[k]||'?'}</b> di ${hm(m)}`).join(', ');
   return `<br>Andata: ${t}${i.duration_min?` · durata andata ${hm(i.duration_min)} (scali inclusi)`:''}`}
+const sig=pts=>JSON.stringify(pts.map(p=>[p.collected,p.price,(p.itinerary||{}).flights]));  // unisce le linee solo se prezzo E voli coincidono
+function itinLine(i){if(!i)return'';
+  const sc=i.stops===0?'diretto':i.layovers_min.map((m,k)=>`scalo ${i.layover_airports[k]||'?'} ${hm(m)}`).join(', ');
+  return [(i.flights||[]).join(' + '),sc].filter(Boolean).join(' · ')}
 const fmtDate=d=>d.split('-').reverse().join('/');
 
 const VIEWS={
@@ -67,14 +71,15 @@ google(D){
     const raw=D.panel.filter(s=>s.slot===$('slot').value&&s.cabin===$('cabin').value);
     // 1 e 2 passeggeri con prezzi a persona identici: una linea sola
     const ser=[];
-    for(const s of raw){const same=ser.find(t=>t.origin===s.origin&&JSON.stringify(t.points)===JSON.stringify(s.points));
+    for(const s of raw){const same=ser.find(t=>t.origin===s.origin&&sig(t.points)===sig(s.points));
       if(same)same.pax.push(s.adults);else ser.push({...s,pax:[s.adults]})}
     ser.forEach(s=>s.label=`${s.origin} ${CABIN[s.cabin]||s.cabin} · ${s.pax.sort().join(' e ')} pax`);
     const key=p=>rev?p.dtd:p.collected;
     const labels=[...new Set(ser.flatMap(s=>s.points.map(key)))].sort((a,b)=>rev?b-a:(a<b?-1:1));
     const ds=ser.map((s,i)=>({label:s.label,borderColor:css(COL[i%5]),backgroundColor:css(COL[i%5]),tension:0,spanGaps:true,pointRadius:3,
-      data:labels.map(l=>{const p=s.points.find(p=>key(p)===l);return p?p.price:null})}));
-    $('pn').textContent=ser.length?`Quando 1 e 2 passeggeri costano uguale a persona sono mostrati in una linea sola. ${pl(ser[0].points.length,'rilevazione','rilevazioni')} finora.`:'Nessuna serie per questa scelta.';
+      data:labels.map(l=>{const p=s.points.find(p=>key(p)===l);return p?p.price:null}),
+      meta:labels.map(l=>{const p=s.points.find(p=>key(p)===l);return p&&p.itinerary})}));
+    $('pn').textContent=ser.length?`1 e 2 passeggeri sono ricerche separate: il prezzo a persona può cambiare, anche con itinerari diversi (tocca o passa il mouse su un punto per vederlo). Se prezzo e voli coincidono sono mostrati in una linea sola. ${pl(ser[0].points.length,'rilevazione','rilevazioni')} finora.`:'Nessuna serie per questa scelta.';
     draw('panel',{type:'line',data:{labels,datasets:ds},options:chartOpts(rev?'giorni alla partenza':'data di raccolta')})};
   $('slot').onchange=$('cabin').onchange=go;
   for(const [id,r] of [['xc',false],['xd',true]])$(id).onclick=()=>{rev=r;$('xc').classList.toggle('on',!r);$('xd').classList.toggle('on',r);go()};
