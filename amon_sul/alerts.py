@@ -93,7 +93,8 @@ def find_new_minima(root: Path, run_start: datetime) -> list[Alert]:
                     "new_min",
                     k,
                     f"Nuovo minimo {key[0]}->ICN {key[1]}/{key[2]} {key[3]} "
-                    f"{key[4]} pax: {price:.0f} EUR (prima {prev[key]:.0f})",
+                    f"{key[4]} pax: totale {price:.0f} EUR, "
+                    f"{price / int(key[4]):.0f} EUR a persona (prima {prev[key]:.0f} totale)",
                     price,
                 )
             )
