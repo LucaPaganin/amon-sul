@@ -1,0 +1,1435 @@
+[{
+  "recordType": "search",
+  "origin": "GOA",
+  "destination": "ICN",
+  "departureDate": "2027-09-03",
+  "returnDate": "2027-09-17",
+  "currency": "EUR",
+  "market": "it",
+  "cabinClass": "economy",
+  "tripType": "round_trip",
+  "travellerCount": 2,
+  "googleFlightsUrl": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA5LTAzagcIARIDR09BcgcIARIDSUNOGh4SCjIwMjctMDktMTdqBwgBEgNJQ05yBwgBEgNHT0FAAUABSAFwAYIBCwj___________8BmAEB&hl=it&gl=it&curr=EUR",
+  "flightsAvailable": 18,
+  "priceLow": 1597,
+  "priceHigh": 16251,
+  "durationMinutesLow": 810,
+  "durationMinutesHigh": 2035,
+  "typicalPriceLow": null,
+  "typicalPriceHigh": null,
+  "priceHistory": [],
+  "airlines": [
+    {
+      "code": "CA",
+      "name": "Air China"
+    },
+    {
+      "code": "EN",
+      "name": "Air Dolomiti"
+    },
+    {
+      "code": "UX",
+      "name": "Air Europa"
+    },
+    {
+      "code": "AF",
+      "name": "Air France"
+    },
+    {
+      "code": "EK",
+      "name": "Emirates"
+    },
+    {
+      "code": "ET",
+      "name": "Ethiopian"
+    },
+    {
+      "code": "EY",
+      "name": "Etihad"
+    },
+    {
+      "code": "AZ",
+      "name": "ITA"
+    },
+    {
+      "code": "KL",
+      "name": "KLM"
+    },
+    {
+      "code": "KE",
+      "name": "Korean Air"
+    },
+    {
+      "code": "LO",
+      "name": "LOT"
+    },
+    {
+      "code": "LH",
+      "name": "Lufthansa"
+    },
+    {
+      "code": "QR",
+      "name": "Qatar Airways"
+    },
+    {
+      "code": "SK",
+      "name": "Scandinavian Airlines"
+    },
+    {
+      "code": "LX",
+      "name": "SWISS"
+    },
+    {
+      "code": "TK",
+      "name": "Turkish Airlines"
+    }
+  ],
+  "alliances": [
+    {
+      "code": "ONEWORLD",
+      "name": "Oneworld"
+    },
+    {
+      "code": "SKYTEAM",
+      "name": "SkyTeam"
+    },
+    {
+      "code": "STAR_ALLIANCE",
+      "name": "Star Alliance"
+    }
+  ],
+  "connectionAirports": [
+    {
+      "code": "AUH",
+      "city": "Abu Dhabi"
+    },
+    {
+      "code": "AMS",
+      "city": "Amsterdam"
+    },
+    {
+      "code": "CPH",
+      "city": "Copenaghen"
+    },
+    {
+      "code": "DXB",
+      "city": "Dubai"
+    },
+    {
+      "code": "FRA",
+      "city": "Francoforte sul Meno"
+    },
+    {
+      "code": "IST",
+      "city": "Istanbul"
+    },
+    {
+      "code": "MUC",
+      "city": "Monaco di Baviera"
+    },
+    {
+      "code": "CDG",
+      "city": "Parigi"
+    },
+    {
+      "code": "PEK",
+      "city": "Pechino"
+    },
+    {
+      "code": "FCO",
+      "city": "Roma"
+    },
+    {
+      "code": "ZRH",
+      "city": "Zurigo"
+    }
+  ],
+  "baggagePolicyUrls": [
+    {
+      "code": "EN",
+      "airline": "Air Dolomiti",
+      "url": "https://www.airdolomiti.it/bagagli/franchigia"
+    },
+    {
+      "code": "AF",
+      "airline": "Air France",
+      "url": "https://wwws.airfrance.it/information/bagages"
+    },
+    {
+      "code": "EK",
+      "airline": "Emirates",
+      "url": "https://www.emirates.com/ch/italian/before-you-fly/baggage/checked-baggage/"
+    },
+    {
+      "code": "AZ",
+      "airline": "ITA",
+      "url": "https://www.ita-airways.com/it_it/fly-ita/baggage/hand-baggage.html"
+    },
+    {
+      "code": "KL",
+      "airline": "KLM",
+      "url": "https://www.klm.it/information/baggage/checked-baggage-allowance"
+    },
+    {
+      "code": "KE",
+      "airline": "Korean Air",
+      "url": "https://www.koreanair.com/us/en/footer/others/service-feeds"
+    },
+    {
+      "code": "LH",
+      "airline": "Lufthansa",
+      "url": "https://www.lufthansa.com/it/it/gepaeck"
+    },
+    {
+      "code": "SK",
+      "airline": "Scandinavian Airlines",
+      "url": "https://www.flysas.com/it-en/travel-info/baggage/"
+    },
+    {
+      "code": "LX",
+      "airline": "SWISS",
+      "url": "https://www.swiss.com/it/it/prepare/baggage"
+    },
+    {
+      "code": "TK",
+      "airline": "Turkish Airlines",
+      "url": "https://www.turkishairlines.com/en-int/any-questions/baggage-information/"
+    }
+  ],
+  "accessibilityUrls": [
+    {
+      "code": "EN",
+      "airline": "Air Dolomiti",
+      "url": "https://www.airdolomiti.it/assistenza"
+    },
+    {
+      "code": "AF",
+      "airline": "Air France",
+      "url": "https://wwws.airfrance.it/information/passagers"
+    },
+    {
+      "code": "EK",
+      "airline": "Emirates",
+      "url": "https://www.emirates.com/it/italian/before-you-fly/health/accessible-travel/"
+    },
+    {
+      "code": "AZ",
+      "airline": "ITA",
+      "url": "https://www.ita-airways.com/it_it/support/assistance/reduced-mobility.html"
+    },
+    {
+      "code": "KL",
+      "airline": "KLM",
+      "url": "https://www.klm.it/information/assistance-health"
+    },
+    {
+      "code": "KE",
+      "airline": "Korean Air",
+      "url": "https://www.koreanair.com/it/it/airport/assistance/special-needs"
+    },
+    {
+      "code": "LH",
+      "airline": "Lufthansa",
+      "url": "https://www.lufthansa.com/it/it/viaggiare-con-esigenze-speciali"
+    },
+    {
+      "code": "SK",
+      "airline": "Scandinavian Airlines",
+      "url": "https://www.flysas.com/en/travel-info/assistance"
+    },
+    {
+      "code": "LX",
+      "airline": "SWISS",
+      "url": "https://www.swiss.com/ch/it/prepare/special-care"
+    },
+    {
+      "code": "TK",
+      "airline": "Turkish Airlines",
+      "url": "https://www.turkishairlines.com/it-int/any-questions/special-assistance-for-passengers/"
+    }
+  ],
+  "flightsDelivered": 10
+},
+{
+  "price": 1597,
+  "checkedBagsIncluded": 0,
+  "carryOnBagsIncluded": 2,
+  "airlineCode": "LH",
+  "airlineName": "Lufthansa",
+  "departureAirport": "GOA",
+  "departureAirportName": "Aeroporto di Genova - Genova City Airport",
+  "departureTime": "2027-09-03T06:00:00+02:00",
+  "arrivalAirport": "ICN",
+  "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+  "arrivalTime": "2027-09-04T09:55:00+09:00",
+  "durationMinutes": 1255,
+  "stops": 2,
+  "legs": [
+    {
+      "airlineCode": "LH",
+      "airlineName": "Lufthansa",
+      "flightNumber": "1893",
+      "operatedBy": "Air Dolomiti",
+      "departureAirport": "GOA",
+      "departureAirportName": "Aeroporto di Genova - Genova City Airport",
+      "departureTime": "2027-09-03T06:00:00+02:00",
+      "arrivalAirport": "MUC",
+      "arrivalAirportName": "Aeroporto di Monaco di Baviera",
+      "arrivalTime": "2027-09-03T07:15:00+02:00",
+      "durationMinutes": 75,
+      "aircraft": "Embraer 195",
+      "legroom": "76 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 156216,
+      "codeshares": [],
+      "amenityCodes": {}
+    },
+    {
+      "airlineCode": "LH",
+      "airlineName": "Lufthansa",
+      "flightNumber": "127",
+      "operatedBy": null,
+      "departureAirport": "MUC",
+      "departureAirportName": "Aeroporto di Monaco di Baviera",
+      "departureTime": "2027-09-03T08:00:00+02:00",
+      "arrivalAirport": "FRA",
+      "arrivalAirportName": "Aeroporto di Francoforte sul Meno",
+      "arrivalTime": "2027-09-03T09:00:00+02:00",
+      "durationMinutes": 60,
+      "aircraft": "Airbus A319",
+      "legroom": "76 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 115504,
+      "codeshares": [],
+      "amenityCodes": {
+        "11": 3
+      }
+    },
+    {
+      "airlineCode": "LH",
+      "airlineName": "Lufthansa",
+      "flightNumber": "712",
+      "operatedBy": null,
+      "departureAirport": "FRA",
+      "departureAirportName": "Aeroporto di Francoforte sul Meno",
+      "departureTime": "2027-09-03T15:35:00+02:00",
+      "arrivalAirport": "ICN",
+      "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+      "arrivalTime": "2027-09-04T09:55:00+09:00",
+      "durationMinutes": 680,
+      "aircraft": "Airbus A350",
+      "legroom": "79 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 1011570,
+      "codeshares": [],
+      "amenityCodes": {
+        "5": true,
+        "9": true,
+        "11": 3
+      }
+    }
+  ],
+  "layovers": [
+    {
+      "durationMinutes": 45,
+      "airport": "MUC",
+      "airportName": "Aeroporto di Monaco di Baviera",
+      "city": "Monaco di Baviera"
+    },
+    {
+      "durationMinutes": 395,
+      "airport": "FRA",
+      "airportName": "Aeroporto di Francoforte sul Meno",
+      "city": "Francoforte sul Meno"
+    }
+  ],
+  "operatingAirlines": [],
+  "emissionsGrams": 1283000,
+  "emissionsLowestGrams": 1263000,
+  "emissionsTypicalGrams": 1283000,
+  "emissionsVsTypicalPercent": 2,
+  "isBestFlight": true,
+  "bookingToken": "REDACTED",
+  "itineraryId": "mu6ygd",
+  "recordType": "flight",
+  "pricePerPassenger": 798.5,
+  "origin": "GOA",
+  "destination": "ICN",
+  "departureDate": "2027-09-03",
+  "returnDate": "2027-09-17",
+  "currency": "EUR",
+  "market": "it",
+  "cabinClass": "economy",
+  "tripType": "round_trip",
+  "travellerCount": 2,
+  "googleFlightsUrl": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA5LTAzagcIARIDR09BcgcIARIDSUNOGh4SCjIwMjctMDktMTdqBwgBEgNJQ05yBwgBEgNHT0FAAUABSAFwAYIBCwj___________8BmAEB&hl=it&gl=it&curr=EUR",
+  "flightsAvailable": 18
+},
+{
+  "price": 1641,
+  "checkedBagsIncluded": 0,
+  "carryOnBagsIncluded": 2,
+  "airlineCode": "LH",
+  "airlineName": "Lufthansa",
+  "departureAirport": "GOA",
+  "departureAirportName": "Aeroporto di Genova - Genova City Airport",
+  "departureTime": "2027-09-03T06:00:00+02:00",
+  "arrivalAirport": "ICN",
+  "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+  "arrivalTime": "2027-09-04T09:55:00+09:00",
+  "durationMinutes": 1255,
+  "stops": 1,
+  "legs": [
+    {
+      "airlineCode": "LH",
+      "airlineName": "Lufthansa",
+      "flightNumber": "1893",
+      "operatedBy": "Air Dolomiti",
+      "departureAirport": "GOA",
+      "departureAirportName": "Aeroporto di Genova - Genova City Airport",
+      "departureTime": "2027-09-03T06:00:00+02:00",
+      "arrivalAirport": "MUC",
+      "arrivalAirportName": "Aeroporto di Monaco di Baviera",
+      "arrivalTime": "2027-09-03T07:15:00+02:00",
+      "durationMinutes": 75,
+      "aircraft": "Embraer 195",
+      "legroom": "76 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 156216,
+      "codeshares": [
+        {
+          "airlineCode": "AZ",
+          "flightNumber": "7378",
+          "airlineName": "ITA"
+        }
+      ],
+      "amenityCodes": {}
+    },
+    {
+      "airlineCode": "LH",
+      "airlineName": "Lufthansa",
+      "flightNumber": "718",
+      "operatedBy": null,
+      "departureAirport": "MUC",
+      "departureAirportName": "Aeroporto di Monaco di Baviera",
+      "departureTime": "2027-09-03T15:55:00+02:00",
+      "arrivalAirport": "ICN",
+      "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+      "arrivalTime": "2027-09-04T09:55:00+09:00",
+      "durationMinutes": 660,
+      "aircraft": "Airbus A350",
+      "legroom": "79 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 928102,
+      "codeshares": [
+        {
+          "airlineCode": "AZ",
+          "flightNumber": "4752",
+          "airlineName": "ITA"
+        }
+      ],
+      "amenityCodes": {
+        "1": true,
+        "9": true,
+        "11": 3
+      }
+    }
+  ],
+  "layovers": [
+    {
+      "durationMinutes": 520,
+      "airport": "MUC",
+      "airportName": "Aeroporto di Monaco di Baviera",
+      "city": "Monaco di Baviera"
+    }
+  ],
+  "operatingAirlines": [
+    "ITA"
+  ],
+  "emissionsGrams": 1084000,
+  "emissionsLowestGrams": 1263000,
+  "emissionsTypicalGrams": 1283000,
+  "emissionsVsTypicalPercent": -14,
+  "isBestFlight": true,
+  "bookingToken": "REDACTED",
+  "itineraryId": "pCQVz",
+  "recordType": "flight",
+  "pricePerPassenger": 820.5,
+  "origin": "GOA",
+  "destination": "ICN",
+  "departureDate": "2027-09-03",
+  "returnDate": "2027-09-17",
+  "currency": "EUR",
+  "market": "it",
+  "cabinClass": "economy",
+  "tripType": "round_trip",
+  "travellerCount": 2,
+  "googleFlightsUrl": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA5LTAzagcIARIDR09BcgcIARIDSUNOGh4SCjIwMjctMDktMTdqBwgBEgNJQ05yBwgBEgNHT0FAAUABSAFwAYIBCwj___________8BmAEB&hl=it&gl=it&curr=EUR",
+  "flightsAvailable": 18
+},
+{
+  "price": 1641,
+  "checkedBagsIncluded": 0,
+  "carryOnBagsIncluded": 2,
+  "airlineCode": "multi",
+  "airlineName": "Air Dolomiti",
+  "departureAirport": "GOA",
+  "departureAirportName": "Aeroporto di Genova - Genova City Airport",
+  "departureTime": "2027-09-03T13:25:00+02:00",
+  "arrivalAirport": "ICN",
+  "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+  "arrivalTime": "2027-09-04T09:55:00+09:00",
+  "durationMinutes": 810,
+  "stops": 1,
+  "legs": [
+    {
+      "airlineCode": "EN",
+      "airlineName": "Air Dolomiti",
+      "flightNumber": "1891",
+      "operatedBy": null,
+      "departureAirport": "GOA",
+      "departureAirportName": "Aeroporto di Genova - Genova City Airport",
+      "departureTime": "2027-09-03T13:25:00+02:00",
+      "arrivalAirport": "MUC",
+      "arrivalAirportName": "Aeroporto di Monaco di Baviera",
+      "arrivalTime": "2027-09-03T14:40:00+02:00",
+      "durationMinutes": 75,
+      "aircraft": "Embraer 195",
+      "legroom": "76 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 157504,
+      "codeshares": [
+        {
+          "airlineCode": "LH",
+          "flightNumber": "4965",
+          "airlineName": "Lufthansa"
+        },
+        {
+          "airlineCode": "AZ",
+          "flightNumber": "7430",
+          "airlineName": "ITA"
+        }
+      ],
+      "amenityCodes": {}
+    },
+    {
+      "airlineCode": "LH",
+      "airlineName": "Lufthansa",
+      "flightNumber": "718",
+      "operatedBy": null,
+      "departureAirport": "MUC",
+      "departureAirportName": "Aeroporto di Monaco di Baviera",
+      "departureTime": "2027-09-03T15:55:00+02:00",
+      "arrivalAirport": "ICN",
+      "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+      "arrivalTime": "2027-09-04T09:55:00+09:00",
+      "durationMinutes": 660,
+      "aircraft": "Airbus A350",
+      "legroom": "79 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 928102,
+      "codeshares": [
+        {
+          "airlineCode": "AZ",
+          "flightNumber": "4752",
+          "airlineName": "ITA"
+        }
+      ],
+      "amenityCodes": {
+        "1": true,
+        "9": true,
+        "11": 3
+      }
+    }
+  ],
+  "layovers": [
+    {
+      "durationMinutes": 75,
+      "airport": "MUC",
+      "airportName": "Aeroporto di Monaco di Baviera",
+      "city": "Monaco di Baviera"
+    }
+  ],
+  "operatingAirlines": [
+    "ITA"
+  ],
+  "emissionsGrams": 1086000,
+  "emissionsLowestGrams": 1263000,
+  "emissionsTypicalGrams": 1283000,
+  "emissionsVsTypicalPercent": -14,
+  "isBestFlight": true,
+  "bookingToken": "REDACTED",
+  "itineraryId": "yIs9r",
+  "recordType": "flight",
+  "pricePerPassenger": 820.5,
+  "origin": "GOA",
+  "destination": "ICN",
+  "departureDate": "2027-09-03",
+  "returnDate": "2027-09-17",
+  "currency": "EUR",
+  "market": "it",
+  "cabinClass": "economy",
+  "tripType": "round_trip",
+  "travellerCount": 2,
+  "googleFlightsUrl": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA5LTAzagcIARIDR09BcgcIARIDSUNOGh4SCjIwMjctMDktMTdqBwgBEgNJQ05yBwgBEgNHT0FAAUABSAFwAYIBCwj___________8BmAEB&hl=it&gl=it&curr=EUR",
+  "flightsAvailable": 18
+},
+{
+  "price": 1997,
+  "checkedBagsIncluded": 0,
+  "carryOnBagsIncluded": 2,
+  "airlineCode": "LH",
+  "airlineName": "Lufthansa",
+  "departureAirport": "GOA",
+  "departureAirportName": "Aeroporto di Genova - Genova City Airport",
+  "departureTime": "2027-09-03T06:00:00+02:00",
+  "arrivalAirport": "ICN",
+  "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+  "arrivalTime": "2027-09-04T09:55:00+09:00",
+  "durationMinutes": 1255,
+  "stops": 2,
+  "legs": [
+    {
+      "airlineCode": "LH",
+      "airlineName": "Lufthansa",
+      "flightNumber": "1893",
+      "operatedBy": "Air Dolomiti",
+      "departureAirport": "GOA",
+      "departureAirportName": "Aeroporto di Genova - Genova City Airport",
+      "departureTime": "2027-09-03T06:00:00+02:00",
+      "arrivalAirport": "MUC",
+      "arrivalAirportName": "Aeroporto di Monaco di Baviera",
+      "arrivalTime": "2027-09-03T07:15:00+02:00",
+      "durationMinutes": 75,
+      "aircraft": "Embraer 195",
+      "legroom": "76 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 156216,
+      "codeshares": [],
+      "amenityCodes": {}
+    },
+    {
+      "airlineCode": "LH",
+      "airlineName": "Lufthansa",
+      "flightNumber": "103",
+      "operatedBy": null,
+      "departureAirport": "MUC",
+      "departureAirportName": "Aeroporto di Monaco di Baviera",
+      "departureTime": "2027-09-03T12:00:00+02:00",
+      "arrivalAirport": "FRA",
+      "arrivalAirportName": "Aeroporto di Francoforte sul Meno",
+      "arrivalTime": "2027-09-03T13:00:00+02:00",
+      "durationMinutes": 60,
+      "aircraft": "Airbus A321",
+      "legroom": "76 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 107924,
+      "codeshares": [],
+      "amenityCodes": {
+        "11": 3
+      }
+    },
+    {
+      "airlineCode": "LH",
+      "airlineName": "Lufthansa",
+      "flightNumber": "712",
+      "operatedBy": null,
+      "departureAirport": "FRA",
+      "departureAirportName": "Aeroporto di Francoforte sul Meno",
+      "departureTime": "2027-09-03T15:35:00+02:00",
+      "arrivalAirport": "ICN",
+      "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+      "arrivalTime": "2027-09-04T09:55:00+09:00",
+      "durationMinutes": 680,
+      "aircraft": "Airbus A350",
+      "legroom": "79 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 1011570,
+      "codeshares": [],
+      "amenityCodes": {
+        "5": true,
+        "9": true,
+        "11": 3
+      }
+    }
+  ],
+  "layovers": [
+    {
+      "durationMinutes": 285,
+      "airport": "MUC",
+      "airportName": "Aeroporto di Monaco di Baviera",
+      "city": "Monaco di Baviera"
+    },
+    {
+      "durationMinutes": 155,
+      "airport": "FRA",
+      "airportName": "Aeroporto di Francoforte sul Meno",
+      "city": "Francoforte sul Meno"
+    }
+  ],
+  "operatingAirlines": [],
+  "emissionsGrams": 1276000,
+  "emissionsLowestGrams": 1263000,
+  "emissionsTypicalGrams": 1283000,
+  "emissionsVsTypicalPercent": 1,
+  "isBestFlight": false,
+  "bookingToken": "REDACTED",
+  "itineraryId": "whbZZc",
+  "recordType": "flight",
+  "pricePerPassenger": 998.5,
+  "origin": "GOA",
+  "destination": "ICN",
+  "departureDate": "2027-09-03",
+  "returnDate": "2027-09-17",
+  "currency": "EUR",
+  "market": "it",
+  "cabinClass": "economy",
+  "tripType": "round_trip",
+  "travellerCount": 2,
+  "googleFlightsUrl": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA5LTAzagcIARIDR09BcgcIARIDSUNOGh4SCjIwMjctMDktMTdqBwgBEgNJQ05yBwgBEgNHT0FAAUABSAFwAYIBCwj___________8BmAEB&hl=it&gl=it&curr=EUR",
+  "flightsAvailable": 18
+},
+{
+  "price": 1997,
+  "checkedBagsIncluded": 0,
+  "carryOnBagsIncluded": 2,
+  "airlineCode": "LH",
+  "airlineName": "Lufthansa",
+  "departureAirport": "GOA",
+  "departureAirportName": "Aeroporto di Genova - Genova City Airport",
+  "departureTime": "2027-09-03T06:00:00+02:00",
+  "arrivalAirport": "ICN",
+  "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+  "arrivalTime": "2027-09-04T09:55:00+09:00",
+  "durationMinutes": 1255,
+  "stops": 2,
+  "legs": [
+    {
+      "airlineCode": "LH",
+      "airlineName": "Lufthansa",
+      "flightNumber": "1893",
+      "operatedBy": "Air Dolomiti",
+      "departureAirport": "GOA",
+      "departureAirportName": "Aeroporto di Genova - Genova City Airport",
+      "departureTime": "2027-09-03T06:00:00+02:00",
+      "arrivalAirport": "MUC",
+      "arrivalAirportName": "Aeroporto di Monaco di Baviera",
+      "arrivalTime": "2027-09-03T07:15:00+02:00",
+      "durationMinutes": 75,
+      "aircraft": "Embraer 195",
+      "legroom": "76 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 156216,
+      "codeshares": [],
+      "amenityCodes": {}
+    },
+    {
+      "airlineCode": "LH",
+      "airlineName": "Lufthansa",
+      "flightNumber": "99",
+      "operatedBy": null,
+      "departureAirport": "MUC",
+      "departureAirportName": "Aeroporto di Monaco di Baviera",
+      "departureTime": "2027-09-03T11:00:00+02:00",
+      "arrivalAirport": "FRA",
+      "arrivalAirportName": "Aeroporto di Francoforte sul Meno",
+      "arrivalTime": "2027-09-03T12:00:00+02:00",
+      "durationMinutes": 60,
+      "aircraft": "Airbus A319",
+      "legroom": "76 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 115504,
+      "codeshares": [],
+      "amenityCodes": {
+        "11": 3
+      }
+    },
+    {
+      "airlineCode": "LH",
+      "airlineName": "Lufthansa",
+      "flightNumber": "712",
+      "operatedBy": null,
+      "departureAirport": "FRA",
+      "departureAirportName": "Aeroporto di Francoforte sul Meno",
+      "departureTime": "2027-09-03T15:35:00+02:00",
+      "arrivalAirport": "ICN",
+      "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+      "arrivalTime": "2027-09-04T09:55:00+09:00",
+      "durationMinutes": 680,
+      "aircraft": "Airbus A350",
+      "legroom": "79 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 1011570,
+      "codeshares": [],
+      "amenityCodes": {
+        "5": true,
+        "9": true,
+        "11": 3
+      }
+    }
+  ],
+  "layovers": [
+    {
+      "durationMinutes": 225,
+      "airport": "MUC",
+      "airportName": "Aeroporto di Monaco di Baviera",
+      "city": "Monaco di Baviera"
+    },
+    {
+      "durationMinutes": 215,
+      "airport": "FRA",
+      "airportName": "Aeroporto di Francoforte sul Meno",
+      "city": "Francoforte sul Meno"
+    }
+  ],
+  "operatingAirlines": [],
+  "emissionsGrams": 1283000,
+  "emissionsLowestGrams": 1263000,
+  "emissionsTypicalGrams": 1283000,
+  "emissionsVsTypicalPercent": 2,
+  "isBestFlight": false,
+  "bookingToken": "REDACTED",
+  "itineraryId": "bCW6Ne",
+  "recordType": "flight",
+  "pricePerPassenger": 998.5,
+  "origin": "GOA",
+  "destination": "ICN",
+  "departureDate": "2027-09-03",
+  "returnDate": "2027-09-17",
+  "currency": "EUR",
+  "market": "it",
+  "cabinClass": "economy",
+  "tripType": "round_trip",
+  "travellerCount": 2,
+  "googleFlightsUrl": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA5LTAzagcIARIDR09BcgcIARIDSUNOGh4SCjIwMjctMDktMTdqBwgBEgNJQ05yBwgBEgNHT0FAAUABSAFwAYIBCwj___________8BmAEB&hl=it&gl=it&curr=EUR",
+  "flightsAvailable": 18
+},
+{
+  "price": 1997,
+  "checkedBagsIncluded": 0,
+  "carryOnBagsIncluded": 2,
+  "airlineCode": "LH",
+  "airlineName": "Lufthansa",
+  "departureAirport": "GOA",
+  "departureAirportName": "Aeroporto di Genova - Genova City Airport",
+  "departureTime": "2027-09-03T06:00:00+02:00",
+  "arrivalAirport": "ICN",
+  "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+  "arrivalTime": "2027-09-04T09:55:00+09:00",
+  "durationMinutes": 1255,
+  "stops": 2,
+  "legs": [
+    {
+      "airlineCode": "LH",
+      "airlineName": "Lufthansa",
+      "flightNumber": "1893",
+      "operatedBy": "Air Dolomiti",
+      "departureAirport": "GOA",
+      "departureAirportName": "Aeroporto di Genova - Genova City Airport",
+      "departureTime": "2027-09-03T06:00:00+02:00",
+      "arrivalAirport": "MUC",
+      "arrivalAirportName": "Aeroporto di Monaco di Baviera",
+      "arrivalTime": "2027-09-03T07:15:00+02:00",
+      "durationMinutes": 75,
+      "aircraft": "Embraer 195",
+      "legroom": "76 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 156216,
+      "codeshares": [],
+      "amenityCodes": {}
+    },
+    {
+      "airlineCode": "LH",
+      "airlineName": "Lufthansa",
+      "flightNumber": "97",
+      "operatedBy": null,
+      "departureAirport": "MUC",
+      "departureAirportName": "Aeroporto di Monaco di Baviera",
+      "departureTime": "2027-09-03T10:00:00+02:00",
+      "arrivalAirport": "FRA",
+      "arrivalAirportName": "Aeroporto di Francoforte sul Meno",
+      "arrivalTime": "2027-09-03T11:00:00+02:00",
+      "durationMinutes": 60,
+      "aircraft": "Airbus A320neo",
+      "legroom": "74 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 2,
+      "emissionsGrams": 86938,
+      "codeshares": [],
+      "amenityCodes": {
+        "5": true
+      }
+    },
+    {
+      "airlineCode": "LH",
+      "airlineName": "Lufthansa",
+      "flightNumber": "712",
+      "operatedBy": null,
+      "departureAirport": "FRA",
+      "departureAirportName": "Aeroporto di Francoforte sul Meno",
+      "departureTime": "2027-09-03T15:35:00+02:00",
+      "arrivalAirport": "ICN",
+      "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+      "arrivalTime": "2027-09-04T09:55:00+09:00",
+      "durationMinutes": 680,
+      "aircraft": "Airbus A350",
+      "legroom": "79 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 1011570,
+      "codeshares": [],
+      "amenityCodes": {
+        "5": true,
+        "9": true,
+        "11": 3
+      }
+    }
+  ],
+  "layovers": [
+    {
+      "durationMinutes": 165,
+      "airport": "MUC",
+      "airportName": "Aeroporto di Monaco di Baviera",
+      "city": "Monaco di Baviera"
+    },
+    {
+      "durationMinutes": 275,
+      "airport": "FRA",
+      "airportName": "Aeroporto di Francoforte sul Meno",
+      "city": "Francoforte sul Meno"
+    }
+  ],
+  "operatingAirlines": [],
+  "emissionsGrams": 1255000,
+  "emissionsLowestGrams": 1263000,
+  "emissionsTypicalGrams": 1283000,
+  "emissionsVsTypicalPercent": -1,
+  "isBestFlight": false,
+  "bookingToken": "REDACTED",
+  "itineraryId": "vwpkue",
+  "recordType": "flight",
+  "pricePerPassenger": 998.5,
+  "origin": "GOA",
+  "destination": "ICN",
+  "departureDate": "2027-09-03",
+  "returnDate": "2027-09-17",
+  "currency": "EUR",
+  "market": "it",
+  "cabinClass": "economy",
+  "tripType": "round_trip",
+  "travellerCount": 2,
+  "googleFlightsUrl": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA5LTAzagcIARIDR09BcgcIARIDSUNOGh4SCjIwMjctMDktMTdqBwgBEgNJQ05yBwgBEgNHT0FAAUABSAFwAYIBCwj___________8BmAEB&hl=it&gl=it&curr=EUR",
+  "flightsAvailable": 18
+},
+{
+  "price": 1997,
+  "checkedBagsIncluded": 0,
+  "carryOnBagsIncluded": 2,
+  "airlineCode": "LH",
+  "airlineName": "Lufthansa",
+  "departureAirport": "GOA",
+  "departureAirportName": "Aeroporto di Genova - Genova City Airport",
+  "departureTime": "2027-09-03T06:00:00+02:00",
+  "arrivalAirport": "ICN",
+  "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+  "arrivalTime": "2027-09-04T09:55:00+09:00",
+  "durationMinutes": 1255,
+  "stops": 2,
+  "legs": [
+    {
+      "airlineCode": "LH",
+      "airlineName": "Lufthansa",
+      "flightNumber": "1893",
+      "operatedBy": "Air Dolomiti",
+      "departureAirport": "GOA",
+      "departureAirportName": "Aeroporto di Genova - Genova City Airport",
+      "departureTime": "2027-09-03T06:00:00+02:00",
+      "arrivalAirport": "MUC",
+      "arrivalAirportName": "Aeroporto di Monaco di Baviera",
+      "arrivalTime": "2027-09-03T07:15:00+02:00",
+      "durationMinutes": 75,
+      "aircraft": "Embraer 195",
+      "legroom": "76 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 156216,
+      "codeshares": [],
+      "amenityCodes": {}
+    },
+    {
+      "airlineCode": "LH",
+      "airlineName": "Lufthansa",
+      "flightNumber": "95",
+      "operatedBy": null,
+      "departureAirport": "MUC",
+      "departureAirportName": "Aeroporto di Monaco di Baviera",
+      "departureTime": "2027-09-03T09:00:00+02:00",
+      "arrivalAirport": "FRA",
+      "arrivalAirportName": "Aeroporto di Francoforte sul Meno",
+      "arrivalTime": "2027-09-03T10:00:00+02:00",
+      "durationMinutes": 60,
+      "aircraft": "Airbus A319",
+      "legroom": "76 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 115504,
+      "codeshares": [],
+      "amenityCodes": {
+        "11": 3
+      }
+    },
+    {
+      "airlineCode": "LH",
+      "airlineName": "Lufthansa",
+      "flightNumber": "712",
+      "operatedBy": null,
+      "departureAirport": "FRA",
+      "departureAirportName": "Aeroporto di Francoforte sul Meno",
+      "departureTime": "2027-09-03T15:35:00+02:00",
+      "arrivalAirport": "ICN",
+      "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+      "arrivalTime": "2027-09-04T09:55:00+09:00",
+      "durationMinutes": 680,
+      "aircraft": "Airbus A350",
+      "legroom": "79 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 1011570,
+      "codeshares": [],
+      "amenityCodes": {
+        "5": true,
+        "9": true,
+        "11": 3
+      }
+    }
+  ],
+  "layovers": [
+    {
+      "durationMinutes": 105,
+      "airport": "MUC",
+      "airportName": "Aeroporto di Monaco di Baviera",
+      "city": "Monaco di Baviera"
+    },
+    {
+      "durationMinutes": 335,
+      "airport": "FRA",
+      "airportName": "Aeroporto di Francoforte sul Meno",
+      "city": "Francoforte sul Meno"
+    }
+  ],
+  "operatingAirlines": [],
+  "emissionsGrams": 1283000,
+  "emissionsLowestGrams": 1263000,
+  "emissionsTypicalGrams": 1283000,
+  "emissionsVsTypicalPercent": 2,
+  "isBestFlight": false,
+  "bookingToken": "REDACTED",
+  "itineraryId": "DsgXHe",
+  "recordType": "flight",
+  "pricePerPassenger": 998.5,
+  "origin": "GOA",
+  "destination": "ICN",
+  "departureDate": "2027-09-03",
+  "returnDate": "2027-09-17",
+  "currency": "EUR",
+  "market": "it",
+  "cabinClass": "economy",
+  "tripType": "round_trip",
+  "travellerCount": 2,
+  "googleFlightsUrl": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA5LTAzagcIARIDR09BcgcIARIDSUNOGh4SCjIwMjctMDktMTdqBwgBEgNJQ05yBwgBEgNHT0FAAUABSAFwAYIBCwj___________8BmAEB&hl=it&gl=it&curr=EUR",
+  "flightsAvailable": 18
+},
+{
+  "price": 2212,
+  "checkedBagsIncluded": 0,
+  "carryOnBagsIncluded": 2,
+  "airlineCode": "multi",
+  "airlineName": "ITA",
+  "departureAirport": "GOA",
+  "departureAirportName": "Aeroporto di Genova - Genova City Airport",
+  "departureTime": "2027-09-03T07:00:00+02:00",
+  "arrivalAirport": "ICN",
+  "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+  "arrivalTime": "2027-09-04T09:55:00+09:00",
+  "durationMinutes": 1195,
+  "stops": 2,
+  "legs": [
+    {
+      "airlineCode": "AZ",
+      "airlineName": "ITA",
+      "flightNumber": "1380",
+      "operatedBy": null,
+      "departureAirport": "GOA",
+      "departureAirportName": "Aeroporto di Genova - Genova City Airport",
+      "departureTime": "2027-09-03T07:00:00+02:00",
+      "arrivalAirport": "FCO",
+      "arrivalAirportName": "Aeroporto di Roma - Fiumicino Leonardo da Vinci",
+      "arrivalTime": "2027-09-03T08:05:00+02:00",
+      "durationMinutes": 65,
+      "aircraft": "Airbus A220 Passenger",
+      "legroom": "76 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 116108,
+      "codeshares": [],
+      "amenityCodes": {
+        "5": true,
+        "11": 3
+      }
+    },
+    {
+      "airlineCode": "LH",
+      "airlineName": "Lufthansa",
+      "flightNumber": "1867",
+      "operatedBy": null,
+      "departureAirport": "FCO",
+      "departureAirportName": "Aeroporto di Roma - Fiumicino Leonardo da Vinci",
+      "departureTime": "2027-09-03T10:50:00+02:00",
+      "arrivalAirport": "MUC",
+      "arrivalAirportName": "Aeroporto di Monaco di Baviera",
+      "arrivalTime": "2027-09-03T12:25:00+02:00",
+      "durationMinutes": 95,
+      "aircraft": "Airbus A320",
+      "legroom": "76 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 154414,
+      "codeshares": [
+        {
+          "airlineCode": "AZ",
+          "flightNumber": "7300",
+          "airlineName": "ITA"
+        }
+      ],
+      "amenityCodes": {
+        "11": 3
+      }
+    },
+    {
+      "airlineCode": "LH",
+      "airlineName": "Lufthansa",
+      "flightNumber": "718",
+      "operatedBy": null,
+      "departureAirport": "MUC",
+      "departureAirportName": "Aeroporto di Monaco di Baviera",
+      "departureTime": "2027-09-03T15:55:00+02:00",
+      "arrivalAirport": "ICN",
+      "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+      "arrivalTime": "2027-09-04T09:55:00+09:00",
+      "durationMinutes": 660,
+      "aircraft": "Airbus A350",
+      "legroom": null,
+      "cabin": "premium_economy",
+      "cabinId": 2,
+      "seatTypeId": 4,
+      "emissionsGrams": 1392154,
+      "codeshares": [
+        {
+          "airlineCode": "AZ",
+          "flightNumber": "4752",
+          "airlineName": "ITA"
+        }
+      ],
+      "amenityCodes": {
+        "1": true,
+        "9": true,
+        "11": 3
+      }
+    }
+  ],
+  "layovers": [
+    {
+      "durationMinutes": 165,
+      "airport": "FCO",
+      "airportName": "Aeroporto di Roma - Fiumicino Leonardo da Vinci",
+      "city": "Roma"
+    },
+    {
+      "durationMinutes": 210,
+      "airport": "MUC",
+      "airportName": "Aeroporto di Monaco di Baviera",
+      "city": "Monaco di Baviera"
+    }
+  ],
+  "operatingAirlines": [],
+  "emissionsGrams": 1663000,
+  "emissionsLowestGrams": 1263000,
+  "emissionsTypicalGrams": 1283000,
+  "emissionsVsTypicalPercent": 32,
+  "isBestFlight": false,
+  "bookingToken": "REDACTED",
+  "itineraryId": "emp3Hb",
+  "recordType": "flight",
+  "pricePerPassenger": 1106,
+  "origin": "GOA",
+  "destination": "ICN",
+  "departureDate": "2027-09-03",
+  "returnDate": "2027-09-17",
+  "currency": "EUR",
+  "market": "it",
+  "cabinClass": "economy",
+  "tripType": "round_trip",
+  "travellerCount": 2,
+  "googleFlightsUrl": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA5LTAzagcIARIDR09BcgcIARIDSUNOGh4SCjIwMjctMDktMTdqBwgBEgNJQ05yBwgBEgNHT0FAAUABSAFwAYIBCwj___________8BmAEB&hl=it&gl=it&curr=EUR",
+  "flightsAvailable": 18
+},
+{
+  "price": 2664,
+  "checkedBagsIncluded": 0,
+  "carryOnBagsIncluded": 2,
+  "airlineCode": "multi",
+  "airlineName": "ITA",
+  "departureAirport": "GOA",
+  "departureAirportName": "Aeroporto di Genova - Genova City Airport",
+  "departureTime": "2027-09-03T07:00:00+02:00",
+  "arrivalAirport": "ICN",
+  "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+  "arrivalTime": "2027-09-04T09:35:00+09:00",
+  "durationMinutes": 1175,
+  "stops": 2,
+  "legs": [
+    {
+      "airlineCode": "AZ",
+      "airlineName": "ITA",
+      "flightNumber": "1380",
+      "operatedBy": null,
+      "departureAirport": "GOA",
+      "departureAirportName": "Aeroporto di Genova - Genova City Airport",
+      "departureTime": "2027-09-03T07:00:00+02:00",
+      "arrivalAirport": "FCO",
+      "arrivalAirportName": "Aeroporto di Roma - Fiumicino Leonardo da Vinci",
+      "arrivalTime": "2027-09-03T08:05:00+02:00",
+      "durationMinutes": 65,
+      "aircraft": "Airbus A220 Passenger",
+      "legroom": "76 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 116108,
+      "codeshares": [
+        {
+          "airlineCode": "AF",
+          "flightNumber": "9772",
+          "airlineName": "Air France"
+        }
+      ],
+      "amenityCodes": {
+        "5": true,
+        "11": 3
+      }
+    },
+    {
+      "airlineCode": "AF",
+      "airlineName": "Air France",
+      "flightNumber": "1805",
+      "operatedBy": null,
+      "departureAirport": "FCO",
+      "departureAirportName": "Aeroporto di Roma - Fiumicino Leonardo da Vinci",
+      "departureTime": "2027-09-03T11:30:00+02:00",
+      "arrivalAirport": "CDG",
+      "arrivalAirportName": "Aeroporto di Parigi Charles de Gaulle",
+      "arrivalTime": "2027-09-03T13:35:00+02:00",
+      "durationMinutes": 125,
+      "aircraft": "Airbus A320",
+      "legroom": "74 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 2,
+      "emissionsGrams": null,
+      "codeshares": [],
+      "amenityCodes": {
+        "5": true,
+        "11": 3
+      }
+    },
+    {
+      "airlineCode": "AF",
+      "airlineName": "Air France",
+      "flightNumber": "264",
+      "operatedBy": null,
+      "departureAirport": "CDG",
+      "departureAirportName": "Aeroporto di Parigi Charles de Gaulle",
+      "departureTime": "2027-09-03T14:40:00+02:00",
+      "arrivalAirport": "ICN",
+      "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+      "arrivalTime": "2027-09-04T09:35:00+09:00",
+      "durationMinutes": 715,
+      "aircraft": "Airbus A350",
+      "legroom": "79 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 962910,
+      "codeshares": [],
+      "amenityCodes": {
+        "5": true,
+        "9": true
+      }
+    }
+  ],
+  "layovers": [
+    {
+      "durationMinutes": 205,
+      "airport": "FCO",
+      "airportName": "Aeroporto di Roma - Fiumicino Leonardo da Vinci",
+      "city": "Roma"
+    },
+    {
+      "durationMinutes": 65,
+      "airport": "CDG",
+      "airportName": "Aeroporto di Parigi Charles de Gaulle",
+      "city": "Parigi"
+    }
+  ],
+  "operatingAirlines": [],
+  "emissionsGrams": null,
+  "emissionsLowestGrams": 1263000,
+  "emissionsTypicalGrams": 1283000,
+  "emissionsVsTypicalPercent": null,
+  "isBestFlight": false,
+  "bookingToken": "REDACTED",
+  "itineraryId": "dYZJyd",
+  "recordType": "flight",
+  "pricePerPassenger": 1332,
+  "origin": "GOA",
+  "destination": "ICN",
+  "departureDate": "2027-09-03",
+  "returnDate": "2027-09-17",
+  "currency": "EUR",
+  "market": "it",
+  "cabinClass": "economy",
+  "tripType": "round_trip",
+  "travellerCount": 2,
+  "googleFlightsUrl": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA5LTAzagcIARIDR09BcgcIARIDSUNOGh4SCjIwMjctMDktMTdqBwgBEgNJQ05yBwgBEgNHT0FAAUABSAFwAYIBCwj___________8BmAEB&hl=it&gl=it&curr=EUR",
+  "flightsAvailable": 18
+},
+{
+  "price": 2694,
+  "checkedBagsIncluded": 0,
+  "carryOnBagsIncluded": 2,
+  "airlineCode": "multi",
+  "airlineName": "ITA",
+  "departureAirport": "GOA",
+  "departureAirportName": "Aeroporto di Genova - Genova City Airport",
+  "departureTime": "2027-09-03T15:20:00+02:00",
+  "arrivalAirport": "ICN",
+  "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+  "arrivalTime": "2027-09-04T15:40:00+09:00",
+  "durationMinutes": 1040,
+  "stops": 1,
+  "legs": [
+    {
+      "airlineCode": "AZ",
+      "airlineName": "ITA",
+      "flightNumber": "1386",
+      "operatedBy": null,
+      "departureAirport": "GOA",
+      "departureAirportName": "Aeroporto di Genova - Genova City Airport",
+      "departureTime": "2027-09-03T15:20:00+02:00",
+      "arrivalAirport": "FCO",
+      "arrivalAirportName": "Aeroporto di Roma - Fiumicino Leonardo da Vinci",
+      "arrivalTime": "2027-09-03T16:30:00+02:00",
+      "durationMinutes": 70,
+      "aircraft": "Airbus A220 Passenger",
+      "legroom": "76 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 1,
+      "emissionsGrams": 116108,
+      "codeshares": [],
+      "amenityCodes": {
+        "5": true,
+        "11": 3
+      }
+    },
+    {
+      "airlineCode": "KE",
+      "airlineName": "Korean Air",
+      "flightNumber": "932",
+      "operatedBy": null,
+      "departureAirport": "FCO",
+      "departureAirportName": "Aeroporto di Roma - Fiumicino Leonardo da Vinci",
+      "departureTime": "2027-09-03T21:25:00+02:00",
+      "arrivalAirport": "ICN",
+      "arrivalAirportName": "Aeroporto Internazionale di Seul-Incheon",
+      "arrivalTime": "2027-09-04T15:40:00+09:00",
+      "durationMinutes": 675,
+      "aircraft": "Airbus A350",
+      "legroom": "81 centimetri",
+      "cabin": "economy",
+      "cabinId": 1,
+      "seatTypeId": 3,
+      "emissionsGrams": 1135038,
+      "codeshares": [],
+      "amenityCodes": {
+        "1": true,
+        "9": true,
+        "12": 2
+      }
+    }
+  ],
+  "layovers": [
+    {
+      "durationMinutes": 295,
+      "airport": "FCO",
+      "airportName": "Aeroporto di Roma - Fiumicino Leonardo da Vinci",
+      "city": "Roma"
+    }
+  ],
+  "operatingAirlines": [],
+  "emissionsGrams": 1251000,
+  "emissionsLowestGrams": 1263000,
+  "emissionsTypicalGrams": 1283000,
+  "emissionsVsTypicalPercent": -1,
+  "isBestFlight": false,
+  "bookingToken": "REDACTED",
+  "itineraryId": "kT8JAc",
+  "recordType": "flight",
+  "pricePerPassenger": 1347,
+  "origin": "GOA",
+  "destination": "ICN",
+  "departureDate": "2027-09-03",
+  "returnDate": "2027-09-17",
+  "currency": "EUR",
+  "market": "it",
+  "cabinClass": "economy",
+  "tripType": "round_trip",
+  "travellerCount": 2,
+  "googleFlightsUrl": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA5LTAzagcIARIDR09BcgcIARIDSUNOGh4SCjIwMjctMDktMTdqBwgBEgNJQ05yBwgBEgNHT0FAAUABSAFwAYIBCwj___________8BmAEB&hl=it&gl=it&curr=EUR",
+  "flightsAvailable": 18
+}]

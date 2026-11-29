@@ -170,7 +170,7 @@ conda-meta/
 .ropeproject
 
 # mkdocs/Zensical documentation
-/site
+# (site/ è la dashboard: tracciata)
 
 # mypy
 .mypy_cache/
@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# build locale della dashboard
+_site/

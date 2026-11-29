@@ -4,7 +4,7 @@
 > pensato sia per comprare al momento giusto sia per studiare empiricamente il
 > revenue management (RM) delle compagnie aeree.
 
-Stato: **v0.1 — decisioni prese il 2026-11-28**. Le modifiche a questo file passano da PR.
+Stato: **v0.2 — M0 completato il 2026-11-28**. Le modifiche a questo file passano da PR.
 
 ---
 
@@ -33,7 +33,7 @@ Stato: **v0.1 — decisioni prese il 2026-11-28**. Le modifiche a questo file pa
 | Origini | **MXP** (priorità, diretti) · **GOA** (con scalo, layover **≥ 180 min**) |
 | Destinazione | ICN |
 | Finestra viaggio | interamente in **set–nov 2027** (partenze 2027-09-01 → ~2027-11-16) |
-| Durata | **15 giorni** (vedi punti aperti per la convenzione esatta) |
+| Durata | **15 giorni** = ritorno a partenza + 14 (deciso 2026-11-28) |
 | Passeggeri | **2 adulti** (riferimento) · 1 adulto (solo pannello MXP, per H3) |
 | Classi | **economy** (riferimento) · **premium economy** (pannello MXP) |
 | Valuta / mercato | EUR · mercato IT · lingua it |
@@ -50,9 +50,10 @@ Posti con più legroom: ancillary non visibile alle API → prezzi inseriti a ma
 | **Travelpayouts Data API** | Secondaria, gratuita | Prezzi **in cache** da ricerche di utenti Aviasales. Serie separata, mai mescolata con Google. Utile come prior/sweep ampio e segnale minimo se Apify si rompe. |
 | SearchApi | Piano B (non implementato) | Da attivare solo se l'actor Apify diventa inaffidabile. |
 
-Vincolo noto dell'actor: **non espone un input "adulti"**; il numero passeggeri passa da
-`flightUrl`. Il link Google Flights viene generato **offline** (parametro protobuf `tfs`)
-→ da verificare empiricamente come primo task (M0).
+Esito M0 (2026-11-28): contrariamente all'assunzione iniziale l'actor **espone un input
+`adults`** (più `children`, `infants*`, `cabinClass`, `maxStops`, `maxResults`, `currency`,
+`market`, `language`). **Non serve costruire `flightUrl`/`tfs` offline**: `gflights_url.py` è
+stato eliminato dal progetto. Ogni ricerca = un run dell'actor (~0,001 $ + ~0,004 $ risultati).
 
 Tutto l'accesso all'actor passa da un **adapter sottile** (`sources/apify.py`) così da poter
 sostituire l'actor senza toccare il resto.
@@ -94,6 +95,24 @@ Calendario prezzi per mese (set, ott, nov 2027) × {MXP, GOA} → ICN.
 (che si blocca da solo, nessun addebito). Margine per verifiche puntuali.
 Passaggio a Starter (19 $) solo se si decide di aumentare la frequenza vicino alla partenza.
 
+### 4.5 Orizzonte di prenotazione di Google Flights (misurato in M0)
+
+Google vende voli solo fino a **oggi + 330 giorni**: il 2026-11-28 un ritorno al
+2027-10-24 funziona, al 2027-10-25 l'actor fallisce (exit 1 dopo ~60 s, 0,001 $).
+Una ricerca è possibile solo se `return_date ≤ data_raccolta + 330` (`horizon_days` in config).
+Se non lo è, **non si chiama l'actor** e si scrive una riga `status=error,
+error=beyond_horizon` (è un dato, non un buco; non conta come fallimento negli alert).
+
+| Slot | Ritorno | Diventa raccoglibile dal |
+|---|---|---|
+| P1 (3 set) | 17 set 2027 | già attivo |
+| P2 (15 ott) | 29 ott 2027 | 2026-12-03 |
+| P3 (5 nov) | 19 nov 2027 | 2026-12-24 |
+| ultima data sweep (15 nov) | 29 nov 2027 | 2027-01-03 |
+
+Conseguenza: le curve di P2/P3 e dello sweep partono più tardi; la finestra osservabile
+prima del viaggio non cambia, ma i primi mesi di DTD alti per quelle date non esistono.
+
 ## 5. Dati
 
 Formato: **CSV append-only partizionati per mese** + JSON grezzo compresso per il pannello.
@@ -107,7 +126,7 @@ data/
   apify/price_history/YYYY-MM.csv   # punti priceHistory di Google per ricerca
   travelpayouts/YYYY-MM.csv
 manual/seat_prices.csv              # unico file dati editato a mano
-raw/apify/YYYY-MM-DD/<search_id>.json.gz   # solo pannello
+raw/apify/YYYY-MM-DD/<search_id>.json.gz   # solo pannello; bookingToken mascherato (REDACTED)
 reports/YYYY-Www.md                 # report settimanali AI (+ PNG)
 site/                               # dashboard statica (GitHub Pages)
 ```
@@ -124,10 +143,8 @@ duration_min, legroom, is_best, passes_filters`
 
 **price_history:** `search_id, date, price_eur`
 
-**travelpayouts:** `fetched_at_utc, query_month, origin, destination, departure_date, return_date,
-price_eur, airline, transfers, found_at, endpoint, status{ok,empty,error}, error, schema_version`
-(v1; `found_at` vuoto se l'endpoint v3 non lo restituisce; 1 riga per offerta, 1 riga sola per
-query `empty`/`error`; idempotenza per (giorno UTC, origine, destinazione, `query_month`))
+**travelpayouts:** `fetched_at_utc, origin, destination, departure_date, return_date, price_eur,
+airline, transfers, found_at, endpoint`
 
 Regole:
 - `search_id` = hash deterministico di (data UTC di raccolta, parametri di ricerca) →
@@ -135,6 +152,15 @@ Regole:
 - `dtd` = `departure_date − data di raccolta` (giorni).
 - Le righe non si modificano mai. Cambi di schema → nuova `schema_version` + nota in questo file.
 - Un errore di raccolta è un **dato** (`status=error`), non un buco silenzioso.
+- Una ricerca fallita si può **ritentare nello stesso giorno**: viene aggiunta una nuova riga
+  con lo stesso `search_id`; vale la riga `ok`/`empty` se presente (le righe `error` precedenti
+  restano come storico). `beyond_horizon` non viene ritentato.
+- `priceHistory` (storico di Google) è restituito dall'actor **solo per ricerche a 1 adulto**
+  (osservato in M0): `price_history` si popola solo dalle ricerche MXP eco·1pax.
+- Travelpayouts ha in più le colonne `status, error, schema_version` (un fallimento è un dato,
+  come per Apify). Schema ancora 1: nessun dato era stato raccolto prima di questa modifica.
+- Il formato di risposta Travelpayouts in `tests/fixtures/` è costruito dalla documentazione,
+  **non** catturato dal vivo (nessun token in sviluppo): da sostituire con una cattura reale.
 - Itinerari GOA con layover < 180 min si salvano comunque con `passes_filters=false`.
 
 ## 6. Alert (Telegram)
@@ -170,7 +196,7 @@ Pagina statica in `site/`, deployata da GitHub Actions insieme a `data/`. Viste 
 
 | # | Contenuto | Done quando |
 |---|---|---|
-| M0 | Spike: generazione `flightUrl` con N adulti + run actor reale | prezzo 1 pax ≠ 2 pax verificato e output salvato in `tests/fixtures/` |
+| M0 | Spike: run actor reale con N adulti | ✅ 2026-11-28: output in `tests/fixtures/`; prezzo/pax **uguale** a 1 e 2 pax a DTD 279 (vedi §11 H3) |
 | M1 | Adapter Apify + scrittura CSV + idempotenza | test su fixture verdi |
 | M2 | Workflow pannello giornaliero + raw JSON | 3 giorni di dati consecutivi |
 | M3 | Sweep settimanale + Travelpayouts | primo sweep committato |
@@ -180,9 +206,14 @@ Pagina statica in `site/`, deployata da GitHub Actions insieme a `data/`. Viste 
 
 ## 11. Punti aperti
 
-- **Durata:** "15 giorni" = ritorno a partenza + 14 (default proposto) o + 15?
-- **M0:** se `flightUrl` non trasmette i passeggeri, H3 si perde o va cercata un'altra fonte.
-- **Premium economy:** verificare su quali vettori/rotte esiste davvero; "non offerta" va
-  registrata come tale.
+- ~~**Durata**~~ **Deciso 2026-11-28:** ritorno = partenza + 14 giorni.
+- ~~**M0**~~ **Risolto:** i passeggeri si passano con `adults` (nessun `flightUrl`).
+  **H3** resta verificabile ma il segnale non c'è ancora: a DTD 279 (MXP, 3→17 set 2027) il
+  prezzo per persona è identico con 1 e 2 adulti (es. 664 € vs 1328 € totali; KE 883 vs 1765 €,
+  scarto 0,5 € di arrotondamento). Si vedrà solo quando la classe più bassa si esaurisce.
+- **Premium economy:** MXP→ICN in PE esiste (fixture: LO, AY, CX, LX…, da 1368 €/pax contro
+  664 € eco per il 3→17 set). "Non offerta" resta da registrare come `status=empty`.
 - **Prezzi seat legroom:** raccolta manuale su Korean Air, Trinity Airways e vettori via scalo.
 - Frequenze 2027 (Korean Air post-fusione Asiana su MXP) da riverificare quando arrivano i dati.
+- **Travelpayouts:** formato di risposta non verificato dal vivo (vedi §5).
+- **Telegram:** secret non verificati; senza secret il job logga un warning e prosegue.

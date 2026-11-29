@@ -1,0 +1,10 @@
+# Configurazione ggshield / GitGuardian.
+# raw/ e tests/fixtures/ contengono risposte reali dell'actor Apify: i campi `bookingToken`
+# (token di sessione Google Flights, base64 opaco con id ricerca e numeri di volo) sono
+# falsi positivi, non credenziali. raw/ è append-only e non può essere ripulito a posteriori;
+# dal 2026-11-29 lo store maschera comunque bookingToken prima di salvare il raw.
+version: 2
+secret:
+  ignored_paths:
+    - "raw/**"
+    - "tests/fixtures/**"

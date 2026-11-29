@@ -1,10 +1,43 @@
-# Unica fonte di verità per rotte, date e varianti (SPEC §4).
-currency: EUR
+# Unica fonte di verità per rotte, date, varianti e soglie (SPEC §2, §4).
+# Modifiche a questo file -> PR approvata da Luca.
+schema_version: 1
+
+destination: ICN
+stay_days: 14            # ritorno = partenza + 14 giorni (SPEC §11, deciso 2026-11-28)
+horizon_days: 330        # Google Flights vende solo fino a oggi+330 gg (misurato, SPEC §4.5)
+top_n: 10                # itinerari salvati per ricerca
 market: it
+currency: EUR
+language: it
+
+filters:
+  GOA:
+    min_layover_min: 180 # layover minimo; filtro applicato da noi, non dall'actor
+
+panel:
+  slots:
+    P1: "2027-09-03"
+    P2: "2027-10-15"
+    P3: "2027-11-05"
+  variants:
+    MXP:
+      - {cabin: economy, adults: 2}
+      - {cabin: economy, adults: 1}
+      - {cabin: premium_economy, adults: 2}
+    GOA:
+      - {cabin: economy, adults: 2}
+
+sweep:
+  start: "2027-09-01"
+  end: "2027-11-16"
+  step_days: 3
+  origins: [MXP, GOA]
+  cabin: economy
+  adults: 2
 
 travelpayouts:
   origins: [MXP, GOA]
-  destination: ICN
   months: ["2027-09", "2027-10", "2027-11"]
-  # Il Data API restituisce prezzi in cache: nessun filtro sulla durata, si filtra in analisi.
-  limit: 1000
+
+alerts:
+  cooldown_hours: 24

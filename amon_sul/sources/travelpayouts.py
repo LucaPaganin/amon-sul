@@ -1,99 +1,104 @@
-"""Adapter Travelpayouts Data API (aviasales/v3/prices_for_dates).
+"""Travelpayouts Data API (prezzi in cache Aviasales). Serie separata da Google (CLAUDE.md §6).
 
-Prezzi in cache da ricerche di utenti Aviasales: serie separata da Google Flights.
-Il token arriva solo da env (TRAVELPAYOUTS_TOKEN).
+Endpoint: GET /aviasales/v3/prices_for_dates (documentazione ufficiale). Il formato di
+risposta in tests/fixtures/travelpayouts_prices_for_dates.json è costruito dalla
+documentazione, NON catturato dal vivo. Risposte reali (catturate da Luca il 2026-11-29):
+travelpayouts_MIL_SEL_2027-03.json (4 offerte) e travelpayouts_MXP_ICN_2027-09_empty.json.
+Nota: nelle risposte reali mancano return_at e found_at e duration_back è 0, cioè i prezzi
+possono essere di sola andata: da verificare sul primo run.
 """
 
 from __future__ import annotations
 
+import logging
 import os
-from dataclasses import dataclass
 
 import httpx
 
-ENDPOINT_NAME = "prices_for_dates"
+ENDPOINT = "prices_for_dates"
 URL = "https://api.travelpayouts.com/aviasales/v3/prices_for_dates"
+LIMIT = 1000
+log = logging.getLogger("amon_sul")
 
 
-class TravelpayoutsError(RuntimeError):
-    pass
-
-
-@dataclass(frozen=True)
-class Offer:
-    origin: str
-    destination: str
-    departure_date: str  # YYYY-MM-DD
-    return_date: str  # YYYY-MM-DD o ""
-    price_eur: float
-    airline: str
-    transfers: int | None
-    found_at: str  # il v3 non sempre lo espone: "" se assente
-
-
-def _date(value: str | None) -> str:
-    return value[:10] if value else ""
-
-
-def parse_response(payload: dict) -> list[Offer]:
-    """Converte la risposta JSON in offerte, ordinate in modo deterministico."""
-    if not payload.get("success", False):
-        raise TravelpayoutsError(f"risposta non riuscita: {payload.get('error', payload)!r}")
-    offers = []
-    for item in payload.get("data", []):
-        transfers = item.get("transfers")
-        offers.append(
-            Offer(
-                origin=item["origin"],
-                destination=item["destination"],
-                departure_date=_date(item.get("departure_at")),
-                return_date=_date(item.get("return_at")),
-                price_eur=float(item["price"]),
-                airline=item.get("airline", ""),
-                transfers=int(transfers) if transfers is not None else None,
-                found_at=item.get("found_at", "") or "",
-            )
+def parse_response(payload: dict, origin: str, destination: str) -> list[dict]:
+    rows = []
+    for d in payload.get("data") or []:
+        rows.append(
+            {
+                "origin": d.get("origin") or origin,
+                "destination": d.get("destination") or destination,
+                "departure_date": (d.get("departure_at") or "")[:10],
+                "return_date": (d.get("return_at") or "")[:10],
+                "price_eur": d.get("price"),
+                "airline": d.get("airline") or "",
+                "transfers": d.get("transfers"),
+                "found_at": d.get("found_at") or "",
+                "endpoint": ENDPOINT,
+                "status": "ok",
+                "error": "",
+            }
         )
-    offers.sort(key=lambda o: (o.departure_date, o.return_date, o.price_eur, o.airline))
-    return offers
+    return rows
 
 
-def fetch_month(
-    origin: str,
-    destination: str,
-    month: str,
-    *,
-    currency: str = "eur",
-    market: str = "it",
-    limit: int = 1000,
-    token: str | None = None,
-    client: httpx.Client | None = None,
-) -> list[Offer]:
-    token = token or os.environ.get("TRAVELPAYOUTS_TOKEN")
-    if not token:
-        raise TravelpayoutsError("TRAVELPAYOUTS_TOKEN mancante")
-    params = {
+def error_row(origin: str, destination: str, month: str, error: str) -> dict:
+    return {
         "origin": origin,
         "destination": destination,
-        "departure_at": month,
-        "one_way": "false",
-        "currency": currency.lower(),
-        "market": market,
-        "sorting": "price",
-        "unique": "false",
-        "limit": limit,
+        "departure_date": month,
+        "return_date": "",
+        "price_eur": "",
+        "airline": "",
+        "transfers": "",
+        "found_at": "",
+        "endpoint": ENDPOINT,
+        "status": "error",
+        "error": error[:300],
     }
-    own = client is None
-    client = client or httpx.Client(timeout=30)
-    try:
-        resp = client.get(URL, params=params, headers={"X-Access-Token": token})
-        resp.raise_for_status()
-        return parse_response(resp.json())
-    except httpx.HTTPError as exc:
-        # non includere l'URL/headers: niente segreti nei log
-        if isinstance(exc, httpx.HTTPStatusError):
-            raise TravelpayoutsError(f"errore HTTP {exc.response.status_code}") from exc
-        raise TravelpayoutsError(f"errore HTTP: {type(exc).__name__}") from exc
-    finally:
-        if own:
-            client.close()
+
+
+class TravelpayoutsSource:
+    def __init__(self, token: str | None = None, client: httpx.Client | None = None):
+        self._token = token or os.environ.get("TRAVELPAYOUTS_TOKEN")
+        if not self._token:
+            raise RuntimeError("TRAVELPAYOUTS_TOKEN mancante")
+        self._client = client or httpx.Client(timeout=30)
+
+    def month(self, origin: str, destination: str, month: str, stay_days: int) -> list[dict]:
+        """Prezzi (andata e ritorno) per un mese di partenza; ritorna righe o riga error."""
+        try:
+            r = self._client.get(
+                URL,
+                params={
+                    "origin": origin,
+                    "destination": destination,
+                    "departure_at": month,
+                    "one_way": "false",
+                    "unique": "false",
+                    "sorting": "price",
+                    "direction": "1",
+                    "currency": "eur",
+                    "limit": LIMIT,
+                },
+                headers={"X-Access-Token": self._token},
+            )
+            r.raise_for_status()
+            payload = r.json()
+            if not payload.get("success", True):
+                return [error_row(origin, destination, month, f"api: {payload.get('error')}")]
+            rows = parse_response(payload, origin, destination)
+            if len(rows) >= LIMIT:
+                log.warning(
+                    "travelpayouts %s-%s %s: %d offerte = limit, possibile troncamento",
+                    origin,
+                    destination,
+                    month,
+                    len(rows),
+                )
+            return rows
+        except httpx.HTTPStatusError as e:
+            # niente str(e): il messaggio di httpx contiene l'URL completo
+            return [error_row(origin, destination, month, f"HTTP {e.response.status_code}")]
+        except Exception as e:  # noqa: BLE001
+            return [error_row(origin, destination, month, type(e).__name__)]
