@@ -23,7 +23,7 @@ Stato: **v0.2 — M0 completato il 2026-11-28**. Le modifiche a questo file pass
   confrontare a posteriori il prezzo pagato con l'intera curva.
 - **H2:** i prezzi si muovono a gradini (chiusura progressiva delle classi tariffarie),
   non in modo continuo.
-- **H3:** la differenza prezzo(2 pax)/2 − prezzo(1 pax) è un indicatore indiretto dei
+- **H3 (sospesa dal 2026-11-29, non si cerca più a 1 pax):** la differenza prezzo(2 pax)/2 − prezzo(1 pax) è un indicatore indiretto dei
   posti residui nella classe tariffaria più bassa.
 
 ## 2. Perimetro
@@ -34,7 +34,7 @@ Stato: **v0.2 — M0 completato il 2026-11-28**. Le modifiche a questo file pass
 | Destinazione | ICN |
 | Finestra viaggio | **set–nov 2027** (partenze 2027-09-01 → ~2027-11-16), più **A0 (metà aprile) e P0 (metà maggio) 2027** come periodi alternativi nel solo pannello |
 | Durata | **15 giorni** = ritorno a partenza + 14 (deciso 2026-11-28) |
-| Passeggeri | **2 adulti** (riferimento) · 1 adulto (solo pannello MXP, per H3) |
+| Passeggeri | **solo 2 adulti** (deciso da Luca il 2026-11-29; le ricerche a 1 adulto sono state tolte, lo storico già raccolto resta nei CSV). La dashboard mostra il prezzo a persona e, nella panoramica, il totale per 2 |
 | Classi | **economy** (riferimento) · **premium economy** (pannello MXP) |
 | Valuta / mercato | EUR · mercato IT · lingua it |
 | Orizzonte raccolta | da subito (dic 2026) **fino a fine novembre 2027** |
@@ -76,8 +76,10 @@ Varianti:
 
 | Origine | Varianti | Ricerche/giorno |
 |---|---|---|
-| MXP | eco·2pax · eco·1pax · PE·2pax | 5 × 3 = 15 |
+| MXP | eco·2pax · PE·2pax | 5 × 2 = 10 |
 | GOA | eco·2pax (filtro layover ≥ 180 min, come MXP, applicato **da noi**) | 5 × 1 = 5 |
+
+Totale pannello: **15 ricerche/giorno** (erano 20 con eco·1pax MXP, tolte il 2026-11-29).
 
 Per ogni ricerca si salvano i **primi 10 itinerari** con numeri di volo: le serie
 "volo fisso" (es. KE diretto, oppure GOA via MUC con LH) si estraggono a posteriori dai
@@ -99,7 +101,7 @@ in dashboard né negli alert.
 
 ### 4.4 Budget
 
-≈ 20/giorno × 30 + 52 × 4,3 ≈ **825 ricerche/mese ≈ 4,1 $** (a regime, con A0, P0–P3 e sweep completo; erano 585 ≈ 3 $ prima di A0/P0, 2026-11-29). Margine ≈ 0,9 $ su 5 $: altre aggiunte vanno valutate (Starter 19 $).
+≈ 15/giorno × 30 + 52 × 4,3 ≈ **675 ricerche/mese ≈ 3,4 $** (a regime, con A0, P0–P3 e sweep completo; erano 825 ≈ 4,1 $ con le ricerche a 1 pax, tolte il 2026-11-29: risparmio ≈ 0,7 $/mese). Margine ≈ 1,6 $ su 5 $: altre aggiunte vanno valutate (Starter 19 $).
 → dentro i 5 $ del piano Free Apify
 (che si blocca da solo, nessun addebito). Margine per verifiche puntuali.
 Passaggio a Starter (19 $) solo se si decide di aumentare la frequenza vicino alla partenza.
@@ -169,7 +171,7 @@ Regole:
   con lo stesso `search_id`; vale la riga `ok`/`empty` se presente (le righe `error` precedenti
   restano come storico). `beyond_horizon` non viene ritentato.
 - `priceHistory` (storico di Google) è restituito dall'actor **solo per ricerche a 1 adulto**
-  (osservato in M0): `price_history` si popola solo dalle ricerche MXP eco·1pax.
+  (osservato in M0): `price_history` si popola solo dalle ricerche a 1 pax: dal 2026-11-29 non se ne eseguono più, quindi nessuna nuova riga (lo storico già raccolto resta).
 - Travelpayouts ha in più le colonne `status, error, schema_version` (un fallimento è un dato,
   come per Apify). Schema ancora 1: nessun dato era stato raccolto prima di questa modifica.
 - Travelpayouts: `origin`/`destination` sono sempre i codici della **query** (la risposta può
@@ -198,7 +200,7 @@ Altre regole (soglie assolute, % vs mediana 7 gg) solo dopo aver misurato la vol
 ## 7. Dashboard (GitHub Pages, da subito)
 
 Sito statico multi-pagina in `site/` (Panoramica, Prezzi Google, Calendario, Travelpayouts, Stato e alert; navigazione condivisa in `app.js`), deployato da GitHub Actions insieme a `data/`. Viste minime:
-- prezzo vs data di raccolta per ogni chiave del pannello (eco vs PE, 1 vs 2 pax);
+- prezzo vs data di raccolta per ogni chiave del pannello (eco vs PE; solo 2 pax, le serie storiche a 1 pax non sono mostrate);
 - prezzo vs DTD;
 - heatmap sweep (data partenza × data raccolta), MXP e GOA;
 - Travelpayouts come serie tratteggiata separata.
