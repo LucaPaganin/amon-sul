@@ -181,7 +181,7 @@ Altre regole (soglie assolute, % vs mediana 7 gg) solo dopo aver misurato la vol
 
 ## 7. Dashboard (GitHub Pages, da subito)
 
-Pagina statica in `site/`, deployata da GitHub Actions insieme a `data/`. Viste minime:
+Sito statico multi-pagina in `site/` (Panoramica, Prezzi Google, Calendario, Travelpayouts, Stato e alert; navigazione condivisa in `app.js`), deployato da GitHub Actions insieme a `data/`. Viste minime:
 - prezzo vs data di raccolta per ogni chiave del pannello (eco vs PE, 1 vs 2 pax);
 - prezzo vs DTD;
 - heatmap sweep (data partenza × data raccolta), MXP e GOA;
