@@ -45,3 +45,50 @@ def test_truncation_warning(caplog):
     with caplog.at_level("WARNING", logger="amon_sul"):
         source(lambda req: httpx.Response(200, json=payload)).month("MXP", "ICN", "2027-09", 14)
     assert "possibile troncamento" in caplog.text
+
+
+class FakeTp:
+    def __init__(self, by_origin):
+        self.by_origin, self.calls = by_origin, []
+
+    def month(self, origin, destination, month, stay_days):
+        self.calls.append((origin, destination, month))
+        return self.by_origin.get(origin, [])
+
+
+def _read(tmp_path):
+    import csv
+
+    paths = sorted((tmp_path / "data" / "travelpayouts").glob("*.csv"))
+    return [r for p in paths for r in csv.DictReader(p.open(newline=""))]
+
+
+def test_job_writes_empty_rows_and_extra_route(tmp_path, monkeypatch):
+    from amon_sul.jobs import travelpayouts as job
+
+    monkeypatch.chdir(tmp_path)
+    src = FakeTp(
+        {"MIL": parse_response(fixture("travelpayouts_MIL_SEL_2027-03.json"), "MIL", "SEL")}
+    )
+    assert job.main(tmp_path, src) == 0
+    assert len(src.calls) == 9  # (MXP, GOA, MIL) × 3 mesi
+    rows = _read(tmp_path)
+    empties = [r for r in rows if r["status"] == "empty"]
+    assert len(empties) == 6 and {r["origin"] for r in empties} == {"MXP", "GOA"}
+    assert (
+        sum(r["status"] == "ok" and r["origin"] == "MIL" for r in rows) == 4
+    )  # il fake restituisce le stesse 4 offerte per ogni mese: dedup
+    # idempotente
+    job.main(tmp_path, src)
+    assert len(_read(tmp_path)) == len(rows)
+
+
+def test_extra_route_not_in_dashboard(tmp_path):
+    from datetime import UTC, datetime
+
+    from amon_sul.site_build import build_data
+    from amon_sul.store import Store
+
+    rows = parse_response(fixture("travelpayouts_MIL_SEL_2027-03.json"), "MIL", "SEL")
+    Store(tmp_path).write_travelpayouts(rows, datetime(2026, 11, 29, 12, tzinfo=UTC))
+    assert build_data(tmp_path)["travelpayouts"] == []

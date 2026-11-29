@@ -53,7 +53,13 @@ class Config:
     sweep_adults: int
     tp_origins: list[str]
     tp_months: list[str]
+    tp_extra_routes: list[tuple[str, str]]
     cooldown_hours: int
+
+    @property
+    def tp_routes(self) -> list[tuple[str, str]]:
+        """Rotte Travelpayouts: origini della config → destinazione, poi le rotte extra."""
+        return [(o, self.destination) for o in self.tp_origins] + list(self.tp_extra_routes)
 
     def panel_specs(self) -> list[SearchSpec]:
         specs = []
@@ -128,6 +134,10 @@ def load_config(path: Path | str = DEFAULT_CONFIG) -> Config:
             sweep_adults=int(sw["adults"]),
             tp_origins=list(raw["travelpayouts"]["origins"]),
             tp_months=list(raw["travelpayouts"]["months"]),
+            tp_extra_routes=[
+                (r["origin"], r["destination"])
+                for r in raw["travelpayouts"].get("extra_routes") or []
+            ],
             cooldown_hours=int(raw["alerts"]["cooldown_hours"]),
         )
     except KeyError as e:

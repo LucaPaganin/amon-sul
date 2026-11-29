@@ -42,7 +42,7 @@ def parse_response(payload: dict, origin: str, destination: str) -> list[dict]:
     return rows
 
 
-def error_row(origin: str, destination: str, month: str, error: str) -> dict:
+def _marker_row(origin: str, destination: str, month: str, status: str, error: str) -> dict:
     return {
         "origin": origin,
         "destination": destination,
@@ -53,9 +53,18 @@ def error_row(origin: str, destination: str, month: str, error: str) -> dict:
         "transfers": "",
         "found_at": "",
         "endpoint": ENDPOINT,
-        "status": "error",
+        "status": status,
         "error": error[:300],
     }
+
+
+def error_row(origin: str, destination: str, month: str, error: str) -> dict:
+    return _marker_row(origin, destination, month, "error", error)
+
+
+def empty_row(origin: str, destination: str, month: str) -> dict:
+    """Query riuscita ma senza offerte in cache: è un dato (SPEC §5), non un buco."""
+    return _marker_row(origin, destination, month, "empty", "")
 
 
 class TravelpayoutsSource:
