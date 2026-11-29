@@ -41,6 +41,7 @@ def test_new_min_detected(cfg, tmp_path):
         w.writerows(rows)
     found = alerts.find_new_minima(tmp_path, NOW)
     assert len(found) == 1 and found[0].type == "new_min" and found[0].price_eur == 1328
+    assert "totale 1328 EUR, 664 EUR a persona" in found[0].text  # come la dashboard
 
 
 def test_failure_alert_rules():
