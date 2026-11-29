@@ -18,6 +18,10 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          # ultimo commit del branch, non lo SHA del momento del lancio: con più run in coda
+          # (concurrency) il checkout allo SHA vecchio dà conflitti add/add sui CSV
+          ref: ${{ github.ref_name }}
       - uses: astral-sh/setup-uv@v5
       - run: uv sync --frozen
       - name: Raccolta
@@ -38,9 +42,14 @@ jobs:
           if git diff --cached --quiet; then echo "nessun dato nuovo"; exit 0; fi
           git commit -m "data: travelpayouts $(date -u +%F)"
           for i in 1 2 3 4; do
-            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            # un rebase fallito lascia il repo in stato di rebase e i tentativi successivi fallirebbero subito
+            git rebase --abort 2>/dev/null || true
             sleep $((i * 5))
           done
+          echo "::error::push dei dati fallito dopo 4 tentativi"
           exit 1
       - name: Esito raccolta
         if: steps.collect.outcome == 'failure'

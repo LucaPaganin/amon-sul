@@ -1,0 +1,2 @@
+# CSV append-only: in caso di rebase tra run concorrenti le righe si uniscono (header incluso, una volta sola)
+data/**/*.csv merge=union
