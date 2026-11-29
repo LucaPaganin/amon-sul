@@ -9,7 +9,7 @@ from amon_sul.config import ConfigError, load_config
 from amon_sul.jobs import travelpayouts as job
 from amon_sul.sources import travelpayouts as tp
 
-FIX = Path(__file__).parent / "fixtures" / "travelpayouts_prices_for_dates_MXP_ICN_2027-09.json"
+FIX = Path(__file__).parent / "fixtures" / "travelpayouts_prices_for_dates_MIL_SEL_2027-03.json"
 NOW = datetime(2026, 12, 1, 4, 17, tzinfo=UTC)
 
 
@@ -30,10 +30,13 @@ def read(path):
         return list(csv.DictReader(fh))
 
 
-def test_parse_sorted_and_typed():
+def test_parse_real_response():
     o = offers()
-    assert [x.departure_date for x in o] == ["2027-09-03", "2027-09-10"]
-    assert o[0].price_eur == 812.0 and o[0].transfers == 0 and o[1].return_date == "2027-09-25"
+    assert [x.departure_date for x in o] == ["2027-03-14", "2027-03-16", "2027-03-22", "2027-03-25"]
+    first = o[0]
+    assert first.price_eur == 348.0 and first.airline == "MU" and first.transfers == 1
+    assert first.return_date == "" and first.found_at == ""  # il v3 reale non li restituisce
+    assert o[-1].transfers == 2
 
 
 def test_parse_failure_raises():
@@ -53,10 +56,10 @@ def test_six_calls_and_idempotent(tmp_path):
     c1 = job.run(cfg, tmp_path, now=NOW, fetch=fake_fetch(calls))
     assert len(calls) == 6 and c1["ok"] == 6
     rows = read(tmp_path / "travelpayouts" / "2026-12.csv")
-    assert len(rows) == 12 and rows[0]["endpoint"] == "prices_for_dates"
+    assert len(rows) == 24 and rows[0]["endpoint"] == "prices_for_dates"
     c2 = job.run(cfg, tmp_path, now=NOW, fetch=fake_fetch(calls))
     assert len(calls) == 6 and c2["skipped"] == 6
-    assert len(read(tmp_path / "travelpayouts" / "2026-12.csv")) == 12
+    assert len(read(tmp_path / "travelpayouts" / "2026-12.csv")) == 24
 
 
 def test_error_is_data_and_retried(tmp_path):
