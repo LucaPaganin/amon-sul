@@ -2,17 +2,23 @@
 
 Endpoint: GET /aviasales/v3/prices_for_dates (documentazione ufficiale). Il formato di
 risposta in tests/fixtures/travelpayouts_prices_for_dates.json è costruito dalla
-documentazione, NON catturato dal vivo (nessun token disponibile in sviluppo).
+documentazione, NON catturato dal vivo. Risposte reali (catturate da Luca il 2026-11-29):
+travelpayouts_MIL_SEL_2027-03.json (4 offerte) e travelpayouts_MXP_ICN_2027-09_empty.json.
+Nota: nelle risposte reali mancano return_at e found_at e duration_back è 0, cioè i prezzi
+possono essere di sola andata: da verificare sul primo run.
 """
 
 from __future__ import annotations
 
+import logging
 import os
 
 import httpx
 
 ENDPOINT = "prices_for_dates"
 URL = "https://api.travelpayouts.com/aviasales/v3/prices_for_dates"
+LIMIT = 1000
+log = logging.getLogger("amon_sul")
 
 
 def parse_response(payload: dict, origin: str, destination: str) -> list[dict]:
@@ -73,14 +79,26 @@ class TravelpayoutsSource:
                     "sorting": "price",
                     "direction": "1",
                     "currency": "eur",
-                    "limit": 1000,
-                    "token": self._token,
+                    "limit": LIMIT,
                 },
+                headers={"X-Access-Token": self._token},
             )
             r.raise_for_status()
             payload = r.json()
             if not payload.get("success", True):
                 return [error_row(origin, destination, month, f"api: {payload.get('error')}")]
-            return parse_response(payload, origin, destination)
+            rows = parse_response(payload, origin, destination)
+            if len(rows) >= LIMIT:
+                log.warning(
+                    "travelpayouts %s-%s %s: %d offerte = limit, possibile troncamento",
+                    origin,
+                    destination,
+                    month,
+                    len(rows),
+                )
+            return rows
+        except httpx.HTTPStatusError as e:
+            # niente str(e): il messaggio di httpx contiene l'URL completo
+            return [error_row(origin, destination, month, f"HTTP {e.response.status_code}")]
         except Exception as e:  # noqa: BLE001
-            return [error_row(origin, destination, month, f"{type(e).__name__}: {e}")]
+            return [error_row(origin, destination, month, type(e).__name__)]
