@@ -10,6 +10,7 @@ import csv
 import json
 import shutil
 from collections import defaultdict
+from datetime import timedelta
 from pathlib import Path
 
 from amon_sul.config import load_config
@@ -36,7 +37,29 @@ def _best_per_pax(root: Path) -> dict[str, float]:
     return best
 
 
-def _overview(panel: list[dict]) -> list[dict]:
+def _best_itinerary(root: Path) -> dict[str, dict]:
+    """search_id -> dettagli (scali, durata) dell'itinerario più economico che passa i filtri."""
+    out: dict[str, tuple[float, dict]] = {}
+    for it in _all(root, "apify/itineraries"):
+        if it["passes_filters"] != "true":
+            continue
+        p = float(it["price_per_pax_eur"])
+        if it["search_id"] in out and out[it["search_id"]][0] <= p:
+            continue
+        mins = [int(m) for m in it["layovers_min"].split("|") if m]
+        out[it["search_id"]] = (
+            p,
+            {
+                "stops": int(it["stops"]),
+                "layovers_min": mins,
+                "layover_airports": [a for a in it["layover_airports"].split("|") if a],
+                "duration_min": int(it["duration_min"]) if it["duration_min"] else None,
+            },
+        )
+    return {k: v[1] for k, v in out.items()}
+
+
+def _overview(panel: list[dict], details: dict[tuple, dict] | None = None) -> list[dict]:
     """Per (origine, cabina): serie con il prezzo attuale più basso (a persona)."""
     best: dict[tuple, dict] = {}
     # solo serie aggiornate all'ultima raccolta: una serie ferma non è "il prezzo di oggi"
@@ -56,6 +79,9 @@ def _overview(panel: list[dict]) -> list[dict]:
             "min": min(p["price"] for p in s["points"]),
             "last_collected": last["collected"],
             "n_points": len(s["points"]),
+            "itinerary": (details or {}).get(
+                (s["slot"], s["origin"], s["cabin"], str(s["adults"]))
+            ),
         }
         k = (s["origin"], s["cabin"])
         if k not in best or cur["current"] < best[k]["current"]:
@@ -113,10 +139,69 @@ def _status(root: Path) -> dict:
     }
 
 
+def _summary(root: Path) -> dict:
+    """Riepilogo per la Panoramica: ricerche fatte e stato di ogni combinazione di date (P1..)."""
+    cfg = load_config()
+    rows = _all(root, "apify/searches")
+    # una riga per search_id (i retry ripetono lo stesso id): vale lo stato migliore
+    rank = {"ok": 0, "empty": 1, "horizon": 2, "error": 3}
+    best: dict[str, str] = {}
+    for r in rows:
+        if r["status"] in ("ok", "empty"):
+            st = r["status"]
+        elif r["error"] == "beyond_horizon":
+            st = "horizon"
+        else:
+            st = "error"
+        if r["search_id"] not in best or rank[st] < rank[best[r["search_id"]]]:
+            best[r["search_id"]] = st
+    c = {"planned": len(best), "ok": 0, "empty": 0, "horizon": 0, "error": 0}
+    for st in best.values():
+        c[st] += 1
+    # le oltre-orizzonte sono registrate senza chiamare Google (runner.py)
+    c["launched"] = c["planned"] - c["horizon"]
+    n_variants = sum(len(v) for v in cfg.panel_variants.values())
+    slots = []
+    for slot, dep in cfg.panel_slots.items():
+        ret = dep + timedelta(days=cfg.stay_days)
+        got = sorted(
+            r["fetched_at_utc"][:10]
+            for r in rows
+            if r["kind"] == "panel" and r["slot"] == slot and r["status"] == "ok"
+        )
+        slots.append(
+            {
+                "slot": slot,
+                "departure": dep.isoformat(),
+                "return": ret.isoformat(),
+                "variants": n_variants,
+                "active": bool(got),
+                "first_ok": got[0] if got else None,
+                # Google vende il ritorno fino a oggi + horizon_days
+                "available_from": (ret - timedelta(days=cfg.horizon_days)).isoformat(),
+            }
+        )
+    sweep = cfg.sweep_specs()
+    return {
+        "searches": c,
+        "collection_days": len({r["fetched_at_utc"][:10] for r in rows}),
+        "horizon_days": cfg.horizon_days,
+        "panel_variants": n_variants,
+        "slots": slots,
+        "sweep": {
+            "dates": len({sp.departure for sp in sweep}),
+            "origins": list(cfg.sweep_origins),
+            "step_days": cfg.sweep_step,
+        },
+    }
+
+
 def build_data(root: Path) -> dict:
     best = _best_per_pax(root)
     searches = [s for s in _all(root, "apify/searches") if s["status"] == "ok"]
     series: dict[tuple, dict] = {}
+    itin = _best_itinerary(root)
+    detail: dict[tuple, dict] = {}  # ultima rilevazione di ogni serie -> itinerario migliore
     heat: dict[str, dict[tuple, float]] = defaultdict(dict)
     for s in searches:
         sid = s["search_id"]
@@ -142,6 +227,8 @@ def build_data(root: Path) -> dict:
                 "dtd": int(s["dtd"]),
                 "price": best[sid],
             }
+            if sid in itin:
+                detail[key] = itin[sid]
         elif s["kind"] == "sweep":
             cell = (s["departure_date"], collected)
             old = heat[s["origin"]].get(cell)
@@ -186,7 +273,8 @@ def build_data(root: Path) -> dict:
     return {
         "generated_at": iso(utc_now()),
         "n_searches_ok": len(searches),
-        "overview": _overview(panel),
+        "overview": _overview(panel, detail),
+        "summary": _summary(root),
         "status": _status(root),
         "panel": panel,
         "sweep": sweep,
