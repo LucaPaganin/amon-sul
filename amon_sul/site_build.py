@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import shutil
 from collections import defaultdict
@@ -14,7 +15,7 @@ from datetime import timedelta
 from pathlib import Path
 
 from amon_sul.config import load_config
-from amon_sul.store import iso, utc_now
+from amon_sul.store import SKIPPED, iso, utc_now
 
 CABIN_LABEL = {"economy": "eco", "premium_economy": "PE"}
 
@@ -103,7 +104,7 @@ def _status(root: Path) -> dict:
             d["ok"] += 1
         elif s["status"] == "empty":
             d["empty"] += 1
-        elif s["error"] == "beyond_horizon":  # atteso: data oltre il limite di vendita di Google
+        elif s["error"] in SKIPPED:  # atteso: data oltre il limite di vendita di Google
             d["horizon"] += 1
         else:
             d["error"] += 1
@@ -149,7 +150,7 @@ def _summary(root: Path) -> dict:
     for r in rows:
         if r["status"] in ("ok", "empty"):
             st = r["status"]
-        elif r["error"] == "beyond_horizon":
+        elif r["error"] in SKIPPED:
             st = "horizon"
         else:
             st = "error"
@@ -310,6 +311,17 @@ def build(root: Path, out: Path) -> dict:
     out.mkdir(parents=True)
     shutil.copytree(root / "site", out, dirs_exist_ok=True)
     (out / "data.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    # cache-busting: ?v=<hash del contenuto>, cambia solo quando il file cambia davvero
+    ver = {
+        a: hashlib.sha256((out / a).read_bytes()).hexdigest()[:10]
+        for a in ("app.js", "style.css", "chart.umd.js")
+        if (out / a).exists()
+    }
+    for page in out.glob("*.html"):
+        html = page.read_text(encoding="utf-8")
+        for asset, h in ver.items():
+            html = html.replace(f'"{asset}"', f'"{asset}?v={h}"')
+        page.write_text(html, encoding="utf-8")
     if (root / "data").exists():
         shutil.copytree(root / "data", out / "data")
     (out / ".nojekyll").write_text("")

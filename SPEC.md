@@ -32,7 +32,7 @@ Stato: **v0.2 — M0 completato il 2026-11-28**. Le modifiche a questo file pass
 |---|---|
 | Origini | **MXP** (priorità, diretti) · **GOA** (con scalo, layover **≥ 180 min**) |
 | Destinazione | ICN |
-| Finestra viaggio | interamente in **set–nov 2027** (partenze 2027-09-01 → ~2027-11-16) |
+| Finestra viaggio | **set–nov 2027** (partenze 2027-09-01 → ~2027-11-16), più **A0 (metà aprile) e P0 (metà maggio) 2027** come periodi alternativi nel solo pannello |
 | Durata | **15 giorni** = ritorno a partenza + 14 (deciso 2026-11-28) |
 | Passeggeri | **2 adulti** (riferimento) · 1 adulto (solo pannello MXP, per H3) |
 | Classi | **economy** (riferimento) · **premium economy** (pannello MXP) |
@@ -66,6 +66,8 @@ Date di partenza fisse (ritorno = partenza + durata):
 
 | Slot | Partenza | Motivo |
 |---|---|---|
+| A0 | 2027-04-16 | periodo di aprile: già nell'orizzonte di Google (aggiunto 2026-11-29) |
+| P0 | 2027-05-14 | periodo di maggio: già nell'orizzonte di Google, dati utili subito (aggiunto 2026-11-29) |
 | P1 | 2027-09-03 | inizio finestra, bassa stagione |
 | P2 | 2027-10-15 | picco foliage |
 | P3 | 2027-11-05 | coda stagione |
@@ -74,8 +76,8 @@ Varianti:
 
 | Origine | Varianti | Ricerche/giorno |
 |---|---|---|
-| MXP | eco·2pax · eco·1pax · PE·2pax | 3 × 3 = 9 |
-| GOA | eco·2pax (filtro layover ≥ 180 min applicato **da noi**) | 3 × 1 = 3 |
+| MXP | eco·2pax · eco·1pax · PE·2pax | 5 × 3 = 15 |
+| GOA | eco·2pax (filtro layover ≥ 180 min applicato **da noi**) | 5 × 1 = 5 |
 
 Per ogni ricerca si salvano i **primi 10 itinerari** con numeri di volo: le serie
 "volo fisso" (es. KE diretto, oppure GOA via MUC con LH) si estraggono a posteriori dai
@@ -97,7 +99,8 @@ in dashboard né negli alert.
 
 ### 4.4 Budget
 
-≈ 12/giorno × 30 + 52 × 4,3 ≈ **585 ricerche/mese ≈ 3 $** → dentro i 5 $ del piano Free Apify
+≈ 20/giorno × 30 + 52 × 4,3 ≈ **825 ricerche/mese ≈ 4,1 $** (a regime, con A0, P0–P3 e sweep completo; erano 585 ≈ 3 $ prima di A0/P0, 2026-11-29). Margine ≈ 0,9 $ su 5 $: altre aggiunte vanno valutate (Starter 19 $).
+→ dentro i 5 $ del piano Free Apify
 (che si blocca da solo, nessun addebito). Margine per verifiche puntuali.
 Passaggio a Starter (19 $) solo se si decide di aumentare la frequenza vicino alla partenza.
 
@@ -108,9 +111,13 @@ Google vende voli solo fino a **oggi + 330 giorni**: il 2026-11-28 un ritorno al
 Una ricerca è possibile solo se `return_date ≤ data_raccolta + 330` (`horizon_days` in config).
 Se non lo è, **non si chiama l'actor** e si scrive una riga `status=error,
 error=beyond_horizon` (è un dato, non un buco; non conta come fallimento negli alert).
+Analogamente, se la **partenza è già passata** (es. A0 dopo il 16 aprile, P0 dopo il 14 maggio 2027) non si chiama l'actor e si scrive
+`status=error, error=past_departure`: stesso trattamento, nessun alert e nessun conteggio come errore.
 
 | Slot | Ritorno | Diventa raccoglibile dal |
 |---|---|---|
+| A0 (16 apr) | 30 apr 2027 | già attivo |
+| P0 (14 mag) | 28 mag 2027 | già attivo |
 | P1 (3 set) | 17 set 2027 | già attivo |
 | P2 (15 ott) | 29 ott 2027 | 2026-12-03 |
 | P3 (5 nov) | 19 nov 2027 | 2026-12-24 |

@@ -7,7 +7,7 @@ from amon_sul.config import ConfigError, load_config
 
 
 def test_panel_and_sweep_counts(cfg):
-    assert len(cfg.panel_specs()) == 12  # SPEC §4.1: 9 MXP + 3 GOA
+    assert len(cfg.panel_specs()) == 20  # SPEC §4.1: 5 slot × (3 MXP + 1 GOA)
     assert len(cfg.sweep_specs()) == 52  # SPEC §4.2
     assert all((s.return_date - s.departure).days == 14 for s in cfg.panel_specs())
 

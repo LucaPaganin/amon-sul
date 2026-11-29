@@ -13,10 +13,12 @@ def test_build_data_and_site(cfg, tmp_path):
     run_searches(cfg.panel_specs(), cfg, store, FakeSource(), now=NOW)
     store.write_travelpayouts(parse_response(fixture_tp(), "MXP", "ICN"), NOW)
     d = build_data(tmp_path)
-    assert d["n_searches_ok"] == 4 and len(d["panel"]) == 4
-    mxp2 = next(s for s in d["panel"] if s["label"] == "MXP eco 2pax")
+    assert (
+        d["n_searches_ok"] == 12 and len(d["panel"]) == 12
+    )  # A0, P0, P1 prenotabili il 2026-11-28
+    mxp2 = next(s for s in d["panel"] if s["label"] == "MXP eco 2pax" and s["slot"] == "P1")
     assert mxp2["slot"] == "P1" and mxp2["points"][0]["price"] == 664
-    goa = next(s for s in d["panel"] if s["origin"] == "GOA")
+    goa = next(s for s in d["panel"] if s["origin"] == "GOA" and s["slot"] == "P1")
     assert goa["points"][0]["price"] >= 798.5  # solo itinerari con layover >= 180 min
     assert d["travelpayouts"][0]["points"][0]["price"] == 742
     ov = next(o for o in d["overview"] if o["origin"] == "MXP")
@@ -90,14 +92,15 @@ def test_summary_counts_and_slots(cfg, tmp_path):
         "c,2026-11-28T10:00:00Z,sweep,,MXP,2027-09-01,error,actor_run_failed",
         "c,2026-11-28T10:09:00Z,sweep,,MXP,2027-09-01,ok,",  # retry riuscito, stesso search_id
         "d,2026-11-28T10:00:00Z,sweep,,GOA,2027-09-01,error,actor_run_failed",
+        "e,2026-11-28T10:00:00Z,panel,P0,MXP,2026-05-14,error,past_departure",
     ]
     (d / "2026-11.csv").write_text("\n".join([cols, *rows]) + "\n")
     s = _summary(tmp_path)
     assert s["searches"] == {
-        "planned": 4,
+        "planned": 5,
         "ok": 2,
         "empty": 0,
-        "horizon": 1,
+        "horizon": 2,  # oltre orizzonte + partenza passata
         "error": 1,
         "launched": 3,
     }
@@ -106,3 +109,21 @@ def test_summary_counts_and_slots(cfg, tmp_path):
     assert by["P1"]["active"] and by["P1"]["first_ok"] == "2026-11-28"
     assert not by["P2"]["active"] and by["P2"]["available_from"] < by["P2"]["return"]
     assert s["sweep"]["dates"] > 0 and s["panel_variants"] > 0
+
+
+def test_assets_are_cache_busted(tmp_path):
+    (tmp_path / "site").mkdir()
+    (tmp_path / "site" / "index.html").write_text(
+        '<link href="style.css"><script src="app.js"></script>'
+    )
+    (tmp_path / "site" / "style.css").write_text("a{}")
+    (tmp_path / "site" / "app.js").write_text("1")
+    build(tmp_path, tmp_path / "o")
+    html = (tmp_path / "o" / "index.html").read_text()
+    assert 'href="style.css?v=' in html and 'src="app.js?v=' in html
+    # stesso contenuto -> stessa versione; contenuto diverso -> versione diversa
+    build(tmp_path, tmp_path / "o2")
+    assert (tmp_path / "o2" / "index.html").read_text() == html
+    (tmp_path / "site" / "app.js").write_text("2")
+    build(tmp_path, tmp_path / "o3")
+    assert (tmp_path / "o3" / "index.html").read_text() != html
