@@ -99,3 +99,8 @@ def test_truncation_warning(tmp_path, capsys):
     cfg = load_config()
     job.run(cfg, tmp_path, now=NOW, fetch=lambda *a, **k: offers() * 500)
     assert "possibile troncamento" in capsys.readouterr().err
+
+
+def test_real_empty_response_fixture():
+    real = FIX.with_name("travelpayouts_prices_for_dates_MXP_ICN_2027-09_empty.json")
+    assert tp.parse_response(json.loads(real.read_text())) == []
