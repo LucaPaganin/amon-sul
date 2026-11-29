@@ -77,6 +77,12 @@ def run(
                 rows = [_row(now_s, month, origin, t.destination, status="error", error=str(exc))]
                 counts["error"] += 1
             else:
+                if len(offers) >= t.limit:
+                    print(
+                        f"WARNING: {origin}-{t.destination} {month}: {len(offers)} offerte = limit, "
+                        "possibile troncamento",
+                        file=sys.stderr,
+                    )
                 if offers:
                     rows = [
                         _row(

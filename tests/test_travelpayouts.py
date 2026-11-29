@@ -85,3 +85,17 @@ def test_bad_config(tmp_path):
     )
     with pytest.raises(ConfigError):
         load_config(p)
+
+
+def test_http_status_in_error(monkeypatch):
+    import httpx
+
+    transport = httpx.MockTransport(lambda req: httpx.Response(401, json={}))
+    with httpx.Client(transport=transport) as c, pytest.raises(tp.TravelpayoutsError, match="401"):
+        tp.fetch_month("MXP", "ICN", "2027-09", token="x", client=c)
+
+
+def test_truncation_warning(tmp_path, capsys):
+    cfg = load_config()
+    job.run(cfg, tmp_path, now=NOW, fetch=lambda *a, **k: offers() * 500)
+    assert "possibile troncamento" in capsys.readouterr().err

@@ -32,7 +32,12 @@ jobs:
           git add data/
           if git diff --cached --quiet; then echo "nessun cambiamento"; exit 0; fi
           git commit -m "data: travelpayouts $(date -u +%F)"
-          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push && break || sleep 5; done
+          for i in 1 2 3; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push; then exit 0; fi
+            sleep 5
+          done
+          echo "push fallito dopo 3 tentativi" >&2
+          exit 1
       - name: Fallisci se la raccolta è fallita
         if: steps.collect.outcome == 'failure'
         run: exit 1

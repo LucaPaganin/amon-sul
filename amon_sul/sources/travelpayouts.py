@@ -91,6 +91,8 @@ def fetch_month(
         return parse_response(resp.json())
     except httpx.HTTPError as exc:
         # non includere l'URL/headers: niente segreti nei log
+        if isinstance(exc, httpx.HTTPStatusError):
+            raise TravelpayoutsError(f"errore HTTP {exc.response.status_code}") from exc
         raise TravelpayoutsError(f"errore HTTP: {type(exc).__name__}") from exc
     finally:
         if own:
