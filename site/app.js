@@ -17,7 +17,7 @@ function nav(){const cur=location.pathname.split('/').pop()||'index.html';
 const opts=(a,sel)=>a.map(([v,t])=>`<option value="${v}"${v===sel?' selected':''}>${t}</option>`).join('');
 
 const EXPLAIN={
-overview:['Le card mostrano anche gli scali (dove, quanto dura l\'attesa) e la durata del viaggio di andata, la variazione rispetto alla prima rilevazione e il minimo storico, cioè il prezzo più basso visto finora.','Sotto trovi quante ricerche sono state fatte e quali combinazioni di date (P1, P2, P3) sono già attive.'],
+overview:['Le card mostrano anche gli scali (dove, quanto dura l\'attesa) e la durata del viaggio di andata, la variazione rispetto alla prima rilevazione e il minimo storico, cioè il prezzo più basso visto finora.','Scali e durata sono del volo di andata: il prezzo è andata e ritorno, ma il volo di ritorno non è nei dati.','Sotto trovi quante ricerche sono state fatte e quali combinazioni di date (P1, P2, P3) sono già attive.'],
 google:['Ogni linea è una variante del pannello (origine, classe, numero di passeggeri) per una combinazione di date.','Asse orizzontale: il giorno in cui è stato raccolto il prezzo (oppure i giorni mancanti alla partenza). Con un solo giorno di raccolta vedi solo dei punti.','Una combinazione compare solo quando Google vende già la data di ritorno (circa 330 giorni prima).'],
 calendario:['Ogni riga è una data di partenza (una ogni {step} giorni), ogni colonna un giorno di raccolta. Il numero è il miglior prezzo a persona in economy.','Colore più scuro = più caro. Le celle vuote sono date non ancora in vendita su Google.'],
 travelpayouts:['Prezzi in cache di Aviasales: sono un secondo parere gratuito e NON si confrontano con quelli di Google Flights, per questo le linee sono tratteggiate e separate.'],
@@ -28,7 +28,7 @@ const pl=(n,one,many)=>`${n} ${n===1?one:many}`;
 const hm=m=>m==null?'–':m<60?`${m} min`:`${Math.floor(m/60)} h${m%60?' '+String(m%60).padStart(2,'0')+' min':''}`;
 function stopsText(i){if(!i)return'';
   const t=i.stops===0?'<b>Volo diretto</b>':i.layovers_min.map((m,k)=>`scalo a <b>${i.layover_airports[k]||'?'}</b> di ${hm(m)}`).join(', ');
-  return `<br>Andata: ${t}${i.duration_min?` · durata totale ${hm(i.duration_min)}`:''}`}
+  return `<br>Andata: ${t}${i.duration_min?` · durata andata ${hm(i.duration_min)} (scali inclusi)`:''}`}
 const fmtDate=d=>d.split('-').reverse().join('/');
 
 const VIEWS={
@@ -51,7 +51,7 @@ overview(D){
     <p class="note">Ognuna è una partenza fissa con ritorno dopo lo stesso numero di giorni. Si attiva quando Google vende la data di ritorno.</p>
     <div class="wrap"><table><tr><th>Codice</th><th>Partenza → ritorno</th><th>Stato</th></tr>`+
     S.slots.map(x=>`<tr><td>${x.slot}</td><td>${fmtDate(x.departure)} → ${fmtDate(x.return)}</td><td>${x.active?`<span class="down">attiva</span> dal ${fmtDate(x.first_ok)}`:`da circa il ${fmtDate(x.available_from)}`}</td></tr>`).join('')+'</table></div></div>');
-  $('app').insertAdjacentHTML('beforeend',`<p class="note">Per ogni origine e classe è mostrata la combinazione di date oggi più economica del pannello (itinerari con filtri applicati). Ultimo dato: ${o.map(x=>x.last_collected).sort().pop()}. Il dettaglio è nelle altre pagine.</p>`);
+  $('app').insertAdjacentHTML('beforeend',`<p class="note">Per ogni origine e classe è mostrata la combinazione di date oggi più economica del pannello (itinerari con filtri applicati). Ultimo dato: ${fmtDate(o.map(x=>x.last_collected).sort().pop())}. Il dettaglio è nelle altre pagine.</p>`);
 },
 google(D){
   const slots=[...new Set(D.panel.map(s=>s.slot))],cabins=[...new Set(D.panel.map(s=>s.cabin))];
