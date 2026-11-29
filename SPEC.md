@@ -32,7 +32,7 @@ Stato: **v0.2 — M0 completato il 2026-11-28**. Le modifiche a questo file pass
 |---|---|
 | Origini | **MXP** (priorità, diretti) · **GOA** (con scalo, layover **≥ 180 min**) |
 | Destinazione | ICN |
-| Finestra viaggio | interamente in **set–nov 2027** (partenze 2027-09-01 → ~2027-11-16) |
+| Finestra viaggio | **set–nov 2027** (partenze 2027-09-01 → ~2027-11-16), più **P0 a metà maggio 2027** come periodo alternativo nel solo pannello |
 | Durata | **15 giorni** = ritorno a partenza + 14 (deciso 2026-11-28) |
 | Passeggeri | **2 adulti** (riferimento) · 1 adulto (solo pannello MXP, per H3) |
 | Classi | **economy** (riferimento) · **premium economy** (pannello MXP) |

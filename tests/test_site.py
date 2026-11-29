@@ -113,7 +113,14 @@ def test_assets_are_cache_busted(tmp_path):
     (tmp_path / "site" / "index.html").write_text(
         '<link href="style.css"><script src="app.js"></script>'
     )
-    out = tmp_path / "o"
-    build(tmp_path, out)
-    html = (out / "index.html").read_text()
+    (tmp_path / "site" / "style.css").write_text("a{}")
+    (tmp_path / "site" / "app.js").write_text("1")
+    build(tmp_path, tmp_path / "o")
+    html = (tmp_path / "o" / "index.html").read_text()
     assert 'href="style.css?v=' in html and 'src="app.js?v=' in html
+    # stesso contenuto -> stessa versione; contenuto diverso -> versione diversa
+    build(tmp_path, tmp_path / "o2")
+    assert (tmp_path / "o2" / "index.html").read_text() == html
+    (tmp_path / "site" / "app.js").write_text("2")
+    build(tmp_path, tmp_path / "o3")
+    assert (tmp_path / "o3" / "index.html").read_text() != html

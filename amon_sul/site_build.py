@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import shutil
 from collections import defaultdict
@@ -310,12 +311,16 @@ def build(root: Path, out: Path) -> dict:
     out.mkdir(parents=True)
     shutil.copytree(root / "site", out, dirs_exist_ok=True)
     (out / "data.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
-    # cache-busting: i browser non devono riusare app.js/style.css di un deploy precedente
-    stamp = "".join(ch for ch in data["generated_at"] if ch.isdigit())
+    # cache-busting: ?v=<hash del contenuto>, cambia solo quando il file cambia davvero
+    ver = {
+        a: hashlib.sha256((out / a).read_bytes()).hexdigest()[:10]
+        for a in ("app.js", "style.css", "chart.umd.js")
+        if (out / a).exists()
+    }
     for page in out.glob("*.html"):
         html = page.read_text(encoding="utf-8")
-        for asset in ("app.js", "style.css", "chart.umd.js"):
-            html = html.replace(f'"{asset}"', f'"{asset}?v={stamp}"')
+        for asset, h in ver.items():
+            html = html.replace(f'"{asset}"', f'"{asset}?v={h}"')
         page.write_text(html, encoding="utf-8")
     if (root / "data").exists():
         shutil.copytree(root / "data", out / "data")
