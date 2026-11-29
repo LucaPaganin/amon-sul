@@ -12,6 +12,8 @@ from pathlib import Path
 
 import httpx
 
+from amon_sul.config import load_config
+from amon_sul.sources.apify import itinerary_passes
 from amon_sul.store import SEARCH_COLS, iso
 
 log = logging.getLogger("amon_sul.alerts")
@@ -59,15 +61,18 @@ def _all(root: Path, sub: str) -> list[dict]:
 
 
 def find_new_minima(root: Path, run_start: datetime) -> list[Alert]:
-    """Nuovo minimo per (origine, partenza, ritorno, cabina, pax), solo passes_filters=true.
+    """Nuovo minimo per (origine, partenza, ritorno, cabina, pax), filtri correnti applicati in lettura.
 
     Serve almeno una osservazione precedente: la prima non genera alert.
     """
     cutoff = iso(run_start)
     searches = {r["search_id"]: r for r in _all(root, "apify/searches") if r["status"] == "ok"}
+    cfg = load_config()
     best: dict[str, float] = {}
     for it in _all(root, "apify/itineraries"):
-        if it["passes_filters"] == "true" and it["search_id"] in searches:
+        if it["search_id"] in searches and itinerary_passes(
+            it, searches[it["search_id"]]["origin"], cfg
+        ):
             p = float(it["price_total_eur"])
             best[it["search_id"]] = min(p, best.get(it["search_id"], p))
     prev: dict[tuple, float] = {}

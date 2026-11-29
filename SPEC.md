@@ -30,7 +30,7 @@ Stato: **v0.2 — M0 completato il 2026-11-28**. Le modifiche a questo file pass
 
 | Parametro | Valore |
 |---|---|
-| Origini | **MXP** (priorità, diretti) · **GOA** (con scalo, layover **≥ 180 min**) |
+| Origini | **MXP** (priorità, diretti) · **GOA** (con scalo); per entrambe layover **≥ 180 min** (esteso a MXP il 2026-11-29) |
 | Destinazione | ICN |
 | Finestra viaggio | **set–nov 2027** (partenze 2027-09-01 → ~2027-11-16), più **A0 (metà aprile) e P0 (metà maggio) 2027** come periodi alternativi nel solo pannello |
 | Durata | **15 giorni** = ritorno a partenza + 14 (deciso 2026-11-28) |
@@ -77,7 +77,7 @@ Varianti:
 | Origine | Varianti | Ricerche/giorno |
 |---|---|---|
 | MXP | eco·2pax · eco·1pax · PE·2pax | 5 × 3 = 15 |
-| GOA | eco·2pax (filtro layover ≥ 180 min applicato **da noi**) | 5 × 1 = 5 |
+| GOA | eco·2pax (filtro layover ≥ 180 min, come MXP, applicato **da noi**) | 5 × 1 = 5 |
 
 Per ogni ricerca si salvano i **primi 10 itinerari** con numeri di volo: le serie
 "volo fisso" (es. KE diretto, oppure GOA via MUC con LH) si estraggono a posteriori dai
@@ -178,7 +178,11 @@ Regole:
 - Fixture Travelpayouts: `tests/fixtures/travelpayouts_MIL_SEL_2027-03.json` e
   `travelpayouts_MXP_ICN_2027-09_empty.json` sono catture reali (2026-11-29);
   `travelpayouts_prices_for_dates.json` è costruita dalla documentazione.
-- Itinerari GOA con layover < 180 min si salvano comunque con `passes_filters=false`.
+- Itinerari con layover < 180 min (MXP e GOA) si salvano comunque; `passes_filters` è quello valutato alla
+  raccolta. Dashboard e alert **rivalutano il filtro in lettura** con `config.yaml` (`filters.<origine>`),
+  quindi un cambio di regola vale anche per lo storico senza riscrivere i CSV: le serie del sito si
+  ricalcolano con la regola corrente, mentre eventuali alert già inviati restano quelli di allora.
+  `max_layover_min` (tetto agli scali) è previsto ma spento (`null`).
 
 ## 6. Alert (Telegram)
 

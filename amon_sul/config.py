@@ -74,6 +74,7 @@ class Config:
     currency: str
     language: str
     min_layover: dict[str, int]
+    max_layover: dict[str, int]  # solo origini con tetto attivo (max_layover_min non null)
     panel_slots: dict[str, date]
     panel_variants: dict[str, list[dict]]
     sweep_start: date
@@ -148,6 +149,11 @@ def load_config(path: Path | str = DEFAULT_CONFIG) -> Config:
             currency=raw["currency"],
             language=raw["language"],
             min_layover={k: int(v["min_layover_min"]) for k, v in raw["filters"].items()},
+            max_layover={
+                k: int(v["max_layover_min"])
+                for k, v in raw["filters"].items()
+                if v.get("max_layover_min") is not None
+            },
             panel_slots={k: _d(v, f"panel.slots.{k}") for k, v in raw["panel"]["slots"].items()},
             panel_variants=variants,
             sweep_start=_d(sw["start"], "sweep.start"),

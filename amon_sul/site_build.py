@@ -15,6 +15,7 @@ from datetime import timedelta
 from pathlib import Path
 
 from amon_sul.config import load_config
+from amon_sul.sources.apify import itinerary_passes
 from amon_sul.store import SKIPPED, iso, utc_now
 
 CABIN_LABEL = {"economy": "eco", "premium_economy": "PE"}
@@ -28,22 +29,30 @@ def _all(root: Path, sub: str) -> list[dict]:
     return rows
 
 
+def _valid_itineraries(root: Path) -> list[dict]:
+    """Itinerari che passano i filtri correnti (config.yaml), valutati in lettura."""
+    cfg = load_config()
+    origin = {s["search_id"]: s["origin"] for s in _all(root, "apify/searches")}
+    return [
+        it
+        for it in _all(root, "apify/itineraries")
+        if it["search_id"] in origin and itinerary_passes(it, origin[it["search_id"]], cfg)
+    ]
+
+
 def _best_per_pax(root: Path) -> dict[str, float]:
-    """search_id -> prezzo/persona minimo tra gli itinerari con passes_filters=true."""
+    """search_id -> prezzo/persona minimo tra gli itinerari che passano i filtri correnti."""
     best: dict[str, float] = {}
-    for it in _all(root, "apify/itineraries"):
-        if it["passes_filters"] == "true":
-            p = float(it["price_per_pax_eur"])
-            best[it["search_id"]] = min(p, best.get(it["search_id"], p))
+    for it in _valid_itineraries(root):
+        p = float(it["price_per_pax_eur"])
+        best[it["search_id"]] = min(p, best.get(it["search_id"], p))
     return best
 
 
 def _best_itinerary(root: Path) -> dict[str, dict]:
     """search_id -> dettagli (scali, durata) dell'itinerario più economico che passa i filtri."""
     out: dict[str, tuple[float, dict]] = {}
-    for it in _all(root, "apify/itineraries"):
-        if it["passes_filters"] != "true":
-            continue
+    for it in _valid_itineraries(root):
         p = float(it["price_per_pax_eur"])
         if it["search_id"] in out and out[it["search_id"]][0] <= p:
             continue
