@@ -164,13 +164,25 @@ def build_data(root: Path) -> dict:
         }
     dest = load_config().destination  # le rotte extra (sentinella) non vanno in dashboard
     tp: dict[tuple, dict] = {}
+    control: dict[tuple, dict] = {}  # rotte di controllo: solo tabella, fuori dai grafici
     for r in _all(root, "travelpayouts"):
-        if r["status"] != "ok" or not r["price_eur"] or r["destination"] != dest:
+        if r["status"] != "ok" or not r["price_eur"]:
+            continue
+        day, price = r["fetched_at_utc"][:10], float(r["price_eur"])
+        if r["destination"] != dest:
+            key = (r["origin"], r["destination"], r["departure_date"], r["return_date"])
+            c = control.setdefault(
+                key, {"price": price, "day": day, "airline": "", "transfers": ""}
+            )
+            if (day, -price) >= (
+                c["day"],
+                -c["price"],
+            ):  # ultima rilevazione, a parità la più bassa
+                c.update(price=price, day=day, airline=r["airline"], transfers=r["transfers"])
             continue
         key = (r["origin"], r["departure_date"], r["return_date"])
-        day = r["fetched_at_utc"][:10]
         pts = tp.setdefault(key, {})
-        pts[day] = min(float(r["price_eur"]), pts.get(day, float("inf")))
+        pts[day] = min(price, pts.get(day, float("inf")))
     return {
         "generated_at": iso(utc_now()),
         "n_searches_ok": len(searches),
@@ -186,6 +198,19 @@ def build_data(root: Path) -> dict:
                 "points": [{"collected": d, "price": p} for d, p in sorted(v.items())],
             }
             for k, v in sorted(tp.items())
+        ],
+        "travelpayouts_control": [
+            {
+                "origin": k[0],
+                "destination": k[1],
+                "departure": k[2],
+                "return": k[3],
+                "price": c["price"],
+                "collected": c["day"],
+                "airline": c["airline"],
+                "transfers": c["transfers"],
+            }
+            for k, c in sorted(control.items())
         ],
     }
 

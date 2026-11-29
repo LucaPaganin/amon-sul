@@ -1,5 +1,7 @@
 import httpx
+import pytest
 
+from amon_sul.config import DEFAULT_CONFIG, ConfigError, load_config
 from amon_sul.sources.travelpayouts import LIMIT, TravelpayoutsSource, parse_response
 from tests.conftest import fixture
 
@@ -91,7 +93,13 @@ def test_extra_route_not_in_dashboard(tmp_path):
 
     rows = parse_response(fixture("travelpayouts_MIL_SEL_2027-03.json"), "MIL", "SEL")
     Store(tmp_path).write_travelpayouts(rows, datetime(2026, 11, 29, 12, tzinfo=UTC))
-    assert build_data(tmp_path)["travelpayouts"] == []
+    d = build_data(tmp_path)
+    assert d["travelpayouts"] == []  # fuori dai grafici principali
+    ctl = {(c["departure"]): c for c in d["travelpayouts_control"]}
+    assert set(ctl) == {"2027-03-14", "2027-03-16", "2027-03-22", "2027-03-25"}
+    c = ctl["2027-03-16"]
+    assert (c["origin"], c["destination"], c["price"], c["airline"]) == ("MIL", "SEL", 329.0, "MU")
+    assert c["return"] == "" and c["transfers"] == "1"
 
 
 def test_rows_use_query_codes_not_response_codes():
@@ -101,19 +109,25 @@ def test_rows_use_query_codes_not_response_codes():
 
 
 def test_config_routes_and_month_override(tmp_path):
-    import pytest
-
-    from amon_sul.config import ConfigError, load_config
-
     cfg = load_config()
     by = {(r.origin, r.destination): r for r in cfg.tp_routes}
     assert by[("MXP", "ICN")].months == ("2027-09", "2027-10", "2027-11")  # default
     assert {"2027-03", "2027-05"} <= set(by[("MIL", "SEL")].months)  # override della rotta
     assert sum(len(r.months) for r in cfg.tp_routes) == 11
 
-    text = (load_config.__globals__["DEFAULT_CONFIG"]).read_text()
+    text = DEFAULT_CONFIG.read_text()
     for bad in ("{origin: MXP, destination: ICN}", '"2027-09"'):
         p = tmp_path / "c.yaml"
         p.write_text(text.replace(bad, bad.replace("MXP", "mxp").replace("2027-09", "2027-13"), 1))
         with pytest.raises(ConfigError):
             load_config(p)
+
+
+def test_config_rejects_duplicate_months(tmp_path):
+    text = DEFAULT_CONFIG.read_text().replace(
+        '["2027-09", "2027-10", "2027-11"]', '["2027-09", "2027-09"]', 1
+    )
+    p = tmp_path / "c.yaml"
+    p.write_text(text)
+    with pytest.raises(ConfigError, match="duplicati"):
+        load_config(p)
