@@ -183,6 +183,9 @@ Regole:
   quindi un cambio di regola vale anche per lo storico senza riscrivere i CSV: le serie del sito si
   ricalcolano con la regola corrente, mentre eventuali alert già inviati restano quelli di allora.
   `max_layover_min` (tetto agli scali) è previsto ma spento (`null`).
+  Limite: la rivalutazione lavora solo sui `top_n` (10) itinerari salvati per ricerca, quindi il "miglior
+  prezzo filtrato" è il migliore tra quei 10, non tra tutti quelli offerti da Google; con regole più
+  strette una serie potrebbe salire o perdere punti per questo motivo.
 
 ## 6. Alert (Telegram)
 
