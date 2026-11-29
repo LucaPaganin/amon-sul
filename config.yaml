@@ -28,7 +28,6 @@ panel:
   variants:
     MXP:
       - {cabin: economy, adults: 2}
-      - {cabin: economy, adults: 1}
       - {cabin: premium_economy, adults: 2}
     GOA:
       - {cabin: economy, adults: 2}
