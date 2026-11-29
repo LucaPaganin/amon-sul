@@ -61,7 +61,7 @@ def _all(root: Path, sub: str) -> list[dict]:
 
 
 def find_new_minima(root: Path, run_start: datetime) -> list[Alert]:
-    """Nuovo minimo per (origine, partenza, ritorno, cabina, pax), filtri correnti applicati in lettura.
+    """Nuovo minimo per (origine, partenza, ritorno, cabina, pax), filtri applicati in lettura.
 
     Serve almeno una osservazione precedente: la prima non genera alert.
     """
