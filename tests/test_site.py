@@ -72,3 +72,24 @@ def test_overview_ignores_stale_series():
 
     ov = _overview([s("MXP", "2026-11-20", 100), s("MXP", "2026-11-28", 700)])
     assert ov[0]["current"] == 700
+
+
+def test_summary_counts_and_slots(cfg, tmp_path):
+    from amon_sul.site_build import _summary
+
+    d = tmp_path / "data" / "apify" / "searches"
+    d.mkdir(parents=True)
+    cols = "search_id,fetched_at_utc,kind,slot,origin,departure_date,status,error"
+    rows = [
+        "a,2026-11-28T10:00:00Z,panel,P1,MXP,2027-09-03,ok,",
+        "b,2026-11-28T10:00:00Z,panel,P2,MXP,2027-10-15,error,beyond_horizon",
+        "c,2026-11-28T10:00:00Z,sweep,,MXP,2027-09-01,error,actor_run_failed",
+    ]
+    (d / "2026-11.csv").write_text("\n".join([cols, *rows]) + "\n")
+    s = _summary(tmp_path)
+    assert s["searches"] == {"total": 3, "ok": 1, "empty": 0, "horizon": 1, "error": 1}
+    assert s["collection_days"] == 1
+    by = {x["slot"]: x for x in s["slots"]}
+    assert by["P1"]["active"] and by["P1"]["first_ok"] == "2026-11-28"
+    assert not by["P2"]["active"] and by["P2"]["available_from"] < by["P2"]["return"]
+    assert s["sweep"]["dates"] > 0 and s["panel_variants"] > 0

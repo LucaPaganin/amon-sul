@@ -10,6 +10,7 @@ import csv
 import json
 import shutil
 from collections import defaultdict
+from datetime import timedelta
 from pathlib import Path
 
 from amon_sul.config import load_config
@@ -113,6 +114,55 @@ def _status(root: Path) -> dict:
     }
 
 
+def _summary(root: Path) -> dict:
+    """Riepilogo per la Panoramica: ricerche fatte e stato di ogni combinazione di date (P1..)."""
+    cfg = load_config()
+    rows = _all(root, "apify/searches")
+    c = {"total": len(rows), "ok": 0, "empty": 0, "horizon": 0, "error": 0}
+    for r in rows:
+        if r["status"] == "ok":
+            c["ok"] += 1
+        elif r["status"] == "empty":
+            c["empty"] += 1
+        elif r["error"] == "beyond_horizon":
+            c["horizon"] += 1
+        else:
+            c["error"] += 1
+    n_variants = sum(len(v) for v in cfg.panel_variants.values())
+    slots = []
+    for slot, dep in cfg.panel_slots.items():
+        ret = dep + timedelta(days=cfg.stay_days)
+        got = sorted(
+            r["fetched_at_utc"][:10]
+            for r in rows
+            if r["kind"] == "panel" and r["slot"] == slot and r["status"] == "ok"
+        )
+        slots.append(
+            {
+                "slot": slot,
+                "departure": dep.isoformat(),
+                "return": ret.isoformat(),
+                "variants": n_variants,
+                "active": bool(got),
+                "first_ok": got[0] if got else None,
+                # Google vende il ritorno fino a oggi + horizon_days
+                "available_from": (ret - timedelta(days=cfg.horizon_days)).isoformat(),
+            }
+        )
+    sweep = cfg.sweep_specs()
+    return {
+        "searches": c,
+        "collection_days": len({r["fetched_at_utc"][:10] for r in rows}),
+        "horizon_days": cfg.horizon_days,
+        "panel_variants": n_variants,
+        "slots": slots,
+        "sweep": {
+            "dates": len({sp.departure for sp in sweep}),
+            "origins": list(cfg.sweep_origins),
+        },
+    }
+
+
 def build_data(root: Path) -> dict:
     best = _best_per_pax(root)
     searches = [s for s in _all(root, "apify/searches") if s["status"] == "ok"]
@@ -187,6 +237,7 @@ def build_data(root: Path) -> dict:
         "generated_at": iso(utc_now()),
         "n_searches_ok": len(searches),
         "overview": _overview(panel),
+        "summary": _summary(root),
         "status": _status(root),
         "panel": panel,
         "sweep": sweep,
