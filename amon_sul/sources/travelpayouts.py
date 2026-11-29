@@ -26,8 +26,8 @@ def parse_response(payload: dict, origin: str, destination: str) -> list[dict]:
     for d in payload.get("data") or []:
         rows.append(
             {
-                "origin": d.get("origin") or origin,
-                "destination": d.get("destination") or destination,
+                "origin": origin,  # codici della query (la risposta può dare città)
+                "destination": destination,
                 "departure_date": (d.get("departure_at") or "")[:10],
                 "return_date": (d.get("return_at") or "")[:10],
                 "price_eur": d.get("price"),

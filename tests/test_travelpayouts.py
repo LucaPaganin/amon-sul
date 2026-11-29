@@ -92,3 +92,9 @@ def test_extra_route_not_in_dashboard(tmp_path):
     rows = parse_response(fixture("travelpayouts_MIL_SEL_2027-03.json"), "MIL", "SEL")
     Store(tmp_path).write_travelpayouts(rows, datetime(2026, 11, 29, 12, tzinfo=UTC))
     assert build_data(tmp_path)["travelpayouts"] == []
+
+
+def test_rows_use_query_codes_not_response_codes():
+    # la risposta reale ha origin=MIL/destination=SEL con aeroporti MXP/ICN
+    rows = parse_response(fixture("travelpayouts_MIL_SEL_2027-03.json"), "MXP", "ICN")
+    assert {(r["origin"], r["destination"]) for r in rows} == {("MXP", "ICN")}
