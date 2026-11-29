@@ -87,11 +87,13 @@ Partenze **ogni 3 giorni** sull'intera finestra × {MXP, GOA} × eco·2pax ≈ 5
 
 ### 4.3 Sweep Travelpayouts (giornaliero, gratis)
 
-Calendario prezzi per mese (set, ott, nov 2027) × {MXP, GOA} → ICN, più la rotta sentinella
-MIL → SEL (codici città, `travelpayouts.extra_routes` in `config.yaml`) per verificare che la
-pipeline riceva dati anche quando la cache degli aeroporti è vuota. La cache Aviasales ha poche
-ricerche per date lontane: una query senza offerte scrive una riga `status=empty`. Le rotte extra
-non compaiono in dashboard né negli alert.
+Calendario prezzi per mese (set, ott, nov 2027) × {MXP, GOA} → ICN, più la rotta di controllo
+MIL → SEL (codici città) anche su **marzo e maggio 2027**, mesi vicini dove la cache ha dati: serve
+a verificare che la pipeline riceva prezzi veri anche quando la cache degli aeroporti per set–nov
+è vuota. Rotte e mesi si configurano in `travelpayouts.routes` / `months` di `config.yaml` (una
+riga per rotta, `months` opzionale per rotta; 11 chiamate/giorno, gratis). Una query senza offerte
+scrive una riga `status=empty`. Le rotte con destinazione diversa da `destination` non compaiono
+in dashboard né negli alert.
 
 ### 4.4 Budget
 
@@ -181,7 +183,7 @@ Altre regole (soglie assolute, % vs mediana 7 gg) solo dopo aver misurato la vol
 
 ## 7. Dashboard (GitHub Pages, da subito)
 
-Pagina statica in `site/`, deployata da GitHub Actions insieme a `data/`. Viste minime:
+Sito statico multi-pagina in `site/` (Panoramica, Prezzi Google, Calendario, Travelpayouts, Stato e alert; navigazione condivisa in `app.js`), deployato da GitHub Actions insieme a `data/`. Viste minime:
 - prezzo vs data di raccolta per ogni chiave del pannello (eco vs PE, 1 vs 2 pax);
 - prezzo vs DTD;
 - heatmap sweep (data partenza × data raccolta), MXP e GOA;

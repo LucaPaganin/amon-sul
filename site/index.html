@@ -3,111 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>amon-sul · prezzi MXP/GOA → ICN</title>
+<title>Panoramica · amon-sul</title>
+<link rel="stylesheet" href="style.css">
 <script src="chart.umd.js"></script>
-<style>
-:root{--bg:#fafaf7;--fg:#1c1d1f;--mut:#6b6f76;--card:#fff;--line:#e4e4de;--c1:#2563eb;--c2:#dc2626;--c3:#059669;--c4:#d97706;--c5:#7c3aed}
-@media (prefers-color-scheme:dark){:root{--bg:#141517;--fg:#ececea;--mut:#9a9ea6;--card:#1d1f22;--line:#2d3035;--c1:#60a5fa;--c2:#f87171;--c3:#34d399;--c4:#fbbf24;--c5:#a78bfa}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
-main{max-width:1000px;margin:0 auto;padding:20px 16px 60px}
-h1{font-size:1.4rem;margin:0}h2{font-size:1.05rem;margin:0 0 4px}
-.sub,.note{color:var(--mut);font-size:.85rem}
-section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:16px 0}
-.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:8px 0}
-select,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
-button.on{border-color:var(--c1);color:var(--c1)}
-.chart{position:relative;height:340px}
-table.heat{border-collapse:collapse;font-size:.72rem;width:100%}
-.heat td,.heat th{padding:3px 5px;text-align:right;border:1px solid var(--bg);white-space:nowrap}
-.heat th{color:var(--mut);font-weight:500}.wrap{overflow:auto;max-height:420px}
-.empty{color:var(--mut);padding:24px 0;text-align:center}
-</style>
 </head>
-<body>
-<main>
-<h1>amon-sul</h1>
-<div class="sub">Prezzi voli andata e ritorno Italia → Seoul (ICN), viaggio set–nov 2027 · prezzi EUR a persona ·
-fonte primaria Google Flights (Apify) · <span id="gen"></span></div>
-
-<section>
-  <h2>Pannello: prezzo vs tempo</h2>
-  <div class="note">Miglior itinerario (filtri applicati; GOA con layover ≥ 180 min) per ogni data di partenza e variante.
-  Alcune curve partono più tardi: Google vende solo fino a 330 giorni prima.</div>
-  <div class="row">
-    <label>Partenza <select id="slot"></select></label>
-    <span>Asse X:
-      <button id="xc" class="on">data di raccolta</button>
-      <button id="xd">giorni alla partenza</button></span>
-  </div>
-  <div class="chart"><canvas id="panel"></canvas></div>
-  <div class="note" id="panelnote"></div>
-</section>
-
-<section>
-  <h2>Sweep: data di partenza × data di raccolta</h2>
-  <div class="note">Miglior prezzo a persona (economy, 2 passeggeri). Più scuro = più caro.</div>
-  <div class="row"><label>Origine <select id="horig"></select></label></div>
-  <div class="wrap" id="heat"></div>
-</section>
-
-<section>
-  <h2>Travelpayouts (serie separata, tratteggiata)</h2>
-  <div class="note">Prezzi in cache Aviasales: non si mescolano con Google Flights.</div>
-  <div class="chart" id="tpbox"><canvas id="tp"></canvas></div>
-  <div class="empty" id="tpempty" hidden>Nessun dato Travelpayouts ancora raccolto.</div>
-</section>
-<p class="note">Dati grezzi: <a href="data/">cartella data/</a> · codice e specifica nel repository.</p>
+<body data-page="overview">
+<header><div class="bar"><div class="brand">amon-sul<small>Italia → Seoul · <span id="gen"></span></small></div><nav id="nav"></nav></div></header>
+<main id="app">
+<h1>Panoramica</h1>
+<p class="lead">Il miglior prezzo di oggi per Seoul (ICN), a persona, andata e ritorno, partenza set–nov 2027.</p>
 </main>
-<script>
-const COL=['--c1','--c2','--c3','--c4','--c5'];
-const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-let D,xmode='collected',charts={};
-const fmt=v=>v==null?'–':Math.round(v)+' €';
-function draw(id,cfg){charts[id]&&charts[id].destroy();charts[id]=new Chart(document.getElementById(id),cfg)}
-function opts(xTitle){return{responsive:true,maintainAspectRatio:false,interaction:{mode:'nearest',intersect:false},
- plugins:{legend:{labels:{color:css('--fg')}},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${fmt(c.parsed.y)}`}}},
- scales:{x:{title:{display:true,text:xTitle,color:css('--mut')},ticks:{color:css('--mut')},grid:{color:css('--line')}},
- y:{title:{display:true,text:'€ a persona',color:css('--mut')},ticks:{color:css('--mut')},grid:{color:css('--line')}}}}}
-function panel(){
-  const slot=document.getElementById('slot').value;
-  const ser=D.panel.filter(s=>s.slot===slot);
-  const rev=xmode==='dtd';
-  const labels=[...new Set(ser.flatMap(s=>s.points.map(p=>rev?p.dtd:p.collected)))].sort((a,b)=>rev?b-a:(a<b?-1:1));
-  const ds=ser.map((s,i)=>({label:s.label,borderColor:css(COL[i%5]),backgroundColor:css(COL[i%5]),tension:0,spanGaps:true,pointRadius:3,
-    data:labels.map(l=>{const p=s.points.find(p=>(rev?p.dtd:p.collected)===l);return p?p.price:null})}));
-  const tp=D.travelpayouts.filter(t=>ser[0]&&t.departure===ser[0].departure&&t.return===ser[0].return);
-  tp.forEach(t=>ds.push({label:`Travelpayouts ${t.origin} (cache)`,borderDash:[6,4],borderColor:css('--mut'),pointRadius:2,spanGaps:true,
-    data:labels.map(l=>{const p=t.points.find(p=>p.collected===l);return p?p.price:null})}));
-  const e=ser[0];
-  document.getElementById('panelnote').textContent=e?`Partenza ${e.departure}, ritorno ${e.return}. `+(ser.length?`${ser[0].points.length} osservazioni per la prima serie.`:''):'';
-  draw('panel',{type:'line',data:{labels,datasets:ds},options:opts(rev?'giorni alla partenza (decrescente)':'data di raccolta')});
-}
-function heat(){
-  const o=document.getElementById('horig').value,h=D.sweep[o];const el=document.getElementById('heat');
-  if(!h){el.innerHTML='<div class="empty">Nessun dato sweep per questa origine.</div>';return}
-  const all=h.cells.flat().filter(v=>v!=null),mn=Math.min(...all),mx=Math.max(...all);
-  const col=v=>{if(v==null)return'';const t=(v-mn)/Math.max(1,mx-mn);return `background:color-mix(in srgb,${css('--c1')} ${Math.round(8+t*70)}%,transparent)`};
-  let t='<table class="heat"><tr><th>partenza ↓ / raccolta →</th>'+h.collected.map(c=>`<th>${c.slice(5)}</th>`).join('')+'</tr>';
-  h.departures.forEach((d,i)=>{t+=`<tr><th>${d}</th>`+h.cells[i].map(v=>`<td style="${col(v)}">${v==null?'':Math.round(v)}</td>`).join('')+'</tr>'});
-  el.innerHTML=t+'</table>';
-}
-function tp(){
-  const lab=[...new Set(D.travelpayouts.flatMap(t=>t.points.map(p=>p.collected)))].sort();
-  const none=!lab.length;document.getElementById('tpbox').hidden=none;document.getElementById('tpempty').hidden=!none;
-  if(none){charts.tp&&charts.tp.destroy();return}
-  const ds=D.travelpayouts.slice(0,8).map((t,i)=>({label:`${t.origin} ${t.departure}→${t.return}`,borderDash:[6,4],borderColor:css(COL[i%5]),pointRadius:2,spanGaps:true,
-    data:lab.map(l=>{const p=t.points.find(p=>p.collected===l);return p?p.price:null})}));
-  draw('tp',{type:'line',data:{labels:lab,datasets:ds},options:opts('data di raccolta')});
-}
-fetch('data.json').then(r=>r.json()).then(d=>{D=d;
-  document.getElementById('gen').textContent=`aggiornato ${d.generated_at} · ${d.n_searches_ok} ricerche`;
-  const slots=[...new Set(d.panel.map(s=>s.slot))];
-  document.getElementById('slot').innerHTML=slots.length?slots.map(s=>{const e=d.panel.find(p=>p.slot===s);return `<option value="${s}">${s} · ${e.departure}</option>`}).join(''):'<option>–</option>';
-  const os=Object.keys(d.sweep);document.getElementById('horig').innerHTML=os.length?os.map(o=>`<option>${o}</option>`).join(''):'<option>–</option>';
-  document.getElementById('slot').onchange=panel;document.getElementById('horig').onchange=heat;
-  for(const [id,m] of [['xc','collected'],['xd','dtd']])document.getElementById(id).onclick=()=>{xmode=m;xc.classList.toggle('on',m==='collected');xd.classList.toggle('on',m==='dtd');panel()};
-  panel();heat();tp();
-}).catch(e=>{document.querySelector('main').insertAdjacentHTML('beforeend',`<p class="empty">Dati non disponibili (${e}).</p>`)});
-</script>
+<script src="app.js"></script>
 </body>
 </html>

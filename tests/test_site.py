@@ -19,6 +19,10 @@ def test_build_data_and_site(cfg, tmp_path):
     goa = next(s for s in d["panel"] if s["origin"] == "GOA")
     assert goa["points"][0]["price"] >= 798.5  # solo itinerari con layover >= 180 min
     assert d["travelpayouts"][0]["points"][0]["price"] == 742
+    ov = next(o for o in d["overview"] if o["origin"] == "MXP")
+    assert ov["current"] == ov["min"] == 664 and ov["n_points"] == 1
+    assert d["status"]["google_days"][0]["ok"] > 0 and d["status"]["alerts"] == []
+    assert d["status"]["travelpayouts_days"][0]["ok"] > 0
     (tmp_path / "site").mkdir()
     (tmp_path / "site" / "index.html").write_text("<html></html>")
     build(tmp_path, tmp_path / "_site")
@@ -29,4 +33,42 @@ def test_build_data_and_site(cfg, tmp_path):
 def test_empty_data_builds(tmp_path):
     (tmp_path / "site").mkdir()
     (tmp_path / "site" / "index.html").write_text("x")
-    assert build(tmp_path, tmp_path / "o")["panel"] == []
+    d = build(tmp_path, tmp_path / "o")
+    assert d["panel"] == [] and d["overview"] == []
+    assert d["status"]["errors"] == []
+
+
+def test_status_separates_horizon_empty_and_errors(tmp_path):
+    from amon_sul.site_build import _status
+
+    d = tmp_path / "data" / "apify" / "searches"
+    d.mkdir(parents=True)
+    cols = "search_id,fetched_at_utc,kind,origin,departure_date,status,error"
+    rows = [
+        "a,2026-11-28T10:00:00Z,sweep,MXP,2027-10-13,error,beyond_horizon",
+        "b,2026-11-28T10:00:00Z,sweep,GOA,2027-09-22,error,actor_run_failed",
+        "c,2026-11-28T10:00:00Z,sweep,MXP,2027-09-22,empty,",
+        "d,2026-11-28T10:00:00Z,sweep,MXP,2027-09-25,ok,",
+    ]
+    (d / "2026-11.csv").write_text("\n".join([cols, *rows]) + "\n")
+    st = _status(tmp_path)
+    day = st["google_days"][0]
+    assert (day["ok"], day["empty"], day["horizon"], day["error"]) == (1, 1, 1, 1)
+    assert [e["error"] for e in st["errors"]] == ["actor_run_failed"]
+
+
+def test_overview_ignores_stale_series():
+    from amon_sul.site_build import _overview
+
+    def s(origin, day, price):
+        return {
+            "origin": origin,
+            "cabin": "economy",
+            "slot": "P1",
+            "departure": "x",
+            "return": "y",
+            "points": [{"collected": day, "price": price}],
+        }
+
+    ov = _overview([s("MXP", "2026-11-20", 100), s("MXP", "2026-11-28", 700)])
+    assert ov[0]["current"] == 700

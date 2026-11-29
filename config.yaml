@@ -35,13 +35,23 @@ sweep:
   cabin: economy
   adults: 2
 
+# ─── Travelpayouts (prezzi in cache Aviasales, gratis, serie separata da Google Flights) ───
+# Come configurarlo:
+#   * `months`: mesi di partenza (AAAA-MM) interrogati per ogni rotta, salvo `months` proprio della rotta.
+#   * `routes`: una riga per rotta. Ogni rotta = 1 chiamata API per mese, ogni giorno.
+#       - MXP→ICN e GOA→ICN sono le rotte vere (finiscono nella dashboard).
+#       - Rotte con destinazione diversa da `destination` (es. MIL→SEL) sono rotte di CONTROLLO:
+#         si raccolgono e si salvano ma NON compaiono in dashboard né negli alert. Usano codici
+#         città (MIL, SEL), che nella cache hanno più risultati, e mesi vicini (marzo, maggio):
+#         servono a verificare che la pipeline riceva dati veri.
+#   * Per aggiungere una rotta o un mese basta una riga qui sotto, poi PR (CLAUDE.md §7).
+#   * Costo: nessuno (API gratuita). Chiamate/giorno = somma dei mesi di tutte le rotte (ora 11).
 travelpayouts:
-  origins: [MXP, GOA]
   months: ["2027-09", "2027-10", "2027-11"]
-  # Rotte extra (sentinella): usano codici città, che nella cache Aviasales hanno più
-  # risultati degli aeroporti. Stesse regole, serie a parte: mai nella dashboard ICN né negli alert.
-  extra_routes:
-    - {origin: MIL, destination: SEL}
+  routes:
+    - {origin: MXP, destination: ICN}
+    - {origin: GOA, destination: ICN}
+    - {origin: MIL, destination: SEL, months: ["2027-03", "2027-05", "2027-09", "2027-10", "2027-11"]}
 
 alerts:
   cooldown_hours: 24

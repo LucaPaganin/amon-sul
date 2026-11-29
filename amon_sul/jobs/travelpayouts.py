@@ -19,13 +19,16 @@ def main(root: Path | None = None, source: TravelpayoutsSource | None = None) ->
     rows: list[dict] = []
     try:
         source = source or TravelpayoutsSource()
-        for origin, destination in cfg.tp_routes:
-            for month in cfg.tp_months:
+        for route in cfg.tp_routes:
+            origin, destination = route.origin, route.destination
+            for month in route.months:
                 found = source.month(origin, destination, month, cfg.stay_days)
                 rows += found or [empty_row(origin, destination, month)]
     except RuntimeError as e:
         log.error("%s", e)
-        rows = [error_row(o, d, m, str(e)) for o, d in cfg.tp_routes for m in cfg.tp_months]
+        rows = [
+            error_row(r.origin, r.destination, m, str(e)) for r in cfg.tp_routes for m in r.months
+        ]
     errors = sum(r["status"] == "error" for r in rows)
     written = store.write_travelpayouts(rows, now)
     log.info("travelpayouts: %d righe nuove, %d errori", written, errors)
