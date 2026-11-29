@@ -13,10 +13,10 @@ def test_build_data_and_site(cfg, tmp_path):
     run_searches(cfg.panel_specs(), cfg, store, FakeSource(), now=NOW)
     store.write_travelpayouts(parse_response(fixture_tp(), "MXP", "ICN"), NOW)
     d = build_data(tmp_path)
-    assert d["n_searches_ok"] == 4 and len(d["panel"]) == 4
-    mxp2 = next(s for s in d["panel"] if s["label"] == "MXP eco 2pax")
+    assert d["n_searches_ok"] == 8 and len(d["panel"]) == 8  # P0 e P1 prenotabili il 2026-11-28
+    mxp2 = next(s for s in d["panel"] if s["label"] == "MXP eco 2pax" and s["slot"] == "P1")
     assert mxp2["slot"] == "P1" and mxp2["points"][0]["price"] == 664
-    goa = next(s for s in d["panel"] if s["origin"] == "GOA")
+    goa = next(s for s in d["panel"] if s["origin"] == "GOA" and s["slot"] == "P1")
     assert goa["points"][0]["price"] >= 798.5  # solo itinerari con layover >= 180 min
     assert d["travelpayouts"][0]["points"][0]["price"] == 742
     ov = next(o for o in d["overview"] if o["origin"] == "MXP")
@@ -106,3 +106,14 @@ def test_summary_counts_and_slots(cfg, tmp_path):
     assert by["P1"]["active"] and by["P1"]["first_ok"] == "2026-11-28"
     assert not by["P2"]["active"] and by["P2"]["available_from"] < by["P2"]["return"]
     assert s["sweep"]["dates"] > 0 and s["panel_variants"] > 0
+
+
+def test_assets_are_cache_busted(tmp_path):
+    (tmp_path / "site").mkdir()
+    (tmp_path / "site" / "index.html").write_text(
+        '<link href="style.css"><script src="app.js"></script>'
+    )
+    out = tmp_path / "o"
+    build(tmp_path, out)
+    html = (out / "index.html").read_text()
+    assert 'href="style.css?v=' in html and 'src="app.js?v=' in html

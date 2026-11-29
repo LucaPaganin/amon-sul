@@ -123,7 +123,7 @@ stato(D){
 }};
 
 nav();
-fetch('data.json').then(r=>r.json()).then(D=>{
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(D=>{
   $('gen').textContent=`aggiornato ${D.generated_at}`;
   explain(document.body.dataset.page,D);
   VIEWS[document.body.dataset.page](D);

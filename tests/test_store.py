@@ -22,20 +22,20 @@ def test_search_id_deterministic(cfg):
 def test_panel_run_and_idempotency(cfg, tmp_path):
     store, src = Store(tmp_path), FakeSource()
     s1 = run_searches(cfg.panel_specs(), cfg, store, src, now=NOW, run_id="r1")
-    # oggi (2026-11-28) solo P1 è prenotabile: 4 ricerche; P2/P3 oltre l'orizzonte
-    assert (s1.ok, s1.attempted, s1.beyond_horizon) == (4, 4, 8)
+    # oggi (2026-11-28) sono prenotabili P0 e P1 (8 ricerche); P2/P3 oltre l'orizzonte
+    assert (s1.ok, s1.attempted, s1.beyond_horizon) == (8, 8, 8)
     n_search = len(rows(tmp_path, "apify/searches"))
     n_itin = len(rows(tmp_path, "apify/itineraries"))
     s2 = run_searches(cfg.panel_specs(), cfg, store, src, now=NOW, run_id="r2")
-    assert s2.skipped == 12 and s2.attempted == 0 and len(src.calls) == 4
-    assert len(rows(tmp_path, "apify/searches")) == n_search == 12
-    assert len(rows(tmp_path, "apify/itineraries")) == n_itin == 40
+    assert s2.skipped == 16 and s2.attempted == 0 and len(src.calls) == 8
+    assert len(rows(tmp_path, "apify/searches")) == n_search == 16
+    assert len(rows(tmp_path, "apify/itineraries")) == n_itin == 80
     ids = [r["search_id"] for r in rows(tmp_path, "apify/searches")]
-    assert len(set(ids)) == 12
+    assert len(set(ids)) == 16
     hist = rows(tmp_path, "apify/price_history")
-    assert len(hist) == 41  # solo la ricerca MXP a 1 pax
+    assert len(hist) == 82  # solo le ricerche MXP a 1 pax (P0 e P1)
     raws = list((tmp_path / "raw/apify/2026-11-28").glob("*.json.gz"))
-    assert len(raws) == 4
+    assert len(raws) == 8
     assert json.load(gzip.open(raws[0], "rt"))[0]["recordType"] == "search"
 
 

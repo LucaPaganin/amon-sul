@@ -16,6 +16,7 @@ filters:
 
 panel:
   slots:
+    P0: "2027-05-14"     # periodo di maggio: già nell'orizzonte di Google, dati subito (venerdì, 14 gg)
     P1: "2027-09-03"
     P2: "2027-10-15"
     P3: "2027-11-05"

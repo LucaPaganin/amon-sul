@@ -310,6 +310,13 @@ def build(root: Path, out: Path) -> dict:
     out.mkdir(parents=True)
     shutil.copytree(root / "site", out, dirs_exist_ok=True)
     (out / "data.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    # cache-busting: i browser non devono riusare app.js/style.css di un deploy precedente
+    stamp = "".join(ch for ch in data["generated_at"] if ch.isdigit())
+    for page in out.glob("*.html"):
+        html = page.read_text(encoding="utf-8")
+        for asset in ("app.js", "style.css", "chart.umd.js"):
+            html = html.replace(f'"{asset}"', f'"{asset}?v={stamp}"')
+        page.write_text(html, encoding="utf-8")
     if (root / "data").exists():
         shutil.copytree(root / "data", out / "data")
     (out / ".nojekyll").write_text("")

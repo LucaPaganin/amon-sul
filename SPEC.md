@@ -66,6 +66,7 @@ Date di partenza fisse (ritorno = partenza + durata):
 
 | Slot | Partenza | Motivo |
 |---|---|---|
+| P0 | 2027-05-14 | periodo di maggio: già nell'orizzonte di Google, dati utili subito (aggiunto 2026-11-29) |
 | P1 | 2027-09-03 | inizio finestra, bassa stagione |
 | P2 | 2027-10-15 | picco foliage |
 | P3 | 2027-11-05 | coda stagione |
@@ -74,8 +75,8 @@ Varianti:
 
 | Origine | Varianti | Ricerche/giorno |
 |---|---|---|
-| MXP | eco·2pax · eco·1pax · PE·2pax | 3 × 3 = 9 |
-| GOA | eco·2pax (filtro layover ≥ 180 min applicato **da noi**) | 3 × 1 = 3 |
+| MXP | eco·2pax · eco·1pax · PE·2pax | 4 × 3 = 12 |
+| GOA | eco·2pax (filtro layover ≥ 180 min applicato **da noi**) | 4 × 1 = 4 |
 
 Per ogni ricerca si salvano i **primi 10 itinerari** con numeri di volo: le serie
 "volo fisso" (es. KE diretto, oppure GOA via MUC con LH) si estraggono a posteriori dai
@@ -97,7 +98,8 @@ in dashboard né negli alert.
 
 ### 4.4 Budget
 
-≈ 12/giorno × 30 + 52 × 4,3 ≈ **585 ricerche/mese ≈ 3 $** → dentro i 5 $ del piano Free Apify
+≈ 16/giorno × 30 + 52 × 4,3 ≈ **705 ricerche/mese ≈ 3,5 $** (a regime, con P0–P3 e sweep completo; erano 585 ≈ 3 $ prima di P0, 2026-11-29)
+→ dentro i 5 $ del piano Free Apify
 (che si blocca da solo, nessun addebito). Margine per verifiche puntuali.
 Passaggio a Starter (19 $) solo se si decide di aumentare la frequenza vicino alla partenza.
 
@@ -111,6 +113,7 @@ error=beyond_horizon` (è un dato, non un buco; non conta come fallimento negli 
 
 | Slot | Ritorno | Diventa raccoglibile dal |
 |---|---|---|
+| P0 (14 mag) | 28 mag 2027 | già attivo |
 | P1 (3 set) | 17 set 2027 | già attivo |
 | P2 (15 ott) | 29 ott 2027 | 2026-12-03 |
 | P3 (5 nov) | 19 nov 2027 | 2026-12-24 |
