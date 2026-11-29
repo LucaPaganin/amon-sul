@@ -38,7 +38,6 @@ amon_sul/
   config.py        # carica e valida config.yaml
   sources/apify.py # adapter actor clearpath/google-flights-scraper
   sources/travelpayouts.py
-  gflights_url.py  # costruzione offline di flightUrl (tfs) con N adulti
   store.py         # scrittura CSV partizionati, idempotenza, raw json.gz
   alerts.py        # regole deterministiche + invio Telegram
   jobs/panel.py | jobs/sweep.py | jobs/travelpayouts.py
