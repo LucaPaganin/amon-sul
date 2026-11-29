@@ -19,6 +19,10 @@ def test_build_data_and_site(cfg, tmp_path):
     goa = next(s for s in d["panel"] if s["origin"] == "GOA")
     assert goa["points"][0]["price"] >= 798.5  # solo itinerari con layover >= 180 min
     assert d["travelpayouts"][0]["points"][0]["price"] == 742
+    ov = next(o for o in d["overview"] if o["origin"] == "MXP")
+    assert ov["current"] == ov["min"] == 664 and ov["n_points"] == 1
+    assert d["status"]["google_days"][0]["ok"] > 0 and d["status"]["alerts"] == []
+    assert d["status"]["travelpayouts_days"][0]["ok"] > 0
     (tmp_path / "site").mkdir()
     (tmp_path / "site" / "index.html").write_text("<html></html>")
     build(tmp_path, tmp_path / "_site")
@@ -29,4 +33,6 @@ def test_build_data_and_site(cfg, tmp_path):
 def test_empty_data_builds(tmp_path):
     (tmp_path / "site").mkdir()
     (tmp_path / "site" / "index.html").write_text("x")
-    assert build(tmp_path, tmp_path / "o")["panel"] == []
+    d = build(tmp_path, tmp_path / "o")
+    assert d["panel"] == [] and d["overview"] == []
+    assert d["status"]["errors"] == []

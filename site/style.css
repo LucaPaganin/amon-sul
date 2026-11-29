@@ -1,0 +1,34 @@
+:root{--bg:#fafaf7;--fg:#1c1d1f;--mut:#6b6f76;--card:#fff;--line:#e4e4de;--c1:#2563eb;--c2:#dc2626;--c3:#059669;--c4:#d97706;--c5:#7c3aed}
+@media (prefers-color-scheme:dark){:root{--bg:#141517;--fg:#ececea;--mut:#9a9ea6;--card:#1d1f22;--line:#2d3035;--c1:#60a5fa;--c2:#f87171;--c3:#34d399;--c4:#fbbf24;--c5:#a78bfa}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.bar{max-width:960px;margin:0 auto;padding:14px 16px 0}
+.brand{font-weight:700;font-size:1.15rem}
+.brand small{font-weight:400;color:var(--mut);font-size:.85rem;margin-left:8px}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:10px}
+nav a{padding:8px 14px;color:var(--mut);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+nav a[aria-current=page]{color:var(--fg);border-bottom-color:var(--c1);font-weight:600}
+main{max-width:960px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.4rem;margin:0 0 4px}
+.lead{color:var(--mut);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.cards .card{margin:0}
+.big{font-size:2.2rem;font-weight:700;line-height:1.1}
+.mut,.note{color:var(--mut);font-size:.88rem}
+.up{color:var(--c2)}.down{color:var(--c3)}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+select,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 9px}
+button.on{border-color:var(--c1);color:var(--c1)}
+.chart{position:relative;height:340px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:6px 8px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:500}
+td.n,th.n{text-align:right}
+.heat{font-size:.74rem}.heat td,.heat th{text-align:right;border:1px solid var(--bg);padding:3px 5px;white-space:nowrap}
+.wrap{overflow:auto;max-height:480px}
+.legend{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--mut);margin-top:10px}
+.legend i{display:block;width:140px;height:10px;border-radius:5px;background:linear-gradient(90deg,color-mix(in srgb,var(--c1) 8%,transparent),color-mix(in srgb,var(--c1) 78%,transparent))}
+.empty{color:var(--mut);padding:24px 0;text-align:center}
+.badge{display:inline-block;padding:1px 8px;border-radius:99px;font-size:.78rem;border:1px solid var(--line)}

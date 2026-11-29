@@ -1,0 +1,94 @@
+// Logica condivisa delle pagine. Ogni pagina ha <body data-page="..."> e un <main id="app">.
+const PAGES=[['index.html','Panoramica'],['google.html','Prezzi Google'],['calendario.html','Calendario'],
+  ['travelpayouts.html','Travelpayouts'],['stato.html','Stato e alert']];
+const COL=['--c1','--c2','--c3','--c4','--c5'];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $=id=>document.getElementById(id);
+const eur=v=>v==null?'–':Math.round(v)+' €';
+const CABIN={economy:'Economy',premium_economy:'Premium economy'};
+const charts={};
+function draw(id,cfg){charts[id]&&charts[id].destroy();charts[id]=new Chart($(id),cfg)}
+function chartOpts(xTitle){const ax=t=>({title:{display:!!t,text:t,color:css('--mut')},ticks:{color:css('--mut')},grid:{color:css('--line')}});
+  return{responsive:true,maintainAspectRatio:false,interaction:{mode:'nearest',intersect:false},
+    plugins:{legend:{labels:{color:css('--fg')}},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${eur(c.parsed.y)}`}}},
+    scales:{x:ax(xTitle),y:ax('€ a persona')}}}
+function nav(){const cur=location.pathname.split('/').pop()||'index.html';
+  $('nav').innerHTML=PAGES.map(([h,t])=>`<a href="${h}"${h===cur?' aria-current="page"':''}>${t}</a>`).join('')}
+const opts=(a,sel)=>a.map(([v,t])=>`<option value="${v}"${v===sel?' selected':''}>${t}</option>`).join('');
+
+const VIEWS={
+overview(D){
+  const o=D.overview;
+  if(!o.length){$('app').insertAdjacentHTML('beforeend','<div class="card empty">Ancora nessun dato raccolto.</div>');return}
+  $('app').insertAdjacentHTML('beforeend','<div class="cards">'+o.map(x=>{
+    const d=x.current-x.first,pct=x.first?Math.round(d/x.first*100):0;
+    const tr=x.n_points<2?'prima rilevazione':`<span class="${d>0?'up':'down'}">${d>0?'+':''}${pct}%</span> dalla prima rilevazione (${eur(x.first)})`;
+    return `<div class="card"><div class="mut">${x.origin} → Seoul · ${CABIN[x.cabin]||x.cabin}</div>
+      <div class="big">${eur(x.current)}</div><div class="mut">a persona, andata e ritorno</div>
+      <p>Partenza ${x.departure}, ritorno ${x.return}<br>${tr}<br>Minimo storico: <b>${eur(x.min)}</b></p></div>`}).join('')+'</div>');
+  $('app').insertAdjacentHTML('beforeend',`<p class="note">Per ogni origine e classe è mostrata la combinazione di date oggi più economica del pannello (itinerari con filtri applicati). Ultimo dato: ${o.map(x=>x.last_collected).sort().pop()}. Il dettaglio è nelle altre pagine.</p>`);
+},
+google(D){
+  const slots=[...new Set(D.panel.map(s=>s.slot))],cabins=[...new Set(D.panel.map(s=>s.cabin))];
+  if(!slots.length){$('app').insertAdjacentHTML('beforeend','<div class="card empty">Nessun dato del pannello.</div>');return}
+  const slotName=s=>{const e=D.panel.find(p=>p.slot===s);return[s,`${s} · ${e.departure} → ${e.return}`]};
+  $('app').insertAdjacentHTML('beforeend',`<div class="card"><div class="row">
+    <label>Partenza <select id="slot">${opts(slots.map(slotName))}</select></label>
+    <label>Classe <select id="cabin">${opts(cabins.map(c=>[c,CABIN[c]||c]))}</select></label>
+    <span><button id="xc" class="on">per data di raccolta</button> <button id="xd">per giorni alla partenza</button></span></div>
+    <div class="chart"><canvas id="panel"></canvas></div><p class="note" id="pn"></p></div>`);
+  let rev=false;
+  const go=()=>{
+    const ser=D.panel.filter(s=>s.slot===$('slot').value&&s.cabin===$('cabin').value);
+    const key=p=>rev?p.dtd:p.collected;
+    const labels=[...new Set(ser.flatMap(s=>s.points.map(key)))].sort((a,b)=>rev?b-a:(a<b?-1:1));
+    const ds=ser.map((s,i)=>({label:s.label,borderColor:css(COL[i%5]),backgroundColor:css(COL[i%5]),tension:0,spanGaps:true,pointRadius:3,
+      data:labels.map(l=>{const p=s.points.find(p=>key(p)===l);return p?p.price:null})}));
+    $('pn').textContent=ser.length?`Con 1 o 2 passeggeri il prezzo a persona di solito coincide: le curve si sovrappongono. ${ser[0].points.length} rilevazioni finora.`:'Nessuna serie per questa scelta.';
+    draw('panel',{type:'line',data:{labels,datasets:ds},options:chartOpts(rev?'giorni alla partenza':'data di raccolta')})};
+  $('slot').onchange=$('cabin').onchange=go;
+  for(const [id,r] of [['xc',false],['xd',true]])$(id).onclick=()=>{rev=r;$('xc').classList.toggle('on',!r);$('xd').classList.toggle('on',r);go()};
+  go();
+},
+calendario(D){
+  const os=Object.keys(D.sweep);
+  if(!os.length){$('app').insertAdjacentHTML('beforeend','<div class="card empty">Nessun dato di sweep ancora.</div>');return}
+  $('app').insertAdjacentHTML('beforeend',`<div class="card"><div class="row"><label>Origine <select id="orig">${opts(os.map(o=>[o,o]))}</select></label></div>
+    <div class="wrap" id="heat"></div><div class="legend">più economico <i></i> più caro</div></div>`);
+  const go=()=>{const h=D.sweep[$('orig').value];
+    const all=h.cells.flat().filter(v=>v!=null),mn=Math.min(...all),mx=Math.max(...all);
+    const col=v=>v==null?'':`background:color-mix(in srgb,${css('--c1')} ${Math.round(8+(v-mn)/Math.max(1,mx-mn)*70)}%,transparent)`;
+    $('heat').innerHTML='<table class="heat"><tr><th>partenza ↓ · raccolta →</th>'+h.collected.map(c=>`<th>${c.slice(5)}</th>`).join('')+'</tr>'+
+      h.departures.map((d,i)=>`<tr><th>${d}</th>`+h.cells[i].map(v=>`<td style="${col(v)}">${v==null?'':Math.round(v)}</td>`).join('')+'</tr>').join('')+'</table>'};
+  $('orig').onchange=go;go();
+},
+travelpayouts(D){
+  const t=D.travelpayouts;
+  if(!t.some(s=>s.points.length)){$('app').insertAdjacentHTML('beforeend','<div class="card empty">Nessun dato Travelpayouts ancora raccolto.</div>');return}
+  const os=[...new Set(t.map(s=>s.origin))];
+  $('app').insertAdjacentHTML('beforeend',`<div class="card"><div class="row"><label>Origine <select id="orig">${opts(os.map(o=>[o,o]))}</select></label></div>
+    <div class="chart"><canvas id="tp"></canvas></div></div><div class="card"><b>Prezzo più recente</b><div class="wrap"><table id="tb"></table></div></div>`);
+  const go=()=>{
+    const ser=t.filter(s=>s.origin===$('orig').value&&s.points.length).sort((a,b)=>a.points.at(-1).price-b.points.at(-1).price);
+    const lab=[...new Set(ser.flatMap(s=>s.points.map(p=>p.collected)))].sort();
+    draw('tp',{type:'line',data:{labels:lab,datasets:ser.slice(0,6).map((s,i)=>({label:`${s.departure} → ${s.return}`,borderDash:[6,4],borderColor:css(COL[i%5]),
+      backgroundColor:css(COL[i%5]),pointRadius:2,spanGaps:true,data:lab.map(l=>{const p=s.points.find(p=>p.collected===l);return p?p.price:null})}))},options:chartOpts('data di raccolta')});
+    $('tb').innerHTML='<tr><th>Partenza</th><th>Ritorno</th><th class="n">Prezzo</th><th class="n">Rilevato</th></tr>'+
+      ser.map(s=>{const p=s.points.at(-1);return `<tr><td>${s.departure}</td><td>${s.return}</td><td class="n">${eur(p.price)}</td><td class="n">${p.collected}</td></tr>`}).join('')};
+  $('orig').onchange=go;go();
+},
+stato(D){
+  const S=D.status,tbl=(rows,head,fn)=>rows.length?`<div class="wrap"><table><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map(fn).join('')}</table></div>`:'<div class="empty">Niente da mostrare.</div>';
+  const kind={panel:'Pannello',sweep:'Sweep'};
+  $('app').insertAdjacentHTML('beforeend',
+   `<div class="card"><b>Raccolta Google Flights</b><p class="note">Ricerche riuscite o fallite per giorno.</p>${tbl(S.google_days,['Giorno','Tipo','Ok','Errori'],d=>`<tr><td>${d.date}</td><td>${kind[d.kind]||d.kind}</td><td>${d.ok}</td><td>${d.error?`<span class="up">${d.error}</span>`:0}</td></tr>`)}</div>
+    <div class="card"><b>Raccolta Travelpayouts</b>${tbl(S.travelpayouts_days,['Giorno','Ok','Errori'],d=>`<tr><td>${d.date}</td><td>${d.ok}</td><td>${d.error}</td></tr>`)}</div>
+    <div class="card"><b>Ultimi errori</b><p class="note"><code>beyond_horizon</code> = data oltre il limite di vendita di Google (circa 330 giorni): è normale e si risolve da solo avvicinandosi alla partenza.</p>${tbl(S.errors,['Quando','Tipo','Origine','Partenza','Errore'],e=>`<tr><td>${e.at}</td><td>${kind[e.kind]||e.kind}</td><td>${e.origin}</td><td>${e.departure}</td><td>${e.error}</td></tr>`)}</div>
+    <div class="card"><b>Alert inviati</b><p class="note">Nuovo minimo di prezzo o raccolta problematica, via Telegram.</p>${tbl(S.alerts,['Quando','Tipo','Chiave','Prezzo'],a=>`<tr><td>${a.sent_at_utc}</td><td>${a.type}</td><td>${a.key}</td><td>${a.price_eur?eur(+a.price_eur):''}</td></tr>`)}</div>`);
+}};
+
+nav();
+fetch('data.json').then(r=>r.json()).then(D=>{
+  $('gen').textContent=`aggiornato ${D.generated_at}`;
+  VIEWS[document.body.dataset.page](D);
+}).catch(e=>$('app').insertAdjacentHTML('beforeend',`<p class="empty">Dati non disponibili (${e}).</p>`));

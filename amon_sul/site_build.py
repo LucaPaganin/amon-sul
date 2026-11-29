@@ -35,6 +35,72 @@ def _best_per_pax(root: Path) -> dict[str, float]:
     return best
 
 
+def _overview(panel: list[dict]) -> list[dict]:
+    """Per (origine, cabina): serie con il prezzo attuale più basso (a persona)."""
+    best: dict[tuple, dict] = {}
+    for s in panel:
+        if not s["points"]:
+            continue
+        last, first = s["points"][-1], s["points"][0]
+        cur = {
+            "origin": s["origin"],
+            "cabin": s["cabin"],
+            "slot": s["slot"],
+            "departure": s["departure"],
+            "return": s["return"],
+            "current": last["price"],
+            "first": first["price"],
+            "min": min(p["price"] for p in s["points"]),
+            "last_collected": last["collected"],
+            "n_points": len(s["points"]),
+        }
+        k = (s["origin"], s["cabin"])
+        if k not in best or cur["current"] < best[k]["current"]:
+            best[k] = cur
+    return [best[k] for k in sorted(best)]
+
+
+def _status(root: Path) -> dict:
+    """Stato raccolta: ricerche ok/errore per giorno e tipo, ultimi errori, alert inviati."""
+    days: dict[tuple, dict] = {}
+    errors: list[dict] = []
+    for s in _all(root, "apify/searches"):
+        day = s["fetched_at_utc"][:10]
+        d = days.setdefault((day, s["kind"]), {"date": day, "kind": s["kind"], "ok": 0, "error": 0})
+        if s["status"] == "ok":
+            d["ok"] += 1
+        else:
+            d["error"] += 1
+            errors.append(
+                {
+                    "at": s["fetched_at_utc"],
+                    "kind": s["kind"],
+                    "origin": s["origin"],
+                    "departure": s["departure_date"],
+                    "error": s["error"][:140],
+                }
+            )
+    tp_days: dict[str, dict] = {}
+    for r in _all(root, "travelpayouts"):
+        d = tp_days.setdefault(
+            r["fetched_at_utc"][:10], {"date": r["fetched_at_utc"][:10], "ok": 0, "error": 0}
+        )
+        d["ok" if r["status"] == "ok" else "error"] += 1
+    alerts = []
+    log = root / "data" / "alerts" / "log.csv"
+    if log.exists():
+        with log.open(newline="", encoding="utf-8") as f:
+            alerts = list(csv.DictReader(f))
+    return {
+        "google_days": sorted(days.values(), key=lambda d: (d["date"], d["kind"]), reverse=True)[
+            :14
+        ],
+        "travelpayouts_days": sorted(tp_days.values(), key=lambda d: d["date"], reverse=True)[:14],
+        "errors": sorted(errors, key=lambda e: e["at"], reverse=True)[:10],
+        "alerts": sorted(alerts, key=lambda a: a["sent_at_utc"], reverse=True)[:15],
+    }
+
+
 def build_data(root: Path) -> dict:
     best = _best_per_pax(root)
     searches = [s for s in _all(root, "apify/searches") if s["status"] == "ok"]
@@ -95,6 +161,8 @@ def build_data(root: Path) -> dict:
     return {
         "generated_at": iso(utc_now()),
         "n_searches_ok": len(searches),
+        "overview": _overview(panel),
+        "status": _status(root),
         "panel": panel,
         "sweep": sweep,
         "travelpayouts": [
