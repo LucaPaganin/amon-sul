@@ -60,14 +60,14 @@ def test_run_input(cfg):
     assert i["adults"] == 2 and i["returnDate"] == "2027-09-17" and i["currency"] == "EUR"
 
 
-def test_min_layover_applies_to_mxp_and_max_is_optional(cfg):
-    assert cfg.min_layover["MXP"] == 180 and not cfg.max_layover  # tetto spento
+def test_layover_window_applies_to_mxp(cfg):
+    assert cfg.min_layover["MXP"] == 180 and cfg.max_layover == {"MXP": 600, "GOA": 600}
     assert not passes_filters("MXP", [100], 1, cfg)
     assert passes_filters("MXP", [515], 1, cfg) and passes_filters("MXP", [], 0, cfg)
-    capped = replace(cfg, max_layover={"MXP": 480})
-    assert passes_filters("MXP", [300], 1, capped)
-    assert not passes_filters("MXP", [515], 1, capped)
-    assert not passes_filters("MXP", [200, 900], 2, capped)
+    assert not passes_filters("MXP", [1600], 1, cfg)  # oltre le 10 h
+    assert not passes_filters("MXP", [200, 900], 2, cfg)
+    uncapped = replace(cfg, max_layover={})
+    assert passes_filters("MXP", [1600], 1, uncapped)
 
 
 def test_stored_itinerary_is_reevaluated_on_read(cfg):
