@@ -26,6 +26,7 @@ def test_build_data_and_site(cfg, tmp_path):
     it = ov["itinerary"]
     assert it["stops"] == len(it["layovers_min"]) == len(it["layover_airports"]) >= 0
     assert it["duration_min"] > 0
+    assert all(m >= 180 for m in it["layovers_min"])  # il minimo vale anche per MXP, in lettura
     assert d["status"]["google_days"][0]["ok"] > 0 and d["status"]["alerts"] == []
     assert d["status"]["travelpayouts_days"][0]["ok"] > 0
     (tmp_path / "site").mkdir()

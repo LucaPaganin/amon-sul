@@ -59,11 +59,28 @@ class FlightSource(Protocol):
 
 
 def passes_filters(spec_origin: str, layovers: list[int], stops: int, cfg: Config) -> bool:
-    """Filtro layover minimo (es. GOA >= 180 min), applicato da noi (SPEC §4.1)."""
-    minimum = cfg.min_layover.get(spec_origin)
-    if minimum is None or stops == 0:
+    """Filtro sugli scali (minimo ed eventuale massimo), applicato da noi (SPEC §4.1).
+
+    Valutato anche in lettura (site_build, alerts) sui dati salvati, così una modifica
+    alla regola vale per lo storico senza riscrivere i CSV (dati append-only).
+    """
+    if stops == 0:
         return True
-    return bool(layovers) and min(layovers) >= minimum
+    minimum = cfg.min_layover.get(spec_origin)
+    maximum = cfg.max_layover.get(spec_origin)
+    if minimum is None and maximum is None:
+        return True
+    if not layovers:
+        return False
+    return (minimum is None or min(layovers) >= minimum) and (
+        maximum is None or max(layovers) <= maximum
+    )
+
+
+def itinerary_passes(it: dict, origin: str, cfg: Config) -> bool:
+    """Come passes_filters, ma su una riga salvata di itineraries (valutazione in lettura)."""
+    lay = [int(m) for m in it["layovers_min"].split("|") if m]
+    return passes_filters(origin, lay, int(it["stops"] or 0), cfg)
 
 
 def parse_items(items: list[dict], spec: SearchSpec, cfg: Config) -> ParsedSearch:

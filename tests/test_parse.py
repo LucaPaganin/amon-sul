@@ -1,7 +1,8 @@
+from dataclasses import replace
 from datetime import date
 
 from amon_sul.config import SearchSpec
-from amon_sul.sources.apify import build_run_input, parse_items
+from amon_sul.sources.apify import build_run_input, itinerary_passes, parse_items, passes_filters
 from tests.conftest import fixture
 
 
@@ -57,3 +58,23 @@ def test_empty_and_bad_currency(cfg):
 def test_run_input(cfg):
     i = build_run_input(spec(adults=2), cfg)
     assert i["adults"] == 2 and i["returnDate"] == "2027-09-17" and i["currency"] == "EUR"
+
+
+def test_layover_window_applies_to_mxp(cfg):
+    assert cfg.min_layover["MXP"] == 180 and cfg.max_layover == {"MXP": 600, "GOA": 600}
+    assert not passes_filters("MXP", [100], 1, cfg)
+    assert passes_filters("MXP", [515], 1, cfg) and passes_filters("MXP", [], 0, cfg)
+    assert not passes_filters("MXP", [1600], 1, cfg)  # oltre le 10 h
+    assert not passes_filters("MXP", [200, 900], 2, cfg)
+    uncapped = replace(cfg, max_layover={})
+    assert passes_filters("MXP", [1600], 1, uncapped)
+
+
+def test_stored_itinerary_is_reevaluated_on_read(cfg):
+    row = {
+        "layovers_min": "100",
+        "stops": "1",
+        "passes_filters": "true",
+    }  # salvato con vecchia regola
+    assert not itinerary_passes(row, "MXP", cfg)
+    assert itinerary_passes({**row, "layovers_min": "515"}, "MXP", cfg)

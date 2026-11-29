@@ -10,9 +10,13 @@ market: it
 currency: EUR
 language: it
 
-filters:
+filters:                 # applicati da noi in lettura, non dall'actor (SPEC §4.1)
+  MXP:
+    min_layover_min: 180 # scali sotto le 3 h esclusi (diretti ammessi); esteso a MXP il 2026-11-29
+    max_layover_min: 600 # tetto agli scali: 10 h (scelto da Luca il 2026-11-29)
   GOA:
-    min_layover_min: 180 # layover minimo; filtro applicato da noi, non dall'actor
+    min_layover_min: 180
+    max_layover_min: 600
 
 panel:
   slots:
