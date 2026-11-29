@@ -87,11 +87,13 @@ Partenze **ogni 3 giorni** sull'intera finestra × {MXP, GOA} × eco·2pax ≈ 5
 
 ### 4.3 Sweep Travelpayouts (giornaliero, gratis)
 
-Calendario prezzi per mese (set, ott, nov 2027) × {MXP, GOA} → ICN, più la rotta sentinella
-MIL → SEL (codici città, `travelpayouts.extra_routes` in `config.yaml`) per verificare che la
-pipeline riceva dati anche quando la cache degli aeroporti è vuota. La cache Aviasales ha poche
-ricerche per date lontane: una query senza offerte scrive una riga `status=empty`. Le rotte extra
-non compaiono in dashboard né negli alert.
+Calendario prezzi per mese (set, ott, nov 2027) × {MXP, GOA} → ICN, più la rotta di controllo
+MIL → SEL (codici città) anche su **marzo e maggio 2027**, mesi vicini dove la cache ha dati: serve
+a verificare che la pipeline riceva prezzi veri anche quando la cache degli aeroporti per set–nov
+è vuota. Rotte e mesi si configurano in `travelpayouts.routes` / `months` di `config.yaml` (una
+riga per rotta, `months` opzionale per rotta; 11 chiamate/giorno, gratis). Una query senza offerte
+scrive una riga `status=empty`. Le rotte con destinazione diversa da `destination` non compaiono
+in dashboard né negli alert.
 
 ### 4.4 Budget
 

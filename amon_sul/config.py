@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from datetime import date, timedelta
 from pathlib import Path
@@ -33,6 +34,32 @@ class SearchSpec:
 
 
 @dataclass(frozen=True)
+class TpRoute:
+    """Una rotta Travelpayouts con i mesi di partenza da interrogare."""
+
+    origin: str
+    destination: str
+    months: tuple[str, ...]
+
+
+def _tp_routes(raw: dict, default_months: list[str]) -> list[TpRoute]:
+    routes = []
+    for r in raw["routes"]:
+        months = tuple(r.get("months") or default_months)
+        route = TpRoute(str(r["origin"]), str(r["destination"]), months)
+        for code in (route.origin, route.destination):
+            if not re.fullmatch(r"[A-Z]{3}", code):
+                raise ConfigError(f"travelpayouts: codice IATA non valido: {code!r}")
+        for m in months:
+            if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", str(m)):
+                raise ConfigError(f"travelpayouts: mese non valido (YYYY-MM): {m!r}")
+        routes.append(route)
+    if not routes:
+        raise ConfigError("travelpayouts: nessuna rotta configurata")
+    return routes
+
+
+@dataclass(frozen=True)
 class Config:
     schema_version: int
     destination: str
@@ -51,15 +78,8 @@ class Config:
     sweep_origins: list[str]
     sweep_cabin: str
     sweep_adults: int
-    tp_origins: list[str]
-    tp_months: list[str]
-    tp_extra_routes: list[tuple[str, str]]
+    tp_routes: list[TpRoute]
     cooldown_hours: int
-
-    @property
-    def tp_routes(self) -> list[tuple[str, str]]:
-        """Rotte Travelpayouts: origini della config → destinazione, poi le rotte extra."""
-        return [(o, self.destination) for o in self.tp_origins] + list(self.tp_extra_routes)
 
     def panel_specs(self) -> list[SearchSpec]:
         specs = []
@@ -132,12 +152,7 @@ def load_config(path: Path | str = DEFAULT_CONFIG) -> Config:
             sweep_origins=list(sw["origins"]),
             sweep_cabin=sw["cabin"],
             sweep_adults=int(sw["adults"]),
-            tp_origins=list(raw["travelpayouts"]["origins"]),
-            tp_months=list(raw["travelpayouts"]["months"]),
-            tp_extra_routes=[
-                (r["origin"], r["destination"])
-                for r in raw["travelpayouts"].get("extra_routes") or []
-            ],
+            tp_routes=_tp_routes(raw["travelpayouts"], list(raw["travelpayouts"]["months"])),
             cooldown_hours=int(raw["alerts"]["cooldown_hours"]),
         )
     except KeyError as e:
