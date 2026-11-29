@@ -84,10 +84,19 @@ def test_summary_counts_and_slots(cfg, tmp_path):
         "a,2026-11-28T10:00:00Z,panel,P1,MXP,2027-09-03,ok,",
         "b,2026-11-28T10:00:00Z,panel,P2,MXP,2027-10-15,error,beyond_horizon",
         "c,2026-11-28T10:00:00Z,sweep,,MXP,2027-09-01,error,actor_run_failed",
+        "c,2026-11-28T10:09:00Z,sweep,,MXP,2027-09-01,ok,",  # retry riuscito, stesso search_id
+        "d,2026-11-28T10:00:00Z,sweep,,GOA,2027-09-01,error,actor_run_failed",
     ]
     (d / "2026-11.csv").write_text("\n".join([cols, *rows]) + "\n")
     s = _summary(tmp_path)
-    assert s["searches"] == {"total": 3, "ok": 1, "empty": 0, "horizon": 1, "error": 1}
+    assert s["searches"] == {
+        "planned": 4,
+        "ok": 2,
+        "empty": 0,
+        "horizon": 1,
+        "error": 1,
+        "launched": 3,
+    }
     assert s["collection_days"] == 1
     by = {x["slot"]: x for x in s["slots"]}
     assert by["P1"]["active"] and by["P1"]["first_ok"] == "2026-11-28"

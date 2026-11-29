@@ -17,13 +17,14 @@ function nav(){const cur=location.pathname.split('/').pop()||'index.html';
 const opts=(a,sel)=>a.map(([v,t])=>`<option value="${v}"${v===sel?' selected':''}>${t}</option>`).join('');
 
 const EXPLAIN={
-overview:['Il miglior prezzo di oggi per ogni origine e classe (a persona, andata e ritorno).','«Variazione» confronta con la prima rilevazione; «minimo storico» è il prezzo più basso visto finora.','Sotto trovi quante ricerche sono state fatte e quali combinazioni di date (P1, P2, P3) sono già attive.'],
+overview:['Le card mostrano la variazione rispetto alla prima rilevazione e il minimo storico, cioè il prezzo più basso visto finora.','Sotto trovi quante ricerche sono state fatte e quali combinazioni di date (P1, P2, P3) sono già attive.'],
 google:['Ogni linea è una variante del pannello (origine, classe, numero di passeggeri) per una combinazione di date.','Asse orizzontale: il giorno in cui è stato raccolto il prezzo (oppure i giorni mancanti alla partenza). Con un solo giorno di raccolta vedi solo dei punti.','Una combinazione compare solo quando Google vende già la data di ritorno (circa 330 giorni prima).'],
-calendario:['Ogni riga è una data di partenza (una ogni 3 giorni), ogni colonna un giorno di raccolta. Il numero è il miglior prezzo a persona in economy.','Colore più scuro = più caro. Le celle vuote sono date non ancora in vendita su Google.'],
+calendario:['Ogni riga è una data di partenza (una ogni {step} giorni), ogni colonna un giorno di raccolta. Il numero è il miglior prezzo a persona in economy.','Colore più scuro = più caro. Le celle vuote sono date non ancora in vendita su Google.'],
 travelpayouts:['Prezzi in cache di Aviasales: sono un secondo parere gratuito e NON si confrontano con quelli di Google Flights, per questo le linee sono tratteggiate e separate.'],
 stato:['Se la raccolta funziona: ricerche riuscite, senza risultati, oltre orizzonte (normali) ed errori veri.','Più sotto gli ultimi errori e gli alert inviati su Telegram.']};
-function explain(page){const e=EXPLAIN[page];if(!e)return;
-  $('app').insertAdjacentHTML('beforeend',`<div class="card explain"><b>Cosa vedi qui</b><ul>${e.map(t=>`<li>${t}</li>`).join('')}</ul></div>`)}
+function explain(page,D){const e=EXPLAIN[page];if(!e)return;
+  $('app').insertAdjacentHTML('beforeend',`<div class="card explain"><b>Cosa vedi qui</b><ul>${e.map(t=>`<li>${t.replace('{step}',D.summary.sweep.step_days)}</li>`).join('')}</ul></div>`)}
+const pl=(n,one,many)=>`${n} ${n===1?one:many}`;
 const fmtDate=d=>d.split('-').reverse().join('/');
 
 const VIEWS={
@@ -35,16 +36,17 @@ overview(D){
     const tr=x.n_points<2?'prima rilevazione':`<span class="${d>0?'up':'down'}">${d>0?'+':''}${pct}%</span> dalla prima rilevazione (${eur(x.first)})`;
     return `<div class="card"><div class="mut">${x.origin} → Seoul · ${CABIN[x.cabin]||x.cabin}</div>
       <div class="big">${eur(x.current)}</div><div class="mut">a persona, andata e ritorno</div>
-      <p>Partenza ${x.departure}, ritorno ${x.return}<br>${tr}<br>Minimo storico: <b>${eur(x.min)}</b></p></div>`}).join('')+'</div>');
+      <p>Partenza ${fmtDate(x.departure)}, ritorno ${fmtDate(x.return)}<br>${tr}<br>Minimo storico: <b>${eur(x.min)}</b></p></div>`}).join('')+'</div>');
   const S=D.summary,c=S.searches;
   $('app').insertAdjacentHTML('beforeend',`<div class="card"><b>Ricerche fatte</b>
-    <p class="note">In ${S.collection_days} giorno/i di raccolta: <b>${c.total}</b> ricerche Google Flights, di cui <b>${c.ok}</b> con un prezzo,
-    ${c.horizon} oltre l'orizzonte di Google (data non ancora in vendita, normale), ${c.empty} senza voli e ${c.error} errori veri.
-    Il pannello ha ${S.slots.length} combinazioni di date × ${S.panel_variants} varianti; lo sweep ${S.sweep.dates} date di partenza × ${S.sweep.origins.join(' e ')}.</p></div>
+    <p class="note">In ${pl(S.collection_days,'giorno','giorni')} di raccolta: <b>${c.planned}</b> ricerche pianificate.
+    <b>${c.launched}</b> sono state lanciate su Google Flights: ${c.ok} con un prezzo, ${c.empty} senza voli, ${pl(c.error,'in errore','in errore')}.
+    Le altre <b>${c.horizon}</b> sono state saltate perché la data è oltre l'orizzonte di Google (non ancora in vendita): è normale.
+    Il pannello ha ${S.slots.length} combinazioni di date × ${S.panel_variants} varianti; lo sweep ${S.sweep.dates} date di partenza (una ogni ${pl(S.sweep.step_days,'giorno','giorni')}) × ${S.sweep.origins.join(' e ')}.</p></div>
     <div class="card"><b>Combinazioni di date del pannello</b>
-    <p class="note">Ognuna è una partenza fissa con ritorno dopo lo stesso numero di giorni. Una combinazione si attiva quando Google vende la data di ritorno.</p>
-    <div class="wrap"><table><tr><th>Codice</th><th>Partenza</th><th>Ritorno</th><th>Stato</th></tr>`+
-    S.slots.map(x=>`<tr><td>${x.slot}</td><td>${fmtDate(x.departure)}</td><td>${fmtDate(x.return)}</td><td>${x.active?`<span class="down">attiva</span> dal ${fmtDate(x.first_ok)}`:`in attesa: disponibile da circa il ${fmtDate(x.available_from)}`}</td></tr>`).join('')+'</table></div></div>');
+    <p class="note">Ognuna è una partenza fissa con ritorno dopo lo stesso numero di giorni. Si attiva quando Google vende la data di ritorno.</p>
+    <div class="wrap"><table><tr><th>Codice</th><th>Partenza → ritorno</th><th>Stato</th></tr>`+
+    S.slots.map(x=>`<tr><td>${x.slot}</td><td>${fmtDate(x.departure)} → ${fmtDate(x.return)}</td><td>${x.active?`<span class="down">attiva</span> dal ${fmtDate(x.first_ok)}`:`da circa il ${fmtDate(x.available_from)}`}</td></tr>`).join('')+'</table></div></div>');
   $('app').insertAdjacentHTML('beforeend',`<p class="note">Per ogni origine e classe è mostrata la combinazione di date oggi più economica del pannello (itinerari con filtri applicati). Ultimo dato: ${o.map(x=>x.last_collected).sort().pop()}. Il dettaglio è nelle altre pagine.</p>`);
 },
 google(D){
@@ -68,7 +70,7 @@ google(D){
     const labels=[...new Set(ser.flatMap(s=>s.points.map(key)))].sort((a,b)=>rev?b-a:(a<b?-1:1));
     const ds=ser.map((s,i)=>({label:s.label,borderColor:css(COL[i%5]),backgroundColor:css(COL[i%5]),tension:0,spanGaps:true,pointRadius:3,
       data:labels.map(l=>{const p=s.points.find(p=>key(p)===l);return p?p.price:null})}));
-    $('pn').textContent=ser.length?`Quando 1 e 2 passeggeri costano uguale a persona sono mostrati in una linea sola. ${ser[0].points.length} rilevazioni finora.`:'Nessuna serie per questa scelta.';
+    $('pn').textContent=ser.length?`Quando 1 e 2 passeggeri costano uguale a persona sono mostrati in una linea sola. ${pl(ser[0].points.length,'rilevazione','rilevazioni')} finora.`:'Nessuna serie per questa scelta.';
     draw('panel',{type:'line',data:{labels,datasets:ds},options:chartOpts(rev?'giorni alla partenza':'data di raccolta')})};
   $('slot').onchange=$('cabin').onchange=go;
   for(const [id,r] of [['xc',false],['xd',true]])$(id).onclick=()=>{rev=r;$('xc').classList.toggle('on',!r);$('xd').classList.toggle('on',r);go()};
@@ -117,8 +119,8 @@ stato(D){
 }};
 
 nav();
-explain(document.body.dataset.page);
 fetch('data.json').then(r=>r.json()).then(D=>{
   $('gen').textContent=`aggiornato ${D.generated_at}`;
+  explain(document.body.dataset.page,D);
   VIEWS[document.body.dataset.page](D);
 }).catch(e=>$('app').insertAdjacentHTML('beforeend',`<p class="empty">Dati non disponibili (${e}).</p>`));

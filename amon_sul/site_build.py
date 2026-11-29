@@ -118,16 +118,23 @@ def _summary(root: Path) -> dict:
     """Riepilogo per la Panoramica: ricerche fatte e stato di ogni combinazione di date (P1..)."""
     cfg = load_config()
     rows = _all(root, "apify/searches")
-    c = {"total": len(rows), "ok": 0, "empty": 0, "horizon": 0, "error": 0}
+    # una riga per search_id (i retry ripetono lo stesso id): vale lo stato migliore
+    rank = {"ok": 0, "empty": 1, "horizon": 2, "error": 3}
+    best: dict[str, str] = {}
     for r in rows:
-        if r["status"] == "ok":
-            c["ok"] += 1
-        elif r["status"] == "empty":
-            c["empty"] += 1
+        if r["status"] in ("ok", "empty"):
+            st = r["status"]
         elif r["error"] == "beyond_horizon":
-            c["horizon"] += 1
+            st = "horizon"
         else:
-            c["error"] += 1
+            st = "error"
+        if r["search_id"] not in best or rank[st] < rank[best[r["search_id"]]]:
+            best[r["search_id"]] = st
+    c = {"planned": len(best), "ok": 0, "empty": 0, "horizon": 0, "error": 0}
+    for st in best.values():
+        c[st] += 1
+    # le oltre-orizzonte sono registrate senza chiamare Google (runner.py)
+    c["launched"] = c["planned"] - c["horizon"]
     n_variants = sum(len(v) for v in cfg.panel_variants.values())
     slots = []
     for slot, dep in cfg.panel_slots.items():
@@ -159,6 +166,7 @@ def _summary(root: Path) -> dict:
         "sweep": {
             "dates": len({sp.departure for sp in sweep}),
             "origins": list(cfg.sweep_origins),
+            "step_days": cfg.sweep_step,
         },
     }
 
