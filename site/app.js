@@ -64,7 +64,11 @@ calendario(D){
 },
 travelpayouts(D){
   const t=D.travelpayouts;
-  if(!t.some(s=>s.points.length)){$('app').insertAdjacentHTML('beforeend','<div class="card empty">Nessun dato Travelpayouts ancora raccolto.</div>');return}
+  const ctl=D.travelpayouts_control||[];
+  const control=()=>$('app').insertAdjacentHTML('beforeend',`<h2>Rotte di controllo</h2>
+    <p class="lead">Servono solo a verificare che la raccolta riceva prezzi veri (mesi vicini, codici città): non entrano nei grafici sopra né negli alert. Se la data di ritorno manca il prezzo può essere di sola andata.</p>
+    <div class="card">${ctl.length?`<div class="wrap"><table><tr><th>Rotta</th><th>Partenza</th><th>Ritorno</th><th class="n">Prezzo</th><th>Compagnia</th><th class="n">Scali</th><th class="n">Rilevato</th></tr>${ctl.map(c=>`<tr><td>${c.origin} → ${c.destination}</td><td>${c.departure}</td><td>${c.return||'–'}</td><td class="n">${eur(c.price)}</td><td>${c.airline||'–'}</td><td class="n">${c.transfers===''?'–':c.transfers}</td><td class="n">${c.collected}</td></tr>`).join('')}</table></div>`:'<div class="empty">Nessun prezzo per le rotte di controllo ancora raccolto.</div>'}</div>`);
+  if(!t.some(s=>s.points.length)){$('app').insertAdjacentHTML('beforeend','<div class="card empty">Nessun dato Travelpayouts per le rotte MXP/GOA → ICN: la cache di Aviasales ha pochi prezzi per date così lontane. La raccolta continua ogni giorno.</div>');control();return}
   const os=[...new Set(t.map(s=>s.origin))];
   $('app').insertAdjacentHTML('beforeend',`<div class="card"><div class="row"><label>Origine <select id="orig">${opts(os.map(o=>[o,o]))}</select></label></div>
     <div class="chart"><canvas id="tp"></canvas></div></div><div class="card"><b>Prezzo più recente</b><div class="wrap"><table id="tb"></table></div></div>`);
@@ -76,6 +80,7 @@ travelpayouts(D){
     $('tb').innerHTML='<tr><th>Partenza</th><th>Ritorno</th><th class="n">Prezzo</th><th class="n">Rilevato</th></tr>'+
       ser.map(s=>{const p=s.points.at(-1);return `<tr><td>${s.departure}</td><td>${s.return}</td><td class="n">${eur(p.price)}</td><td class="n">${p.collected}</td></tr>`}).join('')};
   $('orig').onchange=go;go();
+  control();
 },
 stato(D){
   const S=D.status,tbl=(rows,head,fn)=>rows.length?`<div class="wrap"><table><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map(fn).join('')}</table></div>`:'<div class="empty">Niente da mostrare.</div>';

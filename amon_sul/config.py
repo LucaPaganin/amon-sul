@@ -50,6 +50,10 @@ def _tp_routes(raw: dict, default_months: list[str]) -> list[TpRoute]:
         for code in (route.origin, route.destination):
             if not re.fullmatch(r"[A-Z]{3}", code):
                 raise ConfigError(f"travelpayouts: codice IATA non valido: {code!r}")
+        if len(set(months)) != len(months):
+            raise ConfigError(
+                f"travelpayouts: mesi duplicati nella rotta {route.origin}-{route.destination}"
+            )
         for m in months:
             if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", str(m)):
                 raise ConfigError(f"travelpayouts: mese non valido (YYYY-MM): {m!r}")
