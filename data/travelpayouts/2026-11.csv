@@ -1,0 +1,10 @@
+fetched_at_utc,origin,destination,departure_date,return_date,price_eur,airline,transfers,found_at,endpoint,status,error,schema_version
+2026-11-29T14:01:04Z,MXP,ICN,2027-09,,,,,,prices_for_dates,empty,,1
+2026-11-29T14:01:04Z,MXP,ICN,2027-10,,,,,,prices_for_dates,empty,,1
+2026-11-29T14:01:04Z,MXP,ICN,2027-11,,,,,,prices_for_dates,empty,,1
+2026-11-29T14:01:04Z,GOA,ICN,2027-09,,,,,,prices_for_dates,empty,,1
+2026-11-29T14:01:04Z,GOA,ICN,2027-10,,,,,,prices_for_dates,empty,,1
+2026-11-29T14:01:04Z,GOA,ICN,2027-11,,,,,,prices_for_dates,empty,,1
+2026-11-29T14:01:04Z,MIL,SEL,2027-09,,,,,,prices_for_dates,empty,,1
+2026-11-29T14:01:04Z,MIL,SEL,2027-10,,,,,,prices_for_dates,empty,,1
+2026-11-29T14:01:04Z,MIL,SEL,2027-11,,,,,,prices_for_dates,empty,,1
