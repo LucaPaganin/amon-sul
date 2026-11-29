@@ -12,6 +12,7 @@ import shutil
 from collections import defaultdict
 from pathlib import Path
 
+from amon_sul.config import load_config
 from amon_sul.store import iso, utc_now
 
 CABIN_LABEL = {"economy": "eco", "premium_economy": "PE"}
@@ -158,9 +159,10 @@ def build_data(root: Path) -> dict:
             "collected": cols,
             "cells": [[cells.get((d, c)) for c in cols] for d in deps],
         }
+    dest = load_config().destination  # le rotte extra (sentinella) non vanno in dashboard
     tp: dict[tuple, dict] = {}
     for r in _all(root, "travelpayouts"):
-        if r["status"] != "ok" or not r["price_eur"]:
+        if r["status"] != "ok" or not r["price_eur"] or r["destination"] != dest:
             continue
         key = (r["origin"], r["departure_date"], r["return_date"])
         day = r["fetched_at_utc"][:10]

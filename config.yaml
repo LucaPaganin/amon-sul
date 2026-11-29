@@ -38,6 +38,10 @@ sweep:
 travelpayouts:
   origins: [MXP, GOA]
   months: ["2027-09", "2027-10", "2027-11"]
+  # Rotte extra (sentinella): usano codici città, che nella cache Aviasales hanno più
+  # risultati degli aeroporti. Stesse regole, serie a parte: mai nella dashboard ICN né negli alert.
+  extra_routes:
+    - {origin: MIL, destination: SEL}
 
 alerts:
   cooldown_hours: 24
