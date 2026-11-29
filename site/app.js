@@ -81,9 +81,9 @@ stato(D){
   const S=D.status,tbl=(rows,head,fn)=>rows.length?`<div class="wrap"><table><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map(fn).join('')}</table></div>`:'<div class="empty">Niente da mostrare.</div>';
   const kind={panel:'Pannello',sweep:'Sweep'};
   $('app').insertAdjacentHTML('beforeend',
-   `<div class="card"><b>Raccolta Google Flights</b><p class="note">Ricerche riuscite o fallite per giorno.</p>${tbl(S.google_days,['Giorno','Tipo','Ok','Errori'],d=>`<tr><td>${d.date}</td><td>${kind[d.kind]||d.kind}</td><td>${d.ok}</td><td>${d.error?`<span class="up">${d.error}</span>`:0}</td></tr>`)}</div>
-    <div class="card"><b>Raccolta Travelpayouts</b>${tbl(S.travelpayouts_days,['Giorno','Ok','Errori'],d=>`<tr><td>${d.date}</td><td>${d.ok}</td><td>${d.error}</td></tr>`)}</div>
-    <div class="card"><b>Ultimi errori</b><p class="note"><code>beyond_horizon</code> = data oltre il limite di vendita di Google (circa 330 giorni): è normale e si risolve da solo avvicinandosi alla partenza.</p>${tbl(S.errors,['Quando','Tipo','Origine','Partenza','Errore'],e=>`<tr><td>${e.at}</td><td>${kind[e.kind]||e.kind}</td><td>${e.origin}</td><td>${e.departure}</td><td>${e.error}</td></tr>`)}</div>
+   `<div class="card"><b>Raccolta Google Flights</b><p class="note">Ricerche per giorno. «Oltre orizzonte» = data oltre il limite di vendita di Google (circa 330 giorni): è normale e si risolve da solo. Solo gli errori sono un problema.</p>${tbl(S.google_days,['Giorno','Tipo','Ok','Nessun volo','Oltre orizzonte','Errori'],d=>`<tr><td>${d.date}</td><td>${kind[d.kind]||d.kind}</td><td>${d.ok}</td><td>${d.empty}</td><td>${d.horizon}</td><td>${d.error?`<span class="up">${d.error}</span>`:0}</td></tr>`)}</div>
+    <div class="card"><b>Raccolta Travelpayouts</b>${tbl(S.travelpayouts_days,['Giorno','Ok','Nessuna offerta','Errori'],d=>`<tr><td>${d.date}</td><td>${d.ok}</td><td>${d.empty}</td><td>${d.error}</td></tr>`)}</div>
+    <div class="card"><b>Ultimi errori</b><p class="note">Solo errori veri, esclusi i casi «oltre orizzonte».</p>${tbl(S.errors,['Quando','Tipo','Origine','Partenza','Errore'],e=>`<tr><td>${e.at}</td><td>${kind[e.kind]||e.kind}</td><td>${e.origin}</td><td>${e.departure}</td><td>${e.error}</td></tr>`)}</div>
     <div class="card"><b>Alert inviati</b><p class="note">Nuovo minimo di prezzo o raccolta problematica, via Telegram.</p>${tbl(S.alerts,['Quando','Tipo','Chiave','Prezzo'],a=>`<tr><td>${a.sent_at_utc}</td><td>${a.type}</td><td>${a.key}</td><td>${a.price_eur?eur(+a.price_eur):''}</td></tr>`)}</div>`);
 }};
 

@@ -38,8 +38,10 @@ def _best_per_pax(root: Path) -> dict[str, float]:
 def _overview(panel: list[dict]) -> list[dict]:
     """Per (origine, cabina): serie con il prezzo attuale più basso (a persona)."""
     best: dict[tuple, dict] = {}
+    # solo serie aggiornate all'ultima raccolta: una serie ferma non è "il prezzo di oggi"
+    latest = max((s["points"][-1]["collected"] for s in panel if s["points"]), default="")
     for s in panel:
-        if not s["points"]:
+        if not s["points"] or s["points"][-1]["collected"] != latest:
             continue
         last, first = s["points"][-1], s["points"][0]
         cur = {
@@ -66,9 +68,16 @@ def _status(root: Path) -> dict:
     errors: list[dict] = []
     for s in _all(root, "apify/searches"):
         day = s["fetched_at_utc"][:10]
-        d = days.setdefault((day, s["kind"]), {"date": day, "kind": s["kind"], "ok": 0, "error": 0})
+        d = days.setdefault(
+            (day, s["kind"]),
+            {"date": day, "kind": s["kind"], "ok": 0, "empty": 0, "horizon": 0, "error": 0},
+        )
         if s["status"] == "ok":
             d["ok"] += 1
+        elif s["status"] == "empty":
+            d["empty"] += 1
+        elif s["error"] == "beyond_horizon":  # atteso: data oltre il limite di vendita di Google
+            d["horizon"] += 1
         else:
             d["error"] += 1
             errors.append(
@@ -82,10 +91,9 @@ def _status(root: Path) -> dict:
             )
     tp_days: dict[str, dict] = {}
     for r in _all(root, "travelpayouts"):
-        d = tp_days.setdefault(
-            r["fetched_at_utc"][:10], {"date": r["fetched_at_utc"][:10], "ok": 0, "error": 0}
-        )
-        d["ok" if r["status"] == "ok" else "error"] += 1
+        day = r["fetched_at_utc"][:10]
+        d = tp_days.setdefault(day, {"date": day, "ok": 0, "empty": 0, "error": 0})
+        d[r["status"] if r["status"] in ("ok", "empty") else "error"] += 1
     alerts = []
     log = root / "data" / "alerts" / "log.csv"
     if log.exists():

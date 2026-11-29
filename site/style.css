@@ -6,8 +6,8 @@ header{background:var(--card);border-bottom:1px solid var(--line)}
 .bar{max-width:960px;margin:0 auto;padding:14px 16px 0}
 .brand{font-weight:700;font-size:1.15rem}
 .brand small{font-weight:400;color:var(--mut);font-size:.85rem;margin-left:8px}
-nav{display:flex;gap:4px;overflow-x:auto;margin-top:10px}
-nav a{padding:8px 14px;color:var(--mut);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+nav{display:flex;flex-wrap:wrap;gap:0 4px;margin-top:10px}
+nav a{padding:8px 10px;color:var(--mut);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
 nav a[aria-current=page]{color:var(--fg);border-bottom-color:var(--c1);font-weight:600}
 main{max-width:960px;margin:0 auto;padding:20px 16px 60px}
 h1{font-size:1.4rem;margin:0 0 4px}
