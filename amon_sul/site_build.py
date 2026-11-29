@@ -91,7 +91,10 @@ def _status(root: Path) -> dict:
                 }
             )
     tp_days: dict[str, dict] = {}
+    dest = load_config().destination
     for r in _all(root, "travelpayouts"):
+        if r["destination"] != dest:  # rotta sentinella: non entra nei conteggi
+            continue
         day = r["fetched_at_utc"][:10]
         d = tp_days.setdefault(day, {"date": day, "ok": 0, "empty": 0, "error": 0})
         d[r["status"] if r["status"] in ("ok", "empty") else "error"] += 1
