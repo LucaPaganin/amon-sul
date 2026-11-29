@@ -4,7 +4,7 @@ import json
 from datetime import timedelta
 
 from amon_sul.runner import run_searches
-from amon_sul.store import Store, search_id
+from amon_sul.store import Store, redact, search_id
 from tests.conftest import NOW, TODAY, FakeSource
 
 
@@ -70,3 +70,12 @@ def test_travelpayouts_idempotent(tmp_path):
     out = rows(tmp_path, "travelpayouts")
     assert out[0]["departure_date"] == "2027-09-03" and out[0]["return_date"] == "2027-09-17"
     assert out[0]["price_eur"] == "742" and out[0]["status"] == "ok"
+
+
+def test_redact_masks_booking_tokens_recursively():
+    items = [{"recordType": "itinerary", "bookingToken": "CjRI", "legs": [{"bookingToken": "x"}]}]
+    out = redact(items)
+    assert out[0]["bookingToken"] == "REDACTED"
+    assert out[0]["legs"][0]["bookingToken"] == "REDACTED"
+    assert out[0]["recordType"] == "itinerary"
+    assert items[0]["bookingToken"] == "CjRI"  # l'input non viene modificato

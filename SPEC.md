@@ -126,7 +126,7 @@ data/
   apify/price_history/YYYY-MM.csv   # punti priceHistory di Google per ricerca
   travelpayouts/YYYY-MM.csv
 manual/seat_prices.csv              # unico file dati editato a mano
-raw/apify/YYYY-MM-DD/<search_id>.json.gz   # solo pannello
+raw/apify/YYYY-MM-DD/<search_id>.json.gz   # solo pannello; bookingToken mascherato (REDACTED)
 reports/YYYY-Www.md                 # report settimanali AI (+ PNG)
 site/                               # dashboard statica (GitHub Pages)
 ```

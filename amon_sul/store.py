@@ -16,6 +16,10 @@ from amon_sul.sources.apify import ParsedSearch
 
 SOURCE = "apify_google_flights"
 BEYOND_HORIZON = "beyond_horizon"
+# Campi del raw Apify che sembrano segreti agli scanner (es. GitGuardian) ma non servono
+# all'analisi: token di sessione Google Flights opachi. Vengono mascherati prima del salvataggio.
+REDACTED_KEYS = frozenset({"bookingToken"})
+REDACTED = "REDACTED"
 
 SEARCH_COLS = [
     "search_id",
@@ -75,6 +79,15 @@ TP_COLS = [
     "error",
     "schema_version",
 ]
+
+
+def redact(obj):
+    """Copia di `obj` con i valori delle chiavi in REDACTED_KEYS sostituiti da REDACTED."""
+    if isinstance(obj, dict):
+        return {k: (REDACTED if k in REDACTED_KEYS else redact(v)) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [redact(v) for v in obj]
+    return obj
 
 
 def utc_now() -> datetime:
@@ -207,7 +220,7 @@ class Store:
             if not p.exists():
                 p.parent.mkdir(parents=True, exist_ok=True)
                 with gzip.open(p, "wt", encoding="utf-8") as f:
-                    json.dump(raw_items, f, ensure_ascii=False)
+                    json.dump(redact(raw_items), f, ensure_ascii=False)
         return True
 
     def write_travelpayouts(self, rows: list[dict], fetched_at: datetime) -> int:
