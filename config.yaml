@@ -1,0 +1,10 @@
+# Unica fonte di verità per rotte, date e varianti (SPEC §4).
+currency: EUR
+market: it
+
+travelpayouts:
+  origins: [MXP, GOA]
+  destination: ICN
+  months: ["2027-09", "2027-10", "2027-11"]
+  # Il Data API restituisce prezzi in cache: nessun filtro sulla durata, si filtra in analisi.
+  limit: 1000

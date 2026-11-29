@@ -1,0 +1,16 @@
+{
+  "success": true,
+  "currency": "eur",
+  "data": [
+    {"origin": "MXP", "destination": "ICN", "origin_airport": "MXP", "destination_airport": "ICN",
+     "price": 812, "airline": "KE", "flight_number": 928, "departure_at": "2027-09-03T11:05:00+02:00",
+     "return_at": "2027-09-18T13:20:00+09:00", "transfers": 0, "return_transfers": 0,
+     "duration": 700, "duration_to": 700, "duration_back": 690,
+     "link": "/search/MXP0309ICN18091"},
+    {"origin": "MXP", "destination": "ICN", "origin_airport": "MXP", "destination_airport": "ICN",
+     "price": 640, "airline": "TK", "flight_number": 1872, "departure_at": "2027-09-10T06:40:00+02:00",
+     "return_at": "2027-09-25T00:30:00+09:00", "transfers": 1, "return_transfers": 1,
+     "duration": 960, "duration_to": 960, "duration_back": 990,
+     "link": "/search/MXP1009ICN25091"}
+  ]
+}

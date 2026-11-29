@@ -124,8 +124,10 @@ duration_min, legroom, is_best, passes_filters`
 
 **price_history:** `search_id, date, price_eur`
 
-**travelpayouts:** `fetched_at_utc, origin, destination, departure_date, return_date, price_eur,
-airline, transfers, found_at, endpoint`
+**travelpayouts:** `fetched_at_utc, query_month, origin, destination, departure_date, return_date,
+price_eur, airline, transfers, found_at, endpoint, status{ok,empty,error}, error, schema_version`
+(v1; `found_at` vuoto se l'endpoint v3 non lo restituisce; 1 riga per offerta, 1 riga sola per
+query `empty`/`error`; idempotenza per (giorno UTC, origine, destinazione, `query_month`))
 
 Regole:
 - `search_id` = hash deterministico di (data UTC di raccolta, parametri di ricerca) →
