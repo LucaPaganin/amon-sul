@@ -6,7 +6,7 @@ from pathlib import Path
 
 from amon_sul import alerts
 from amon_sul.config import load_config
-from amon_sul.sources.travelpayouts import TravelpayoutsSource, error_row
+from amon_sul.sources.travelpayouts import TravelpayoutsSource, empty_row, error_row
 from amon_sul.store import Store, utc_now
 
 log = logging.getLogger("amon_sul")
@@ -19,14 +19,13 @@ def main(root: Path | None = None, source: TravelpayoutsSource | None = None) ->
     rows: list[dict] = []
     try:
         source = source or TravelpayoutsSource()
-        for origin in cfg.tp_origins:
+        for origin, destination in cfg.tp_routes:
             for month in cfg.tp_months:
-                rows += source.month(origin, cfg.destination, month, cfg.stay_days)
+                found = source.month(origin, destination, month, cfg.stay_days)
+                rows += found or [empty_row(origin, destination, month)]
     except RuntimeError as e:
         log.error("%s", e)
-        rows = [
-            error_row(o, cfg.destination, m, str(e)) for o in cfg.tp_origins for m in cfg.tp_months
-        ]
+        rows = [error_row(o, d, m, str(e)) for o, d in cfg.tp_routes for m in cfg.tp_months]
     errors = sum(r["status"] == "error" for r in rows)
     written = store.write_travelpayouts(rows, now)
     log.info("travelpayouts: %d righe nuove, %d errori", written, errors)

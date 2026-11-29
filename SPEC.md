@@ -87,7 +87,11 @@ Partenze **ogni 3 giorni** sull'intera finestra × {MXP, GOA} × eco·2pax ≈ 5
 
 ### 4.3 Sweep Travelpayouts (giornaliero, gratis)
 
-Calendario prezzi per mese (set, ott, nov 2027) × {MXP, GOA} → ICN.
+Calendario prezzi per mese (set, ott, nov 2027) × {MXP, GOA} → ICN, più la rotta sentinella
+MIL → SEL (codici città, `travelpayouts.extra_routes` in `config.yaml`) per verificare che la
+pipeline riceva dati anche quando la cache degli aeroporti è vuota. La cache Aviasales ha poche
+ricerche per date lontane: una query senza offerte scrive una riga `status=empty`. Le rotte extra
+non compaiono in dashboard né negli alert.
 
 ### 4.4 Budget
 
@@ -159,8 +163,12 @@ Regole:
   (osservato in M0): `price_history` si popola solo dalle ricerche MXP eco·1pax.
 - Travelpayouts ha in più le colonne `status, error, schema_version` (un fallimento è un dato,
   come per Apify). Schema ancora 1: nessun dato era stato raccolto prima di questa modifica.
-- Il formato di risposta Travelpayouts in `tests/fixtures/` è costruito dalla documentazione,
-  **non** catturato dal vivo (nessun token in sviluppo): da sostituire con una cattura reale.
+- Travelpayouts: `origin`/`destination` sono sempre i codici della **query** (la risposta può
+  restituire codici città, es. MIL/SEL, con l'aeroporto in `origin_airport`). Le righe `empty`/`error`
+  mettono il mese della query (`YYYY-MM`) in `departure_date`; nelle righe `ok` è una data.
+- Fixture Travelpayouts: `tests/fixtures/travelpayouts_MIL_SEL_2027-03.json` e
+  `travelpayouts_MXP_ICN_2027-09_empty.json` sono catture reali (2026-11-29);
+  `travelpayouts_prices_for_dates.json` è costruita dalla documentazione.
 - Itinerari GOA con layover < 180 min si salvano comunque con `passes_filters=false`.
 
 ## 6. Alert (Telegram)
