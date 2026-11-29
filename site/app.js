@@ -17,7 +17,7 @@ function nav(){const cur=location.pathname.split('/').pop()||'index.html';
 const opts=(a,sel)=>a.map(([v,t])=>`<option value="${v}"${v===sel?' selected':''}>${t}</option>`).join('');
 
 const EXPLAIN={
-overview:['Le card mostrano la variazione rispetto alla prima rilevazione e il minimo storico, cioè il prezzo più basso visto finora.','Sotto trovi quante ricerche sono state fatte e quali combinazioni di date (P1, P2, P3) sono già attive.'],
+overview:['Le card mostrano anche gli scali (dove, quanto dura l\'attesa) e la durata del viaggio di andata, la variazione rispetto alla prima rilevazione e il minimo storico, cioè il prezzo più basso visto finora.','Sotto trovi quante ricerche sono state fatte e quali combinazioni di date (P1, P2, P3) sono già attive.'],
 google:['Ogni linea è una variante del pannello (origine, classe, numero di passeggeri) per una combinazione di date.','Asse orizzontale: il giorno in cui è stato raccolto il prezzo (oppure i giorni mancanti alla partenza). Con un solo giorno di raccolta vedi solo dei punti.','Una combinazione compare solo quando Google vende già la data di ritorno (circa 330 giorni prima).'],
 calendario:['Ogni riga è una data di partenza (una ogni {step} giorni), ogni colonna un giorno di raccolta. Il numero è il miglior prezzo a persona in economy.','Colore più scuro = più caro. Le celle vuote sono date non ancora in vendita su Google.'],
 travelpayouts:['Prezzi in cache di Aviasales: sono un secondo parere gratuito e NON si confrontano con quelli di Google Flights, per questo le linee sono tratteggiate e separate.'],
@@ -25,6 +25,10 @@ stato:['Se la raccolta funziona: ricerche riuscite, senza risultati, oltre orizz
 function explain(page,D){const e=EXPLAIN[page];if(!e)return;
   $('app').insertAdjacentHTML('beforeend',`<div class="card explain"><b>Cosa vedi qui</b><ul>${e.map(t=>`<li>${t.replace('{step}',D.summary.sweep.step_days)}</li>`).join('')}</ul></div>`)}
 const pl=(n,one,many)=>`${n} ${n===1?one:many}`;
+const hm=m=>m==null?'–':m<60?`${m} min`:`${Math.floor(m/60)} h${m%60?' '+String(m%60).padStart(2,'0')+' min':''}`;
+function stopsText(i){if(!i)return'';
+  const t=i.stops===0?'<b>Volo diretto</b>':i.layovers_min.map((m,k)=>`scalo a <b>${i.layover_airports[k]||'?'}</b> di ${hm(m)}`).join(', ');
+  return `<br>Andata: ${t}${i.duration_min?` · durata totale ${hm(i.duration_min)}`:''}`}
 const fmtDate=d=>d.split('-').reverse().join('/');
 
 const VIEWS={
@@ -36,7 +40,7 @@ overview(D){
     const tr=x.n_points<2?'prima rilevazione':`<span class="${d>0?'up':'down'}">${d>0?'+':''}${pct}%</span> dalla prima rilevazione (${eur(x.first)})`;
     return `<div class="card"><div class="mut">${x.origin} → Seoul · ${CABIN[x.cabin]||x.cabin}</div>
       <div class="big">${eur(x.current)}</div><div class="mut">a persona, andata e ritorno</div>
-      <p>Partenza ${fmtDate(x.departure)}, ritorno ${fmtDate(x.return)}<br>${tr}<br>Minimo storico: <b>${eur(x.min)}</b></p></div>`}).join('')+'</div>');
+      <p>Partenza ${fmtDate(x.departure)}, ritorno ${fmtDate(x.return)}${stopsText(x.itinerary)}<br>${tr}<br>Minimo storico: <b>${eur(x.min)}</b></p></div>`}).join('')+'</div>');
   const S=D.summary,c=S.searches;
   $('app').insertAdjacentHTML('beforeend',`<div class="card"><b>Ricerche fatte</b>
     <p class="note">In ${pl(S.collection_days,'giorno','giorni')} di raccolta: <b>${c.planned}</b> ricerche pianificate.

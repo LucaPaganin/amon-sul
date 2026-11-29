@@ -21,6 +21,9 @@ def test_build_data_and_site(cfg, tmp_path):
     assert d["travelpayouts"][0]["points"][0]["price"] == 742
     ov = next(o for o in d["overview"] if o["origin"] == "MXP")
     assert ov["current"] == ov["min"] == 664 and ov["n_points"] == 1
+    it = ov["itinerary"]
+    assert it["stops"] == len(it["layovers_min"]) == len(it["layover_airports"]) >= 0
+    assert it["duration_min"] > 0
     assert d["status"]["google_days"][0]["ok"] > 0 and d["status"]["alerts"] == []
     assert d["status"]["travelpayouts_days"][0]["ok"] > 0
     (tmp_path / "site").mkdir()
@@ -64,6 +67,7 @@ def test_overview_ignores_stale_series():
         return {
             "origin": origin,
             "cabin": "economy",
+            "adults": 2,
             "slot": "P1",
             "departure": "x",
             "return": "y",
