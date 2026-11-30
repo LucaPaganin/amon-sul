@@ -10,8 +10,10 @@ import csv
 import json
 import shutil
 from collections import defaultdict
+from datetime import timedelta
 from pathlib import Path
 
+from amon_sul.config import DEFAULT_CONFIG, load_config
 from amon_sul.store import iso, utc_now
 
 CABIN_LABEL = {"economy": "eco", "premium_economy": "PE"}
@@ -92,8 +94,20 @@ def build_data(root: Path) -> dict:
         day = r["fetched_at_utc"][:10]
         pts = tp.setdefault(key, {})
         pts[day] = min(float(r["price_eur"]), pts.get(day, float("inf")))
+    cfg = load_config(root / "config.yaml" if (root / "config.yaml").exists() else DEFAULT_CONFIG)
+    slots = [
+        {
+            "slot": k,
+            "departure": d.isoformat(),
+            "return": (d + timedelta(days=cfg.stay_days)).isoformat(),
+            "available_from": (d + timedelta(days=cfg.stay_days - cfg.horizon_days)).isoformat(),
+        }
+        for k, d in cfg.panel_slots.items()
+    ]
     return {
         "generated_at": iso(utc_now()),
+        "slots": slots,
+        "origins": cfg.sweep_origins,
         "n_searches_ok": len(searches),
         "panel": panel,
         "sweep": sweep,

@@ -29,84 +29,67 @@ table.heat{border-collapse:collapse;font-size:.72rem;width:100%}
 <div class="sub">Prezzi voli andata e ritorno Italia → Seoul (ICN), viaggio set–nov 2027 · prezzi EUR a persona ·
 fonte primaria Google Flights (Apify) · <span id="gen"></span></div>
 
-<section>
-  <h2>Pannello: prezzo vs tempo</h2>
-  <div class="note">Miglior itinerario (filtri applicati; GOA con layover ≥ 180 min) per ogni data di partenza e variante.
-  Alcune curve partono più tardi: Google vende solo fino a 330 giorni prima.</div>
-  <div class="row">
-    <label>Partenza <select id="slot"></select></label>
-    <span>Asse X:
-      <button id="xc" class="on">data di raccolta</button>
-      <button id="xd">giorni alla partenza</button></span>
-  </div>
-  <div class="chart"><canvas id="panel"></canvas></div>
-  <div class="note" id="panelnote"></div>
-</section>
+<div id="panels"></div>
 
-<section>
-  <h2>Sweep: data di partenza × data di raccolta</h2>
-  <div class="note">Miglior prezzo a persona (economy, 2 passeggeri). Più scuro = più caro.</div>
-  <div class="row"><label>Origine <select id="horig"></select></label></div>
-  <div class="wrap" id="heat"></div>
-</section>
+<h2 style="margin-top:28px">Sweep: partenza × data di raccolta</h2>
+<div class="note">Miglior prezzo a persona (economy, 2 passeggeri). Più scuro = più caro.</div>
+<div id="heats"></div>
 
-<section>
+<section id="tpsec" hidden>
   <h2>Travelpayouts (serie separata, tratteggiata)</h2>
   <div class="note">Prezzi in cache Aviasales: non si mescolano con Google Flights.</div>
-  <div class="chart" id="tpbox"><canvas id="tp"></canvas></div>
-  <div class="empty" id="tpempty" hidden>Nessun dato Travelpayouts ancora raccolto.</div>
+  <div class="chart"><canvas id="tp"></canvas></div>
 </section>
 <p class="note">Dati grezzi: <a href="data/">cartella data/</a> · codice e specifica nel repository.</p>
 </main>
 <script>
 const COL=['--c1','--c2','--c3','--c4','--c5'];
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-let D,xmode='collected',charts={};
+let D;
 const fmt=v=>v==null?'–':Math.round(v)+' €';
-function draw(id,cfg){charts[id]&&charts[id].destroy();charts[id]=new Chart(document.getElementById(id),cfg)}
-function opts(xTitle){return{responsive:true,maintainAspectRatio:false,interaction:{mode:'nearest',intersect:false},
+function opts(){return{responsive:true,maintainAspectRatio:false,interaction:{mode:'nearest',intersect:false},
  plugins:{legend:{labels:{color:css('--fg')}},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${fmt(c.parsed.y)}`}}},
- scales:{x:{title:{display:true,text:xTitle,color:css('--mut')},ticks:{color:css('--mut')},grid:{color:css('--line')}},
+ scales:{x:{ticks:{color:css('--mut')},grid:{color:css('--line')}},
  y:{title:{display:true,text:'€ a persona',color:css('--mut')},ticks:{color:css('--mut')},grid:{color:css('--line')}}}}}
-function panel(){
-  const slot=document.getElementById('slot').value;
-  const ser=D.panel.filter(s=>s.slot===slot);
-  const rev=xmode==='dtd';
-  const labels=[...new Set(ser.flatMap(s=>s.points.map(p=>rev?p.dtd:p.collected)))].sort((a,b)=>rev?b-a:(a<b?-1:1));
-  const ds=ser.map((s,i)=>({label:s.label,borderColor:css(COL[i%5]),backgroundColor:css(COL[i%5]),tension:0,spanGaps:true,pointRadius:3,
-    data:labels.map(l=>{const p=s.points.find(p=>(rev?p.dtd:p.collected)===l);return p?p.price:null})}));
-  const tp=D.travelpayouts.filter(t=>ser[0]&&t.departure===ser[0].departure&&t.return===ser[0].return);
-  tp.forEach(t=>ds.push({label:`Travelpayouts ${t.origin} (cache)`,borderDash:[6,4],borderColor:css('--mut'),pointRadius:2,spanGaps:true,
-    data:labels.map(l=>{const p=t.points.find(p=>p.collected===l);return p?p.price:null})}));
-  const e=ser[0];
-  document.getElementById('panelnote').textContent=e?`Partenza ${e.departure}, ritorno ${e.return}. `+(ser.length?`${ser[0].points.length} osservazioni per la prima serie.`:''):'';
-  draw('panel',{type:'line',data:{labels,datasets:ds},options:opts(rev?'giorni alla partenza (decrescente)':'data di raccolta')});
+function line(canvas,labels,ds){new Chart(canvas,{type:'line',data:{labels,datasets:ds},options:opts()})}
+function val(s,l){const p=s.points.find(p=>p.collected===l);return p?p.price:null}
+function panels(){
+  const box=document.getElementById('panels');
+  D.slots.forEach(sl=>{
+    const ser=D.panel.filter(s=>s.slot===sl.slot);
+    const sec=document.createElement('section');
+    sec.innerHTML=`<h2>Partenza ${sl.departure} · ritorno ${sl.return}</h2>`;
+    if(!ser.length){sec.innerHTML+=`<div class="empty">Raccolta attiva dal ${sl.available_from} (Google vende solo fino a 330 giorni prima).</div>`;box.append(sec);return}
+    const labels=[...new Set(ser.flatMap(s=>s.points.map(p=>p.collected)))].sort();
+    sec.innerHTML+='<div class="chart"><canvas></canvas></div>';box.append(sec);
+    const ds=ser.map((s,i)=>({label:s.label,borderColor:css(COL[i%5]),backgroundColor:css(COL[i%5]),tension:0,spanGaps:true,pointRadius:4,
+      data:labels.map(l=>val(s,l))}));
+    D.travelpayouts.filter(t=>t.departure===sl.departure&&t.return===sl.return).forEach(t=>ds.push({label:`Travelpayouts ${t.origin} (cache)`,
+      borderDash:[6,4],borderColor:css('--mut'),pointRadius:2,spanGaps:true,data:labels.map(l=>val(t,l))}));
+    line(sec.querySelector('canvas'),labels,ds);
+  });
 }
-function heat(){
-  const o=document.getElementById('horig').value,h=D.sweep[o];const el=document.getElementById('heat');
-  if(!h){el.innerHTML='<div class="empty">Nessun dato sweep per questa origine.</div>';return}
-  const all=h.cells.flat().filter(v=>v!=null),mn=Math.min(...all),mx=Math.max(...all);
-  const col=v=>{if(v==null)return'';const t=(v-mn)/Math.max(1,mx-mn);return `background:color-mix(in srgb,${css('--c1')} ${Math.round(8+t*70)}%,transparent)`};
-  let t='<table class="heat"><tr><th>partenza ↓ / raccolta →</th>'+h.collected.map(c=>`<th>${c.slice(5)}</th>`).join('')+'</tr>';
-  h.departures.forEach((d,i)=>{t+=`<tr><th>${d}</th>`+h.cells[i].map(v=>`<td style="${col(v)}">${v==null?'':Math.round(v)}</td>`).join('')+'</tr>'});
-  el.innerHTML=t+'</table>';
+function heats(){
+  const box=document.getElementById('heats');
+  D.origins.forEach(o=>{
+    const h=D.sweep[o],sec=document.createElement('section');sec.innerHTML=`<h2>${o} → ICN</h2>`;box.append(sec);
+    if(!h){sec.innerHTML+='<div class="empty">Nessun dato ancora.</div>';return}
+    const all=h.cells.flat().filter(v=>v!=null),mn=Math.min(...all),mx=Math.max(...all);
+    const col=v=>v==null?'':`background:color-mix(in srgb,${css('--c1')} ${Math.round(8+(v-mn)/Math.max(1,mx-mn)*70)}%,transparent)`;
+    let t='<div class="wrap"><table class="heat"><tr><th>partenza ↓ / raccolta →</th>'+h.collected.map(c=>`<th>${c.slice(5)}</th>`).join('')+'</tr>';
+    h.departures.forEach((d,i)=>{t+=`<tr><th>${d}</th>`+h.cells[i].map(v=>`<td style="${col(v)}">${v==null?'':Math.round(v)}</td>`).join('')+'</tr>'});
+    sec.innerHTML+=t+'</table></div>';
+  });
 }
 function tp(){
   const lab=[...new Set(D.travelpayouts.flatMap(t=>t.points.map(p=>p.collected)))].sort();
-  const none=!lab.length;document.getElementById('tpbox').hidden=none;document.getElementById('tpempty').hidden=!none;
-  if(none){charts.tp&&charts.tp.destroy();return}
-  const ds=D.travelpayouts.slice(0,8).map((t,i)=>({label:`${t.origin} ${t.departure}→${t.return}`,borderDash:[6,4],borderColor:css(COL[i%5]),pointRadius:2,spanGaps:true,
-    data:lab.map(l=>{const p=t.points.find(p=>p.collected===l);return p?p.price:null})}));
-  draw('tp',{type:'line',data:{labels:lab,datasets:ds},options:opts('data di raccolta')});
+  if(!lab.length)return;document.getElementById('tpsec').hidden=false;
+  line(document.getElementById('tp'),lab,D.travelpayouts.slice(0,8).map((t,i)=>({label:`${t.origin} ${t.departure}→${t.return}`,borderDash:[6,4],
+    borderColor:css(COL[i%5]),pointRadius:2,spanGaps:true,data:lab.map(l=>val(t,l))})));
 }
 fetch('data.json').then(r=>r.json()).then(d=>{D=d;
   document.getElementById('gen').textContent=`aggiornato ${d.generated_at} · ${d.n_searches_ok} ricerche`;
-  const slots=[...new Set(d.panel.map(s=>s.slot))];
-  document.getElementById('slot').innerHTML=slots.length?slots.map(s=>{const e=d.panel.find(p=>p.slot===s);return `<option value="${s}">${s} · ${e.departure}</option>`}).join(''):'<option>–</option>';
-  const os=Object.keys(d.sweep);document.getElementById('horig').innerHTML=os.length?os.map(o=>`<option>${o}</option>`).join(''):'<option>–</option>';
-  document.getElementById('slot').onchange=panel;document.getElementById('horig').onchange=heat;
-  for(const [id,m] of [['xc','collected'],['xd','dtd']])document.getElementById(id).onclick=()=>{xmode=m;xc.classList.toggle('on',m==='collected');xd.classList.toggle('on',m==='dtd');panel()};
-  panel();heat();tp();
+  panels();heats();tp();
 }).catch(e=>{document.querySelector('main').insertAdjacentHTML('beforeend',`<p class="empty">Dati non disponibili (${e}).</p>`)});
 </script>
 </body>
