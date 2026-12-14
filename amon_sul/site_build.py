@@ -207,6 +207,9 @@ def _summary(root: Path) -> dict:
     }
 
 
+REFERENCE_ADULTS = 2  # SPEC §4.1: si cerca solo per 2 adulti
+
+
 def build_data(root: Path) -> dict:
     best = _best_per_pax(root)
     searches = [s for s in _all(root, "apify/searches") if s["status"] == "ok"]
@@ -220,6 +223,8 @@ def build_data(root: Path) -> dict:
             continue
         collected = s["fetched_at_utc"][:10]
         if s["kind"] == "panel":
+            if int(s["adults"]) != REFERENCE_ADULTS:
+                continue  # storico a 1 pax conservato nei CSV, non mostrato
             key = (s["slot"], s["origin"], s["cabin"], s["adults"])
             e = series.setdefault(
                 key,
