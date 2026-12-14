@@ -71,6 +71,7 @@ def test_overview_ignores_stale_series():
     def s(origin, day, price):
         return {
             "origin": origin,
+            "destination": "ICN",
             "cabin": "economy",
             "adults": 2,
             "slot": "P1",
@@ -130,3 +131,17 @@ def test_assets_are_cache_busted(tmp_path):
     (tmp_path / "site" / "app.js").write_text("2")
     build(tmp_path, tmp_path / "o3")
     assert (tmp_path / "o3" / "index.html").read_text() != html
+
+
+def test_pvg_series_separate_from_icn(cfg, tmp_path):
+    store = Store(tmp_path)
+    run_searches(cfg.panel_specs(), cfg, store, FakeSource(), now=NOW)
+    d = build_data(tmp_path)
+    labels = {s["label"] for s in d["panel"]}
+    assert {"MXP eco 2pax", "MXP→PVG eco 2pax"} <= labels
+    assert not any("PE" in lbl for lbl in labels)
+    assert {(o["origin"], o["destination"]) for o in d["overview"]} == {
+        ("MXP", "ICN"),
+        ("MXP", "PVG"),
+        ("GOA", "ICN"),
+    }

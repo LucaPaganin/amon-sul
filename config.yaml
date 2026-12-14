@@ -26,11 +26,12 @@ panel:
     P2: "2027-10-15"
     P3: "2027-11-05"
   variants:
-    MXP:
+    MXP:                 # chiave "ORIGINE" = verso `destination`; "ORIGINE-DEST" = altra destinazione
       - {cabin: economy, adults: 2}
       - {cabin: economy, adults: 1}
-      - {cabin: premium_economy, adults: 2}
     GOA:
+      - {cabin: economy, adults: 2}
+    MXP-PVG:             # Shanghai Pudong, stessi periodi e filtri scali di MXP (2026-12-14); solo 2 pax
       - {cabin: economy, adults: 2}
 
 sweep:

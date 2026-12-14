@@ -29,7 +29,7 @@ def test_panel_run_and_idempotency(cfg, tmp_path):
     s2 = run_searches(cfg.panel_specs(), cfg, store, src, now=NOW, run_id="r2")
     assert s2.skipped == 20 and s2.attempted == 0 and len(src.calls) == 12
     assert len(rows(tmp_path, "apify/searches")) == n_search == 20
-    assert len(rows(tmp_path, "apify/itineraries")) == n_itin == 120
+    assert len(rows(tmp_path, "apify/itineraries")) == n_itin == 114
     ids = [r["search_id"] for r in rows(tmp_path, "apify/searches")]
     assert len(set(ids)) == 20
     hist = rows(tmp_path, "apify/price_history")

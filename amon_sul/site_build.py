@@ -81,6 +81,7 @@ def _overview(panel: list[dict], details: dict[tuple, dict] | None = None) -> li
         last, first = s["points"][-1], s["points"][0]
         cur = {
             "origin": s["origin"],
+            "destination": s["destination"],
             "cabin": s["cabin"],
             "slot": s["slot"],
             "departure": s["departure"],
@@ -91,10 +92,10 @@ def _overview(panel: list[dict], details: dict[tuple, dict] | None = None) -> li
             "last_collected": last["collected"],
             "n_points": len(s["points"]),
             "itinerary": (details or {}).get(
-                (s["slot"], s["origin"], s["cabin"], str(s["adults"]))
+                (s["slot"], s["origin"], s["destination"], s["cabin"], str(s["adults"]))
             ),
         }
-        k = (s["origin"], s["cabin"])
+        k = (s["origin"], s["destination"], s["cabin"])
         if k not in best or cur["current"] < best[k]["current"]:
             best[k] = cur
     return [best[k] for k in sorted(best)]
@@ -220,12 +221,13 @@ def build_data(root: Path) -> dict:
             continue
         collected = s["fetched_at_utc"][:10]
         if s["kind"] == "panel":
-            key = (s["slot"], s["origin"], s["cabin"], s["adults"])
+            key = (s["slot"], s["origin"], s["destination"], s["cabin"], s["adults"])
             e = series.setdefault(
                 key,
                 {
                     "slot": s["slot"],
                     "origin": s["origin"],
+                    "destination": s["destination"],
                     "cabin": s["cabin"],
                     "adults": int(s["adults"]),
                     "departure": s["departure_date"],
@@ -246,10 +248,13 @@ def build_data(root: Path) -> dict:
             old = heat[s["origin"]].get(cell)
             heat[s["origin"]][cell] = best[sid] if old is None else min(old, best[sid])
     panel = []
+    dest0 = load_config().destination
     for e in sorted(
-        series.values(), key=lambda x: (x["slot"], x["origin"], x["cabin"], -x["adults"])
+        series.values(),
+        key=lambda x: (x["slot"], x["origin"], x["destination"], x["cabin"], -x["adults"]),
     ):
-        e["label"] = f"{e['origin']} {CABIN_LABEL[e['cabin']]} {e['adults']}pax"
+        route = e["origin"] if e["destination"] == dest0 else f"{e['origin']}→{e['destination']}"
+        e["label"] = f"{route} {CABIN_LABEL[e['cabin']]} {e['adults']}pax"
         e["points"] = sorted(e["points"].values(), key=lambda p: p["collected"])
         panel.append(e)
     sweep = {}

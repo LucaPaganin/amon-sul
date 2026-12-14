@@ -31,16 +31,16 @@ Stato: **v0.2 — M0 completato il 2026-11-28**. Le modifiche a questo file pass
 | Parametro | Valore |
 |---|---|
 | Origini | **MXP** (priorità, diretti) · **GOA** (con scalo); per entrambe layover **≥ 180 min** (esteso a MXP il 2026-11-29) |
-| Destinazione | ICN |
+| Destinazione | ICN · **PVG** (Shanghai Pudong, solo pannello da MXP, aggiunta 2026-12-14) |
 | Finestra viaggio | **set–nov 2027** (partenze 2027-09-01 → ~2027-11-16), più **A0 (metà aprile) e P0 (metà maggio) 2027** come periodi alternativi nel solo pannello |
 | Durata | **15 giorni** = ritorno a partenza + 14 (deciso 2026-11-28) |
 | Passeggeri | **2 adulti** (riferimento) · 1 adulto (solo pannello MXP, per H3) |
-| Classi | **economy** (riferimento) · **premium economy** (pannello MXP) |
+| Classi | **economy**. Premium economy tolta dal monitoraggio il 2026-12-14 (i dati già raccolti restano) |
 | Valuta / mercato | EUR · mercato IT · lingua it |
 | Orizzonte raccolta | da subito (dic 2026) **fino a fine novembre 2027** |
 
 Posti con più legroom: ancillary non visibile alle API → prezzi inseriti a mano in
-`manual/seat_prices.csv`. Metrica derivata: `economy + 2 × posto legroom` vs `premium economy`.
+`manual/seat_prices.csv`. Metrica derivata: `economy + 2 × posto legroom` (il confronto con premium economy non è più alimentato da nuove rilevazioni).
 
 ## 3. Fonti
 
@@ -76,8 +76,9 @@ Varianti:
 
 | Origine | Varianti | Ricerche/giorno |
 |---|---|---|
-| MXP | eco·2pax · eco·1pax · PE·2pax | 5 × 3 = 15 |
-| GOA | eco·2pax (filtro layover ≥ 180 min, come MXP, applicato **da noi**) | 5 × 1 = 5 |
+| MXP→ICN | eco·2pax · eco·1pax | 5 × 2 = 10 |
+| MXP→PVG | eco·2pax (stessi slot e stessi filtri scali di MXP→ICN; chiave `MXP-PVG` in `panel.variants`) | 5 × 1 = 5 |
+| GOA→ICN | eco·2pax (filtro layover ≥ 180 min, come MXP, applicato **da noi**) | 5 × 1 = 5 |
 
 Per ogni ricerca si salvano i **primi 10 itinerari** con numeri di volo: le serie
 "volo fisso" (es. KE diretto, oppure GOA via MUC con LH) si estraggono a posteriori dai
@@ -99,7 +100,7 @@ in dashboard né negli alert.
 
 ### 4.4 Budget
 
-≈ 20/giorno × 30 + 52 × 4,3 ≈ **825 ricerche/mese ≈ 4,1 $** (a regime, con A0, P0–P3 e sweep completo; erano 585 ≈ 3 $ prima di A0/P0, 2026-11-29). Margine ≈ 0,9 $ su 5 $: altre aggiunte vanno valutate (Starter 19 $).
+≈ 20/giorno × 30 (invariato: −5 PE·2pax +5 MXP→PVG, 2026-12-14) + 52 × 4,3 ≈ **825 ricerche/mese ≈ 4,1 $** (a regime, con A0, P0–P3 e sweep completo; erano 585 ≈ 3 $ prima di A0/P0, 2026-11-29). Margine ≈ 0,9 $ su 5 $: altre aggiunte vanno valutate (Starter 19 $).
 → dentro i 5 $ del piano Free Apify
 (che si blocca da solo, nessun addebito). Margine per verifiche puntuali.
 Passaggio a Starter (19 $) solo se si decide di aumentare la frequenza vicino alla partenza.
