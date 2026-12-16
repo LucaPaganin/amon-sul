@@ -13,9 +13,7 @@ def test_build_data_and_site(cfg, tmp_path):
     run_searches(cfg.panel_specs(), cfg, store, FakeSource(), now=NOW)
     store.write_travelpayouts(parse_response(fixture_tp(), "MXP", "ICN"), NOW)
     d = build_data(tmp_path)
-    assert (
-        d["n_searches_ok"] == 12 and len(d["panel"]) == 12
-    )  # A0, P0, P1 prenotabili il 2026-11-28
+    assert d["n_searches_ok"] == 9 and len(d["panel"]) == 9  # A0, P0, P1 prenotabili il 2026-11-28
     mxp2 = next(s for s in d["panel"] if s["label"] == "MXP eco 2pax" and s["slot"] == "P1")
     assert mxp2["slot"] == "P1" and mxp2["points"][0]["price"] == 664
     pt = mxp2["points"][0]["itinerary"]  # ogni punto dice con quale itinerario è stato calcolato
@@ -71,6 +69,7 @@ def test_overview_ignores_stale_series():
     def s(origin, day, price):
         return {
             "origin": origin,
+            "destination": "ICN",
             "cabin": "economy",
             "adults": 2,
             "slot": "P1",
@@ -130,3 +129,17 @@ def test_assets_are_cache_busted(tmp_path):
     (tmp_path / "site" / "app.js").write_text("2")
     build(tmp_path, tmp_path / "o3")
     assert (tmp_path / "o3" / "index.html").read_text() != html
+
+
+def test_pvg_series_separate_from_icn(cfg, tmp_path):
+    store = Store(tmp_path)
+    run_searches(cfg.panel_specs(), cfg, store, FakeSource(), now=NOW)
+    d = build_data(tmp_path)
+    labels = {s["label"] for s in d["panel"]}
+    assert {"MXP eco 2pax", "MXP→PVG eco 2pax"} <= labels
+    assert not any("PE" in lbl for lbl in labels)
+    assert {(o["origin"], o["destination"]) for o in d["overview"]} == {
+        ("MXP", "ICN"),
+        ("MXP", "PVG"),
+        ("GOA", "ICN"),
+    }
