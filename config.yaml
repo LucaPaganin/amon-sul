@@ -28,7 +28,6 @@ panel:
   variants:
     MXP:                 # chiave "ORIGINE" = verso `destination`; "ORIGINE-DEST" = altra destinazione
       - {cabin: economy, adults: 2}
-      - {cabin: economy, adults: 1}
     GOA:
       - {cabin: economy, adults: 2}
     MXP-PVG:             # Shanghai Pudong, stessi periodi e filtri scali di MXP (2026-12-14); solo 2 pax
