@@ -32,8 +32,7 @@ def test_panel_run_and_idempotency(cfg, tmp_path):
     assert len(rows(tmp_path, "apify/itineraries")) == n_itin == 84
     ids = [r["search_id"] for r in rows(tmp_path, "apify/searches")]
     assert len(set(ids)) == 15
-    hist = rows(tmp_path, "apify/price_history")
-    assert hist == []  # priceHistory solo con 1 pax, tolto dal pannello (2026-12-16)
+    assert not (tmp_path / "data/apify/price_history").exists()  # nessuna ricerca a 1 pax
     raws = list((tmp_path / "raw/apify/2026-11-28").glob("*.json.gz"))
     assert len(raws) == 9
     assert json.load(gzip.open(raws[0], "rt"))[0]["recordType"] == "search"
