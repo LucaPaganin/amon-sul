@@ -383,3 +383,5 @@ ad50f4ba2546c8a1,2026-12-16T01:06:25Z,7146a97b93d9,panel,P2,MXP,ICN,2027-10-15,2
 862a8aa53dfe83f6,2026-12-16T01:06:25Z,7146a97b93d9,panel,P3,MXP,ICN,2027-11-05,2027-11-19,324,economy,1,any,error,beyond_horizon,,,,,,apify_google_flights,1
 66e1d53fdfc9b725,2026-12-16T01:06:25Z,7146a97b93d9,panel,P3,MXP,ICN,2027-11-05,2027-11-19,324,premium_economy,2,any,error,beyond_horizon,,,,,,apify_google_flights,1
 97d8e6af8492b432,2026-12-16T01:06:25Z,7146a97b93d9,panel,P3,GOA,ICN,2027-11-05,2027-11-19,324,economy,2,any,error,beyond_horizon,,,,,,apify_google_flights,1
+df29991061ee0732,2026-12-16T15:56:51Z,3bdba8e69d3b,panel,P0,MXP,ICN,2027-05-14,2027-05-28,149,economy,1,any,error,actor_run_failed,,,,,,apify_google_flights,1
+793127552bc1f94d,2026-12-16T15:56:51Z,3bdba8e69d3b,panel,P0,MXP,ICN,2027-05-14,2027-05-28,149,premium_economy,2,any,ok,,43,2738,13738,,,apify_google_flights,1
