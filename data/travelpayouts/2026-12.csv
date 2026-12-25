@@ -309,3 +309,16 @@ fetched_at_utc,origin,destination,departure_date,return_date,price_eur,airline,t
 2026-12-24T15:01:35Z,MIL,SEL,2027-09,,,,,,prices_for_dates,empty,,1
 2026-12-24T15:01:35Z,MIL,SEL,2027-10-16,2027-10-23,689,EY,1,,prices_for_dates,ok,,1
 2026-12-24T15:01:35Z,MIL,SEL,2027-11,,,,,,prices_for_dates,empty,,1
+2026-12-25T15:03:28Z,MXP,ICN,2027-09,,,,,,prices_for_dates,empty,,1
+2026-12-25T15:03:28Z,MXP,ICN,2027-10-16,2027-10-23,689,EY,1,,prices_for_dates,ok,,1
+2026-12-25T15:03:28Z,MXP,ICN,2027-11,,,,,,prices_for_dates,empty,,1
+2026-12-25T15:03:28Z,GOA,ICN,2027-09,,,,,,prices_for_dates,empty,,1
+2026-12-25T15:03:28Z,GOA,ICN,2027-10,,,,,,prices_for_dates,empty,,1
+2026-12-25T15:03:28Z,GOA,ICN,2027-11,,,,,,prices_for_dates,empty,,1
+2026-12-25T15:03:28Z,MIL,SEL,2027-03-17,2027-03-27,450,CA,1,,prices_for_dates,ok,,1
+2026-12-25T15:03:28Z,MIL,SEL,2027-03-12,2027-03-26,464,CA,1,,prices_for_dates,ok,,1
+2026-12-25T15:03:28Z,MIL,SEL,2027-03-07,2027-03-12,589,MU,1,,prices_for_dates,ok,,1
+2026-12-25T15:03:28Z,MIL,SEL,2027-05,,,,,,prices_for_dates,empty,,1
+2026-12-25T15:03:28Z,MIL,SEL,2027-09,,,,,,prices_for_dates,empty,,1
+2026-12-25T15:03:28Z,MIL,SEL,2027-10-16,2027-10-23,689,EY,1,,prices_for_dates,ok,,1
+2026-12-25T15:03:28Z,MIL,SEL,2027-11,,,,,,prices_for_dates,empty,,1
