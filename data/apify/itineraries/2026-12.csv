@@ -4347,3 +4347,23 @@ f4273d02f62fc4b5,7,zCcIge,9515,4757.5,multi,AZ1380|LH1867|LH718,,2,275|115,115,F
 f4273d02f62fc4b5,8,CKfxb,9527,4763.5,multi,AZ1380|LH231|LH712,,2,110|220,110,FCO|FRA,1200,76 centimetri|74 centimetri|79 centimetri,false,false
 f4273d02f62fc4b5,9,ps4jtf,,,multi,KL1686|SK1550|SK987,Cityjet|KLM Cityhopper,2,90|265,90,AMS|CPH,1255,74 centimetri|79 centimetri|79 centimetri,false,false
 f4273d02f62fc4b5,10,CEEe0e,,,multi,KL1686|SK554|SK987,KLM Cityhopper,2,260|95,95,AMS|CPH,1255,74 centimetri|74 centimetri|79 centimetri,false,false
+f63ab48572668e12,1,ScfVfe,3835,1917.5,LX,LX1613|LX122,,1,100,100,ZRH,850,74 centimetri|,true,false
+f63ab48572668e12,2,DE5Ukf,3851,1925.5,multi,EN1861|LH718,,1,110,110,MUC,840,76 centimetri|,true,false
+f63ab48572668e12,3,pjgCVb,3863,1931.5,LH,LH249|LH712,Air Dolomiti,1,200,200,FRA,955,76 centimetri|,true,true
+f63ab48572668e12,4,xXfEAf,3353,1676.5,LO,LO318|LO99,,1,1600,1600,WAW,2395,74 centimetri|,false,false
+f63ab48572668e12,5,lFvx5d,3353,1676.5,LO,LO320|LO99,,1,1050,1050,WAW,1845,74 centimetri|,false,false
+f63ab48572668e12,6,mx2XSd,3835,1917.5,LX,LX1639|LX122,Helvetic,1,385,385,ZRH,1140,76 centimetri|,false,true
+f63ab48572668e12,7,SK783e,3851,1925.5,multi,EN1863|LH718,,1,510,510,MUC,1240,76 centimetri|,false,true
+f63ab48572668e12,8,VCZ1ae,3851,1925.5,multi,EN1859|LH718,,1,360,360,MUC,1090,76 centimetri|,false,true
+f63ab48572668e12,9,twbuEb,3863,1931.5,multi,EN257|LH712,,1,480,480,FRA,1235,76 centimetri|,false,true
+f63ab48572668e12,10,O6F24,3863,1931.5,LH,LH247|LH712,,1,330,330,FRA,1085,76 centimetri|,false,true
+417e2fbd4037294f,1,ZJ05tb,1489,744.5,LO,LO318|LO3843|LO2005,,2,35|150,35,WAW|WRO,1045,74 centimetri|74 centimetri|81 centimetri,true,false
+417e2fbd4037294f,2,V0djje,1883,941.5,LX,LX1613|LX122,,1,100,100,ZRH,850,74 centimetri|79 centimetri,true,false
+417e2fbd4037294f,3,gGg4Re,2264,1132,KE,KE928,,0,,,,695,81 centimetri,true,true
+417e2fbd4037294f,4,RHsocf,1643,821.5,SK,SK4718|SK1461|SK987,,2,935|1000,935,OSL|CPH,2870,74 centimetri|74 centimetri|79 centimetri,false,false
+417e2fbd4037294f,5,StQxOb,1733,866.5,LX,LX1639|LX122,Helvetic,1,385,385,ZRH,1140,76 centimetri|79 centimetri,false,true
+417e2fbd4037294f,6,yJZV9,1796,898,multi,WY144|WY815|TG658,,2,150|325,150,MCT|BKK,1545,79 centimetri|79 centimetri|79 centimetri,false,false
+417e2fbd4037294f,7,bD6Ttd,1899,949.5,multi,EN1863|LH718,,1,510,510,MUC,1240,76 centimetri|79 centimetri,false,true
+417e2fbd4037294f,8,sVWBlb,1899,949.5,multi,EN1859|LH718,,1,360,360,MUC,1090,76 centimetri|79 centimetri,false,true
+417e2fbd4037294f,9,i2shff,1920,960,multi,WY144|WY815|TG656,,2,150|345,150,MCT|BKK,1565,79 centimetri|79 centimetri|79 centimetri,false,false
+417e2fbd4037294f,10,BWSRef,1958,979,multi,EN257|LH102|LH718,,2,155|285,155,FRA|MUC,1235,76 centimetri|76 centimetri|79 centimetri,false,false
