@@ -1,0 +1,13 @@
+search_id,fetched_at_utc,run_id,kind,slot,origin,destination,departure_date,return_date,dtd,cabin,adults,max_stops,status,error,flights_available,price_low,price_high,typical_low,typical_high,source,schema_version
+4f6cc6051b455fb3,2027-01-01T09:41:44Z,384e932f13e9,panel,P6,MXP,ICN,2027-10-01,2027-10-15,273,economy,2,any,ok,,92,1485,27920,1600,2500,apify_google_flights,1
+a5bf8f742348787b,2027-01-01T09:41:44Z,384e932f13e9,panel,P6,GOA,ICN,2027-10-01,2027-10-15,273,economy,2,any,ok,,17,1745,16257,,,apify_google_flights,1
+25e3cd7ee45b7ca1,2027-01-01T09:41:44Z,384e932f13e9,panel,P6,MXP,PVG,2027-10-01,2027-10-15,273,economy,2,any,ok,,6,,,,,apify_google_flights,1
+a48ad6ebfb62b6f0,2027-01-01T09:41:44Z,384e932f13e9,panel,P4,MXP,ICN,2027-10-08,2027-10-22,280,economy,2,any,ok,,90,1387,34534,1600,2500,apify_google_flights,1
+b32f1e46fa06ffd5,2027-01-01T09:41:44Z,384e932f13e9,panel,P4,GOA,ICN,2027-10-08,2027-10-22,280,economy,2,any,ok,,17,1900,16257,,,apify_google_flights,1
+9cc6d673605d9cef,2027-01-01T09:41:44Z,384e932f13e9,panel,P4,MXP,PVG,2027-10-08,2027-10-22,280,economy,2,any,ok,,6,,,,,apify_google_flights,1
+dd79db7f3f68cb33,2027-01-01T09:41:44Z,384e932f13e9,panel,P2,MXP,ICN,2027-10-15,2027-10-29,287,economy,2,any,ok,,103,1450,34533,1600,2500,apify_google_flights,1
+07db360d6d1bff40,2027-01-01T09:41:44Z,384e932f13e9,panel,P2,GOA,ICN,2027-10-15,2027-10-29,287,economy,2,any,ok,,17,1939,16257,,,apify_google_flights,1
+f4072d1e4494f91d,2027-01-01T09:41:44Z,384e932f13e9,panel,P2,MXP,PVG,2027-10-15,2027-10-29,287,economy,2,any,ok,,20,1546,12613,1100,2150,apify_google_flights,1
+9d56325770ce9707,2027-01-01T09:41:44Z,384e932f13e9,panel,P5,MXP,ICN,2027-10-22,2027-11-05,294,economy,2,any,ok,,89,1479,21367,1600,2500,apify_google_flights,1
+1772700fbeea6ed1,2027-01-01T09:41:44Z,384e932f13e9,panel,P5,GOA,ICN,2027-10-22,2027-11-05,294,economy,2,any,ok,,14,2566,14202,,,apify_google_flights,1
+d36c5bb3834a0074,2027-01-01T09:41:44Z,384e932f13e9,panel,P5,MXP,PVG,2027-10-22,2027-11-05,294,economy,2,any,ok,,21,1366,17559,1100,2150,apify_google_flights,1
