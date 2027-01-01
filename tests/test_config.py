@@ -8,7 +8,7 @@ from amon_sul.config import ConfigError, load_config
 
 def test_panel_and_sweep_counts(real_cfg):
     specs, sweep = real_cfg.panel_specs(), real_cfg.sweep_specs()
-    assert len(specs) == 9  # SPEC §4.1: 3 slot × (MXP-ICN + GOA-ICN + MXP-PVG), solo 2 pax
+    assert len(specs) == 12  # SPEC §4.1: 4 slot × (MXP-ICN + GOA-ICN + MXP-PVG), solo 2 pax
     assert len(sweep) == 32  # SPEC §4.2: 16 date × 2 origini
     assert all((s.departure.year, s.departure.month) == (2027, 10) for s in specs + sweep)
     assert all((s.return_date - s.departure).days == 14 for s in specs)
@@ -36,7 +36,7 @@ def test_invalid_config(tmp_path):
 def test_pvg_route_and_no_premium_economy(real_cfg):
     specs = real_cfg.panel_specs()
     pvg = [s for s in specs if s.destination == "PVG"]
-    assert len(pvg) == 3 and {(s.origin, s.cabin, s.adults) for s in pvg} == {("MXP", "economy", 2)}
+    assert len(pvg) == 4 and {(s.origin, s.cabin, s.adults) for s in pvg} == {("MXP", "economy", 2)}
     assert {s.departure for s in pvg} == {s.departure for s in specs if s.origin == "GOA"}
     assert all(s.destination == "ICN" for s in specs if s.destination != "PVG")
     assert all(s.cabin == "economy" for s in specs)

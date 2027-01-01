@@ -66,6 +66,7 @@ Date di partenza fisse (ritorno = partenza + durata):
 
 | Slot | Partenza | Motivo |
 |---|---|---|
+| P6 | 2027-10-01 | inizio ottobre |
 | P4 | 2027-10-08 | una settimana prima del picco foliage |
 | P2 | 2027-10-15 | picco foliage (serie attiva dal 2026-12-04) |
 | P5 | 2027-10-22 | una settimana dopo |
@@ -77,9 +78,9 @@ Varianti:
 
 | Origine | Varianti | Ricerche/giorno |
 |---|---|---|
-| MXP→ICN | eco·2pax | 3 × 1 = 3 |
-| MXP→PVG | eco·2pax (stessi slot e stessi filtri scali di MXP→ICN; chiave `MXP-PVG` in `panel.variants`) | 3 × 1 = 3 |
-| GOA→ICN | eco·2pax (filtro layover ≥ 180 min, come MXP, applicato **da noi**) | 3 × 1 = 3 |
+| MXP→ICN | eco·2pax | 4 × 1 = 4 |
+| MXP→PVG | eco·2pax (stessi slot e stessi filtri scali di MXP→ICN; chiave `MXP-PVG` in `panel.variants`) | 4 × 1 = 4 |
+| GOA→ICN | eco·2pax (filtro layover ≥ 180 min, come MXP, applicato **da noi**) | 4 × 1 = 4 |
 
 Per ogni ricerca si salvano i **primi 10 itinerari** con numeri di volo: le serie
 "volo fisso" (es. KE diretto, oppure GOA via MUC con LH) si estraggono a posteriori dai
@@ -101,8 +102,8 @@ in dashboard né negli alert.
 
 ### 4.4 Budget
 
-≈ 9/giorno × 30 + 32 × 4,3 ≈ **410 ricerche/mese ≈ 2,1 $** (dal 2027-01-01, solo ottobre; prima erano
-≈ 675 ≈ 3,4 $). Margine ≈ 2,9 $ su 5 $.
+≈ 12/giorno × 30 + 32 × 4,3 ≈ **500 ricerche/mese ≈ 2,5 $** (dal 2027-01-01, solo ottobre; prima erano
+≈ 675 ≈ 3,4 $). Margine ≈ 2,5 $ su 5 $.
 → dentro i 5 $ del piano Free Apify
 (che si blocca da solo, nessun addebito). Margine per verifiche puntuali.
 Passaggio a Starter (19 $) solo se si decide di aumentare la frequenza vicino alla partenza.
@@ -119,6 +120,7 @@ Analogamente, se la **partenza è già passata** (es. P2 dopo il 15 ottobre 2027
 
 | Slot | Ritorno | Diventa raccoglibile dal |
 |---|---|---|
+| P6 (1 ott) | 15 ott 2027 | già attivo (raccolto dal 2027-01-01) |
 | P4 (8 ott) | 22 ott 2027 | già attivo |
 | P2 (15 ott) | 29 ott 2027 | 2026-12-03 |
 | P5 (22 ott) | 5 nov 2027 | già attivo (raccolto dal 2027-01-01) |

@@ -22,6 +22,7 @@ panel:
   slots:
     # solo ottobre, una partenza a settimana (deciso da Luca il 2027-01-01).
     # I codici A0, P0, P1, P3 (apr, mag, set, nov) sono storici: non riusarli per altre date.
+    P6: "2027-10-01"
     P4: "2027-10-08"
     P2: "2027-10-15"     # serie già attiva dal 2026-12-04
     P5: "2027-10-22"
