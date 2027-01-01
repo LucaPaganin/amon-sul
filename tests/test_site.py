@@ -148,7 +148,7 @@ def test_pvg_series_separate_from_icn(cfg, tmp_path):
 
 
 def test_unpriced_flights_are_saved_but_ignored(cfg, tmp_path):
-    """Diretti senza prezzo (visti il 2027-01-01 su MXP-PVG): né dashboard né alert devono rompersi."""
+    """Diretti senza prezzo (visti su MXP-PVG): dashboard e alert non devono rompersi."""
     from amon_sul.alerts import find_new_minima
 
     class Unpriced(FakeSource):
