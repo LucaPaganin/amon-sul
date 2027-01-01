@@ -178,6 +178,8 @@ Regole:
 - Fixture Travelpayouts: `tests/fixtures/travelpayouts_MIL_SEL_2027-03.json` e
   `travelpayouts_MXP_ICN_2027-09_empty.json` sono catture reali (2026-11-29);
   `travelpayouts_prices_for_dates.json` è costruita dalla documentazione.
+- Google può elencare voli **senza prezzo** (visto il 2027-01-01 sui diretti MXP→PVG CA968 e MU244): si
+  salvano con i campi prezzo vuoti e vengono ignorati da dashboard e alert.
 - Itinerari con layover < 180 min (MXP e GOA) si salvano comunque; `passes_filters` è quello valutato alla
   raccolta. Dashboard e alert **rivalutano il filtro in lettura** con `config.yaml` (`filters.<origine>`),
   quindi un cambio di regola vale anche per lo storico senza riscrivere i CSV: le serie del sito si

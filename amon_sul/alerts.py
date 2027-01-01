@@ -70,8 +70,10 @@ def find_new_minima(root: Path, run_start: datetime) -> list[Alert]:
     cfg = load_config()
     best: dict[str, float] = {}
     for it in _all(root, "apify/itineraries"):
-        if it["search_id"] in searches and itinerary_passes(
-            it, searches[it["search_id"]]["origin"], cfg
+        if (
+            it["search_id"] in searches
+            and it["price_total_eur"]  # Google elenca anche voli senza prezzo
+            and itinerary_passes(it, searches[it["search_id"]]["origin"], cfg)
         ):
             p = float(it["price_total_eur"])
             best[it["search_id"]] = min(p, best.get(it["search_id"], p))

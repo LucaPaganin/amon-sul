@@ -145,3 +145,23 @@ def test_pvg_series_separate_from_icn(cfg, tmp_path):
         ("MXP", "PVG"),
         ("GOA", "ICN"),
     }
+
+
+def test_unpriced_flights_are_saved_but_ignored(cfg, tmp_path):
+    """Diretti senza prezzo (visti il 2027-01-01 su MXP-PVG): né dashboard né alert devono rompersi."""
+    from amon_sul.alerts import find_new_minima
+
+    class Unpriced(FakeSource):
+        def search(self, spec):
+            items, err = super().search(spec)
+            first = next(i for i in items if i["recordType"] == "flight")
+            first.update(price=None, pricePerPassenger=None, stops=0, layovers=[])
+            return items, err
+
+    specs = [s for s in cfg.panel_specs() if s.slot == "P1" and s.origin == "MXP"]
+    run_searches(specs, cfg, Store(tmp_path), Unpriced(), now=NOW)
+    saved = (tmp_path / "data/apify/itineraries/2026-11.csv").read_text()
+    assert ",1," in saved and ",,," in saved  # la riga senza prezzo resta nei dati
+    assert find_new_minima(tmp_path, NOW) == []
+    panel = build_data(tmp_path)["panel"]
+    assert panel and all(p["price"] > 0 for s in panel for p in s["points"])

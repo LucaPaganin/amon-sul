@@ -30,13 +30,18 @@ def _all(root: Path, sub: str) -> list[dict]:
 
 
 def _valid_itineraries(root: Path) -> list[dict]:
-    """Itinerari che passano i filtri correnti (config.yaml), valutati in lettura."""
+    """Itinerari con prezzo che passano i filtri correnti (config.yaml), valutati in lettura.
+
+    Google elenca anche voli senza prezzo: restano nei CSV ma non entrano nei calcoli.
+    """
     cfg = load_config()
     origin = {s["search_id"]: s["origin"] for s in _all(root, "apify/searches")}
     return [
         it
         for it in _all(root, "apify/itineraries")
-        if it["search_id"] in origin and itinerary_passes(it, origin[it["search_id"]], cfg)
+        if it["search_id"] in origin
+        and it["price_per_pax_eur"]
+        and itinerary_passes(it, origin[it["search_id"]], cfg)
     ]
 
 
