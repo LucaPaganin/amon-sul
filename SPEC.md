@@ -32,7 +32,7 @@ Stato: **v0.2 — M0 completato il 2026-11-28**. Le modifiche a questo file pass
 |---|---|
 | Origini | **MXP** (priorità, diretti) · **GOA** (con scalo); per entrambe layover **≥ 180 min** (esteso a MXP il 2026-11-29) |
 | Destinazione | ICN · **PVG** (Shanghai Pudong, solo pannello da MXP, aggiunta 2026-12-14) |
-| Finestra viaggio | **set–nov 2027** (partenze 2027-09-01 → ~2027-11-16), più **A0 (metà aprile) e P0 (metà maggio) 2027** come periodi alternativi nel solo pannello |
+| Finestra viaggio | **ottobre 2027** (partenze 2027-10-01 → 2027-10-31; ristretta da Luca il 2027-01-01, prima set–nov più aprile e maggio) |
 | Durata | **15 giorni** = ritorno a partenza + 14 (deciso 2026-11-28) |
 | Passeggeri | **2 adulti**, sempre (deciso da Luca il 2026-12-16: tolta la ricerca a 1 adulto, H3 e `priceHistory` non più alimentati) |
 | Classi | **economy**. Premium economy tolta dal monitoraggio il 2026-12-14 (i dati già raccolti restano) |
@@ -66,19 +66,20 @@ Date di partenza fisse (ritorno = partenza + durata):
 
 | Slot | Partenza | Motivo |
 |---|---|---|
-| A0 | 2027-04-16 | periodo di aprile: già nell'orizzonte di Google (aggiunto 2026-11-29) |
-| P0 | 2027-05-14 | periodo di maggio: già nell'orizzonte di Google, dati utili subito (aggiunto 2026-11-29) |
-| P1 | 2027-09-03 | inizio finestra, bassa stagione |
-| P2 | 2027-10-15 | picco foliage |
-| P3 | 2027-11-05 | coda stagione |
+| P4 | 2027-10-08 | una settimana prima del picco foliage |
+| P2 | 2027-10-15 | picco foliage (serie attiva dal 2026-12-04) |
+| P5 | 2027-10-22 | una settimana dopo |
+
+Dal 2027-01-01 si raccoglie **solo ottobre** (deciso da Luca). Gli slot A0 (16 apr), P0 (14 mag),
+P1 (3 set) e P3 (5 nov) sono dismessi: i dati raccolti restano e i codici non si riusano.
 
 Varianti:
 
 | Origine | Varianti | Ricerche/giorno |
 |---|---|---|
-| MXP→ICN | eco·2pax | 5 × 1 = 5 |
-| MXP→PVG | eco·2pax (stessi slot e stessi filtri scali di MXP→ICN; chiave `MXP-PVG` in `panel.variants`) | 5 × 1 = 5 |
-| GOA→ICN | eco·2pax (filtro layover ≥ 180 min, come MXP, applicato **da noi**) | 5 × 1 = 5 |
+| MXP→ICN | eco·2pax | 3 × 1 = 3 |
+| MXP→PVG | eco·2pax (stessi slot e stessi filtri scali di MXP→ICN; chiave `MXP-PVG` in `panel.variants`) | 3 × 1 = 3 |
+| GOA→ICN | eco·2pax (filtro layover ≥ 180 min, come MXP, applicato **da noi**) | 3 × 1 = 3 |
 
 Per ogni ricerca si salvano i **primi 10 itinerari** con numeri di volo: le serie
 "volo fisso" (es. KE diretto, oppure GOA via MUC con LH) si estraggono a posteriori dai
@@ -86,21 +87,22 @@ dati, senza decidere ora quale volo seguire.
 
 ### 4.2 Sweep (settimanale, Apify)
 
-Partenze **ogni 3 giorni** sull'intera finestra × {MXP, GOA} × eco·2pax ≈ 52 ricerche/settimana.
+Partenze **ogni 2 giorni** dal 1 al 31 ottobre (16 date) × {MXP, GOA} → ICN × eco·2pax = 32 ricerche/settimana.
 
 ### 4.3 Sweep Travelpayouts (giornaliero, gratis)
 
-Calendario prezzi per mese (set, ott, nov 2027) × {MXP, GOA} → ICN, più la rotta di controllo
+Calendario prezzi per mese (ottobre 2027) × {MXP, GOA} → ICN, più la rotta di controllo
 MIL → SEL (codici città) anche su **marzo e maggio 2027**, mesi vicini dove la cache ha dati: serve
-a verificare che la pipeline riceva prezzi veri anche quando la cache degli aeroporti per set–nov
+a verificare che la pipeline riceva prezzi veri anche quando la cache degli aeroporti per ottobre
 è vuota. Rotte e mesi si configurano in `travelpayouts.routes` / `months` di `config.yaml` (una
-riga per rotta, `months` opzionale per rotta; 11 chiamate/giorno, gratis). Una query senza offerte
+riga per rotta, `months` opzionale per rotta; 5 chiamate/giorno, gratis). Una query senza offerte
 scrive una riga `status=empty`. Le rotte con destinazione diversa da `destination` non compaiono
 in dashboard né negli alert.
 
 ### 4.4 Budget
 
-≈ 15/giorno × 30 (2026-12-16: −5 PE·2pax, −5 eco·1pax, +5 MXP→PVG) + 52 × 4,3 ≈ **675 ricerche/mese ≈ 3,4 $** (a regime, con A0, P0–P3 e sweep completo; erano 585 ≈ 3 $ prima di A0/P0, 2026-11-29). Margine ≈ 1,6 $ su 5 $: altre aggiunte vanno valutate (Starter 19 $).
+≈ 9/giorno × 30 + 32 × 4,3 ≈ **410 ricerche/mese ≈ 2,1 $** (dal 2027-01-01, solo ottobre; prima erano
+≈ 675 ≈ 3,4 $). Margine ≈ 2,9 $ su 5 $.
 → dentro i 5 $ del piano Free Apify
 (che si blocca da solo, nessun addebito). Margine per verifiche puntuali.
 Passaggio a Starter (19 $) solo se si decide di aumentare la frequenza vicino alla partenza.
@@ -112,20 +114,15 @@ Google vende voli solo fino a **oggi + 330 giorni**: il 2026-11-28 un ritorno al
 Una ricerca è possibile solo se `return_date ≤ data_raccolta + 330` (`horizon_days` in config).
 Se non lo è, **non si chiama l'actor** e si scrive una riga `status=error,
 error=beyond_horizon` (è un dato, non un buco; non conta come fallimento negli alert).
-Analogamente, se la **partenza è già passata** (es. A0 dopo il 16 aprile, P0 dopo il 14 maggio 2027) non si chiama l'actor e si scrive
+Analogamente, se la **partenza è già passata** (es. P2 dopo il 15 ottobre 2027) non si chiama l'actor e si scrive
 `status=error, error=past_departure`: stesso trattamento, nessun alert e nessun conteggio come errore.
 
 | Slot | Ritorno | Diventa raccoglibile dal |
 |---|---|---|
-| A0 (16 apr) | 30 apr 2027 | già attivo |
-| P0 (14 mag) | 28 mag 2027 | già attivo |
-| P1 (3 set) | 17 set 2027 | già attivo |
+| P4 (8 ott) | 22 ott 2027 | già attivo |
 | P2 (15 ott) | 29 ott 2027 | 2026-12-03 |
-| P3 (5 nov) | 19 nov 2027 | 2026-12-24 |
-| ultima data sweep (15 nov) | 29 nov 2027 | 2027-01-03 |
-
-Conseguenza: le curve di P2/P3 e dello sweep partono più tardi; la finestra osservabile
-prima del viaggio non cambia, ma i primi mesi di DTD alti per quelle date non esistono.
+| P5 (22 ott) | 5 nov 2027 | già attivo (raccolto dal 2027-01-01) |
+| ultima data sweep (31 ott) | 14 nov 2027 | già attivo |
 
 ## 5. Dati
 

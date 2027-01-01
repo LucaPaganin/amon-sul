@@ -82,8 +82,10 @@ def test_overview_ignores_stale_series():
     assert ov[0]["current"] == 700
 
 
-def test_summary_counts_and_slots(cfg, tmp_path):
+def test_summary_counts_and_slots(cfg, tmp_path, monkeypatch):
     from amon_sul.site_build import _summary
+
+    monkeypatch.setattr("amon_sul.site_build.load_config", lambda: cfg)
 
     d = tmp_path / "data" / "apify" / "searches"
     d.mkdir(parents=True)

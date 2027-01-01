@@ -20,11 +20,11 @@ filters:                 # applicati da noi in lettura, non dall'actor (SPEC §4
 
 panel:
   slots:
-    A0: "2027-04-16"     # periodo di aprile: già nell'orizzonte di Google (venerdì, 14 gg)
-    P0: "2027-05-14"     # periodo di maggio: già nell'orizzonte di Google, dati subito (venerdì, 14 gg)
-    P1: "2027-09-03"
-    P2: "2027-10-15"
-    P3: "2027-11-05"
+    # solo ottobre, una partenza a settimana (deciso da Luca il 2027-01-01).
+    # I codici A0, P0, P1, P3 (apr, mag, set, nov) sono storici: non riusarli per altre date.
+    P4: "2027-10-08"
+    P2: "2027-10-15"     # serie già attiva dal 2026-12-04
+    P5: "2027-10-22"
   variants:
     MXP:                 # chiave "ORIGINE" = verso `destination`; "ORIGINE-DEST" = altra destinazione
       - {cabin: economy, adults: 2}
@@ -34,9 +34,9 @@ panel:
       - {cabin: economy, adults: 2}
 
 sweep:
-  start: "2027-09-01"
-  end: "2027-11-16"
-  step_days: 3
+  start: "2027-10-01"
+  end: "2027-10-31"
+  step_days: 2
   origins: [MXP, GOA]
   cabin: economy
   adults: 2
@@ -51,13 +51,13 @@ sweep:
 #         città (MIL, SEL), che nella cache hanno più risultati, e mesi vicini (marzo, maggio):
 #         servono a verificare che la pipeline riceva dati veri.
 #   * Per aggiungere una rotta o un mese basta una riga qui sotto, poi PR (CLAUDE.md §7).
-#   * Costo: nessuno (API gratuita). Chiamate/giorno = somma dei mesi di tutte le rotte (ora 11).
+#   * Costo: nessuno (API gratuita). Chiamate/giorno = somma dei mesi di tutte le rotte (ora 5).
 travelpayouts:
-  months: ["2027-09", "2027-10", "2027-11"]
+  months: ["2027-10"]
   routes:
     - {origin: MXP, destination: ICN}
     - {origin: GOA, destination: ICN}
-    - {origin: MIL, destination: SEL, months: ["2027-03", "2027-05", "2027-09", "2027-10", "2027-11"]}
+    - {origin: MIL, destination: SEL, months: ["2027-03", "2027-05", "2027-10"]}
 
 alerts:
   cooldown_hours: 24

@@ -60,9 +60,11 @@ overview(D){
   $('app').insertAdjacentHTML('beforeend',`<p class="note">Per ogni origine e classe è mostrata la combinazione di date oggi più economica del pannello (itinerari con filtri applicati). Ultimo dato: ${fmtDate(o.map(x=>x.last_collected).sort().pop())}. Il dettaglio è nelle altre pagine.</p>`);
 },
 google(D){
-  const slots=[...new Set(D.panel.map(s=>s.slot))],cabins=[...new Set(D.panel.map(s=>s.cabin))];
+  // prima gli slot ancora in raccolta (ordine di config), poi quelli storici
+  const on=D.summary.slots.map(x=>x.slot),all=[...new Set(D.panel.map(s=>s.slot))];
+  const slots=[...on.filter(s=>all.includes(s)),...all.filter(s=>!on.includes(s))],cabins=[...new Set(D.panel.map(s=>s.cabin))];
   if(!slots.length){$('app').insertAdjacentHTML('beforeend','<div class="card empty">Nessun dato del pannello.</div>');return}
-  const slotName=s=>{const e=D.panel.find(p=>p.slot===s);return[s,`${s} · ${e.departure} → ${e.return}`]};
+  const slotName=s=>{const e=D.panel.find(p=>p.slot===s);return[s,`${s} · ${e.departure} → ${e.return}${on.includes(s)?'':' (storico)'}`]};
   $('app').insertAdjacentHTML('beforeend',`<div class="card"><div class="row">
     <label>Partenza <select id="slot">${opts(slots.map(slotName))}</select></label>
     <label>Classe <select id="cabin">${opts(cabins.map(c=>[c,CABIN[c]||c]))}</select></label>

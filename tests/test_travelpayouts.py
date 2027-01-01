@@ -73,10 +73,10 @@ def test_job_writes_empty_rows_and_extra_route(tmp_path, monkeypatch):
         {"MIL": parse_response(fixture("travelpayouts_MIL_SEL_2027-03.json"), "MIL", "SEL")}
     )
     assert job.main(tmp_path, src) == 0
-    assert len(src.calls) == 11  # MXP 3 + GOA 3 + MIL 5 mesi (include 2027-03 e 2027-05)
+    assert len(src.calls) == 5  # MXP 1 + GOA 1 + MIL 3 mesi (include 2027-03 e 2027-05)
     rows = _read(tmp_path)
     empties = [r for r in rows if r["status"] == "empty"]
-    assert len(empties) == 6 and {r["origin"] for r in empties} == {"MXP", "GOA"}
+    assert len(empties) == 2 and {r["origin"] for r in empties} == {"MXP", "GOA"}
     assert (
         sum(r["status"] == "ok" and r["origin"] == "MIL" for r in rows) == 4
     )  # il fake restituisce le stesse 4 offerte per ogni mese: dedup
@@ -111,21 +111,21 @@ def test_rows_use_query_codes_not_response_codes():
 def test_config_routes_and_month_override(tmp_path):
     cfg = load_config()
     by = {(r.origin, r.destination): r for r in cfg.tp_routes}
-    assert by[("MXP", "ICN")].months == ("2027-09", "2027-10", "2027-11")  # default
+    assert by[("MXP", "ICN")].months == ("2027-10",)  # default
     assert {"2027-03", "2027-05"} <= set(by[("MIL", "SEL")].months)  # override della rotta
-    assert sum(len(r.months) for r in cfg.tp_routes) == 11
+    assert sum(len(r.months) for r in cfg.tp_routes) == 5
 
     text = DEFAULT_CONFIG.read_text()
-    for bad in ("{origin: MXP, destination: ICN}", '"2027-09"'):
+    for bad in ("{origin: MXP, destination: ICN}", '"2027-10"'):
         p = tmp_path / "c.yaml"
-        p.write_text(text.replace(bad, bad.replace("MXP", "mxp").replace("2027-09", "2027-13"), 1))
+        p.write_text(text.replace(bad, bad.replace("MXP", "mxp").replace("2027-10", "2027-13"), 1))
         with pytest.raises(ConfigError):
             load_config(p)
 
 
 def test_config_rejects_duplicate_months(tmp_path):
     text = DEFAULT_CONFIG.read_text().replace(
-        '["2027-09", "2027-10", "2027-11"]', '["2027-09", "2027-09"]', 1
+        'months: ["2027-10"]', 'months: ["2027-10", "2027-10"]', 1
     )
     p = tmp_path / "c.yaml"
     p.write_text(text)

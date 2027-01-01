@@ -1,4 +1,5 @@
 import json
+from dataclasses import replace
 from datetime import UTC, date, datetime
 from pathlib import Path
 
@@ -13,8 +14,24 @@ def fixture(name: str):
     return json.loads((FIX / name).read_text(encoding="utf-8"))
 
 
+# date fisse per i test di comportamento: coerenti con NOW e con le fixture, indipendenti dalle
+# date scelte in config.yaml (verificate in test_config.py)
+SLOTS = {
+    "A0": date(2027, 4, 16),
+    "P0": date(2027, 5, 14),
+    "P1": date(2027, 9, 3),
+    "P2": date(2027, 10, 15),
+    "P3": date(2027, 11, 5),
+}
+
+
 @pytest.fixture
 def cfg():
+    return replace(load_config(), panel_slots=SLOTS)
+
+
+@pytest.fixture
+def real_cfg():
     return load_config()
 
 
