@@ -33,6 +33,8 @@ const sig=pts=>JSON.stringify(pts.map(p=>[p.collected,p.price,(p.itinerary||{}).
 function itinLine(i){if(!i)return'';
   const sc=i.stops===0?'diretto':i.layovers_min.map((m,k)=>`scalo ${i.layover_airports[k]||'?'} ${hm(m)}`).join(', ');
   return [(i.flights||[]).join(' + '),sc].filter(Boolean).join(' · ')}
+const CITY={ICN:'Seoul',PVG:'Shanghai'};
+const route=x=>x.destination&&x.destination!=='ICN'?`${x.origin}→${x.destination}`:x.origin;
 const fmtDate=d=>d.split('-').reverse().join('/');
 
 const VIEWS={
@@ -42,7 +44,7 @@ overview(D){
   $('app').insertAdjacentHTML('beforeend','<div class="cards">'+o.map(x=>{
     const d=x.current-x.first,pct=x.first?Math.round(d/x.first*100):0;
     const tr=x.n_points<2?'prima rilevazione':`<span class="${d>0?'up':'down'}">${d>0?'+':''}${pct}%</span> dalla prima rilevazione (${eur(x.first)})`;
-    return `<div class="card"><div class="mut">${x.origin} → Seoul · ${CABIN[x.cabin]||x.cabin}</div>
+    return `<div class="card"><div class="mut">${x.origin} → ${CITY[x.destination]||'Seoul'} · ${CABIN[x.cabin]||x.cabin}</div>
       <div class="big">${eur(x.current)}</div><div class="mut">a persona, andata e ritorno</div>
       <p>Partenza ${fmtDate(x.departure)}, ritorno ${fmtDate(x.return)}${stopsText(x.itinerary)}<br>${tr}<br>Minimo storico: <b>${eur(x.min)}</b></p></div>`}).join('')+'</div>');
   const S=D.summary,c=S.searches;
@@ -71,9 +73,9 @@ google(D){
     const raw=D.panel.filter(s=>s.slot===$('slot').value&&s.cabin===$('cabin').value);
     // 1 e 2 passeggeri con prezzi a persona identici: una linea sola
     const ser=[];
-    for(const s of raw){const same=ser.find(t=>t.origin===s.origin&&sig(t.points)===sig(s.points));
+    for(const s of raw){const same=ser.find(t=>t.origin===s.origin&&t.destination===s.destination&&sig(t.points)===sig(s.points));
       if(same)same.pax.push(s.adults);else ser.push({...s,pax:[s.adults]})}
-    ser.forEach(s=>s.label=`${s.origin} ${CABIN[s.cabin]||s.cabin} · ${s.pax.sort().join(' e ')} pax`);
+    ser.forEach(s=>s.label=`${route(s)} ${CABIN[s.cabin]||s.cabin} · ${s.pax.sort().join(' e ')} pax`);
     const key=p=>rev?p.dtd:p.collected;
     const labels=[...new Set(ser.flatMap(s=>s.points.map(key)))].sort((a,b)=>rev?b-a:(a<b?-1:1));
     const ds=ser.map((s,i)=>({label:s.label,borderColor:css(COL[i%5]),backgroundColor:css(COL[i%5]),tension:0,spanGaps:true,pointRadius:3,

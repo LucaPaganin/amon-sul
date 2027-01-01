@@ -89,9 +89,12 @@ class Config:
     def panel_specs(self) -> list[SearchSpec]:
         specs = []
         for slot, dep in self.panel_slots.items():
-            for origin, variants in self.panel_variants.items():
+            for route, variants in self.panel_variants.items():
+                origin, destination = split_route(route, self.destination)
                 for v in variants:
-                    specs.append(self._spec("panel", slot, origin, dep, v["cabin"], v["adults"]))
+                    specs.append(
+                        self._spec("panel", slot, origin, dep, v["cabin"], v["adults"], destination)
+                    )
         return specs
 
     def sweep_specs(self) -> list[SearchSpec]:
@@ -104,12 +107,12 @@ class Config:
             d += timedelta(days=self.sweep_step)
         return specs
 
-    def _spec(self, kind, slot, origin, dep, cabin, adults) -> SearchSpec:
+    def _spec(self, kind, slot, origin, dep, cabin, adults, destination=None) -> SearchSpec:
         return SearchSpec(
             kind,
             slot,
             origin,
-            self.destination,
+            destination or self.destination,
             dep,
             dep + timedelta(days=self.stay_days),
             cabin,
@@ -119,6 +122,16 @@ class Config:
     def beyond_horizon(self, spec: SearchSpec, collected_on: date) -> bool:
         """True se Google Flights non vende ancora la data di ritorno (SPEC §4.5)."""
         return spec.return_date > collected_on + timedelta(days=self.horizon_days)
+
+
+def split_route(route: str, default_destination: str) -> tuple[str, str]:
+    """Chiave di `panel.variants`: "MXP" (destinazione di default) oppure "MXP-PVG"."""
+    origin, _, destination = route.partition("-")
+    destination = destination or default_destination
+    for code in (origin, destination):
+        if not re.fullmatch(r"[A-Z]{3}", code):
+            raise ConfigError(f"panel.variants: rotta non valida {route!r}")
+    return origin, destination
 
 
 def _d(value, name: str) -> date:
@@ -133,6 +146,7 @@ def load_config(path: Path | str = DEFAULT_CONFIG) -> Config:
     try:
         variants = raw["panel"]["variants"]
         for origin, vs in variants.items():
+            split_route(origin, raw["destination"])
             for v in vs:
                 if v["cabin"] not in CABINS:
                     raise ConfigError(f"{origin}: cabina non valida {v['cabin']!r}")

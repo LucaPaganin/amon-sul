@@ -30,6 +30,8 @@ class FakeSource:
         if self.fail_first:
             self.fail_first -= 1
             return [], "actor_run_failed"
+        if spec.destination == "PVG":
+            return fixture("mxp_pvg_p1_eco_2pax.json"), ""
         o = "goa" if spec.origin == "GOA" else "mxp"
         cab = "pe" if spec.cabin == "premium_economy" else "eco"
         return fixture(f"{o}_p1_{cab}_{spec.adults}pax.json"), ""

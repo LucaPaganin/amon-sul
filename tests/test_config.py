@@ -7,7 +7,9 @@ from amon_sul.config import ConfigError, load_config
 
 
 def test_panel_and_sweep_counts(cfg):
-    assert len(cfg.panel_specs()) == 20  # SPEC §4.1: 5 slot × (3 MXP + 1 GOA)
+    assert (
+        len(cfg.panel_specs()) == 15
+    )  # SPEC §4.1: 5 slot × (1 MXP-ICN + 1 GOA-ICN + 1 MXP-PVG), solo 2 pax
     assert len(cfg.sweep_specs()) == 52  # SPEC §4.2
     assert all((s.return_date - s.departure).days == 14 for s in cfg.panel_specs())
 
@@ -27,3 +29,16 @@ def test_invalid_config(tmp_path):
     p.write_text(yaml.safe_dump(raw))
     with pytest.raises(ConfigError):
         load_config(p)
+
+
+def test_pvg_route_and_no_premium_economy(cfg):
+    specs = cfg.panel_specs()
+    pvg = [s for s in specs if s.destination == "PVG"]
+    assert len(pvg) == 5 and {(s.origin, s.cabin, s.adults) for s in pvg} == {("MXP", "economy", 2)}
+    assert {s.departure for s in pvg} == {s.departure for s in specs if s.origin == "GOA"}
+    assert all(s.destination == "ICN" for s in specs if s.destination != "PVG")
+    assert all(s.cabin == "economy" for s in specs)
+
+
+def test_only_two_passengers(cfg):
+    assert {s.adults for s in cfg.panel_specs()} == {2}

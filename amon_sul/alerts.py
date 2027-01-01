@@ -79,7 +79,14 @@ def find_new_minima(root: Path, run_start: datetime) -> list[Alert]:
     cur: dict[tuple, float] = defaultdict(lambda: float("inf"))
     for sid, price in best.items():
         s = searches[sid]
-        key = (s["origin"], s["departure_date"], s["return_date"], s["cabin"], s["adults"])
+        key = (
+            s["origin"],
+            s["destination"],
+            s["departure_date"],
+            s["return_date"],
+            s["cabin"],
+            s["adults"],
+        )
         if s["fetched_at_utc"] >= cutoff:
             cur[key] = min(cur[key], price)
         else:
@@ -92,8 +99,8 @@ def find_new_minima(root: Path, run_start: datetime) -> list[Alert]:
                 Alert(
                     "new_min",
                     k,
-                    f"Nuovo minimo {key[0]}->ICN {key[1]}/{key[2]} {key[3]} "
-                    f"{key[4]} pax: {price:.0f} EUR (prima {prev[key]:.0f})",
+                    f"Nuovo minimo {key[0]}->{key[1]} {key[2]}/{key[3]} {key[4]} "
+                    f"{key[5]} pax: {price:.0f} EUR (prima {prev[key]:.0f})",
                     price,
                 )
             )
