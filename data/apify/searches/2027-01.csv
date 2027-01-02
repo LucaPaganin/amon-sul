@@ -11,3 +11,15 @@ f4072d1e4494f91d,2027-01-01T09:41:44Z,384e932f13e9,panel,P2,MXP,PVG,2027-10-15,2
 9d56325770ce9707,2027-01-01T09:41:44Z,384e932f13e9,panel,P5,MXP,ICN,2027-10-22,2027-11-05,294,economy,2,any,ok,,89,1479,21367,1600,2500,apify_google_flights,1
 1772700fbeea6ed1,2027-01-01T09:41:44Z,384e932f13e9,panel,P5,GOA,ICN,2027-10-22,2027-11-05,294,economy,2,any,ok,,14,2566,14202,,,apify_google_flights,1
 d36c5bb3834a0074,2027-01-01T09:41:44Z,384e932f13e9,panel,P5,MXP,PVG,2027-10-22,2027-11-05,294,economy,2,any,ok,,21,1366,17559,1100,2150,apify_google_flights,1
+d68696ab2851120a,2027-01-02T12:09:36Z,5578fa60dca8,panel,P6,MXP,ICN,2027-10-01,2027-10-15,272,economy,2,any,error,actor_run_failed,,,,,,apify_google_flights,1
+ae23b83a0b0a4c90,2027-01-02T12:09:36Z,5578fa60dca8,panel,P6,GOA,ICN,2027-10-01,2027-10-15,272,economy,2,any,error,actor_run_failed,,,,,,apify_google_flights,1
+b62ac78a4f101d05,2027-01-02T12:09:36Z,5578fa60dca8,panel,P6,MXP,PVG,2027-10-01,2027-10-15,272,economy,2,any,error,actor_run_failed,,,,,,apify_google_flights,1
+b38359e04539385f,2027-01-02T12:09:36Z,5578fa60dca8,panel,P4,MXP,ICN,2027-10-08,2027-10-22,279,economy,2,any,error,actor_run_failed,,,,,,apify_google_flights,1
+8b3030102adfc222,2027-01-02T12:09:36Z,5578fa60dca8,panel,P4,GOA,ICN,2027-10-08,2027-10-22,279,economy,2,any,error,actor_run_failed,,,,,,apify_google_flights,1
+1066be1a4ef90488,2027-01-02T12:09:36Z,5578fa60dca8,panel,P4,MXP,PVG,2027-10-08,2027-10-22,279,economy,2,any,ok,,6,,,,,apify_google_flights,1
+7b20032878534c45,2027-01-02T12:09:36Z,5578fa60dca8,panel,P2,MXP,ICN,2027-10-15,2027-10-29,286,economy,2,any,error,actor_run_failed,,,,,,apify_google_flights,1
+9cee9164b9cb8b0b,2027-01-02T12:09:36Z,5578fa60dca8,panel,P2,GOA,ICN,2027-10-15,2027-10-29,286,economy,2,any,error,actor_run_failed,,,,,,apify_google_flights,1
+8e1a7581d20a59a7,2027-01-02T12:09:36Z,5578fa60dca8,panel,P2,MXP,PVG,2027-10-15,2027-10-29,286,economy,2,any,error,actor_run_failed,,,,,,apify_google_flights,1
+7444cafd2031575a,2027-01-02T12:09:36Z,5578fa60dca8,panel,P5,MXP,ICN,2027-10-22,2027-11-05,293,economy,2,any,error,actor_run_failed,,,,,,apify_google_flights,1
+57d3a85c483ffdce,2027-01-02T12:09:36Z,5578fa60dca8,panel,P5,GOA,ICN,2027-10-22,2027-11-05,293,economy,2,any,error,actor_run_failed,,,,,,apify_google_flights,1
+6f50dea82c6a6a67,2027-01-02T12:09:36Z,5578fa60dca8,panel,P5,MXP,PVG,2027-10-22,2027-11-05,293,economy,2,any,error,actor_run_failed,,,,,,apify_google_flights,1
